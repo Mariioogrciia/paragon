@@ -1,7 +1,7 @@
 import "server-only";
 import { and, eq, gt, inArray, isNotNull, lt, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { games, leaguePositions, notificationLog, userGames, users } from "@/db/schema";
+import { games, gameTrophies, leaguePositions, notificationLog, userGames, userTrophies, users } from "@/db/schema";
 import { avisarUsuario } from "@/lib/avisos";
 import { fechasLanzamiento } from "@/lib/igdb/client";
 import { getLigaMensual } from "@/lib/ligas";
@@ -9,8 +9,9 @@ import { normalizarPerdibles } from "@/lib/perdibles";
 
 /**
  * Avisos que lanza el cron solos (29 sept 2026): perdibles al empezar un
- * juego, lanzamiento de un deseado y "te han adelantado en la liga". Cada
- * uno se apunta en `notification_log` para no repetirse.
+ * juego, lanzamiento de un deseado, "te han adelantado en la liga" y (30 nov
+ * 2026) "a un trofeo del platino". Cada uno se apunta en `notification_log`
+ * para no repetirse.
  */
 
 /**
@@ -81,6 +82,74 @@ export async function avisarPerdibles(hasta: number, maximo = 10): Promise<numbe
     // Se apunta también si al final la lista estaba vacía: no hay nada que
     // avisar ni ahora ni en la próxima pasada.
     await apuntar(c.userId, "perdibles", c.gameId);
+  }
+  return enviados;
+}
+
+/** Desde cuándo se mira «a un trofeo del platino»: sin esto, el primer despliegue avisaría de cada juego que lleva años a uno. */
+const INICIO_AVISO_UNO = new Date("2026-11-30T00:00:00Z");
+
+/**
+ * "🎯 ¡A un trofeo del platino!" (30 nov 2026): cuando un juego jugado hace
+ * poco se queda a UN trofeo de terminarlo, con cuál es si se sabe. En PSN
+ * con platino, el que falta es el de antes del platino (este sale solo); sin
+ * platino (Steam, Xbox…), el que falta para el 100 %. Una vez por juego.
+ */
+export async function avisarUnoParaPlatino(hasta: number, maximo = 20, ahora = new Date()): Promise<number> {
+  const hace14Dias = new Date(ahora.getTime() - 14 * 86_400_000);
+  const desde = hace14Dias > INICIO_AVISO_UNO ? hace14Dias : INICIO_AVISO_UNO;
+  const conPlatino = sql`coalesce((${games.defined}->>'platinum')::int, 0) > 0`;
+
+  const candidatos = await db
+    .select({
+      userId: userGames.userId,
+      gameId: userGames.gameId,
+      titulo: games.title,
+      handle: users.handle,
+      platino: sql<boolean>`${conPlatino}`,
+    })
+    .from(userGames)
+    .innerJoin(games, eq(games.id, userGames.gameId))
+    .innerJoin(users, eq(users.id, userGames.userId))
+    .where(
+      and(
+        eq(userGames.isWishlist, false),
+        sql`${games.platform} <> 'manual'`,
+        gt(userGames.lastPlayedAt, desde),
+        lt(userGames.progressPercent, 100),
+        gt(games.definedTotal, 1),
+        // Con platino: todos menos el platino y uno. Sin platino: todos menos uno.
+        sql`${userGames.earnedTotal} = ${games.definedTotal} - (case when ${conPlatino} then 2 else 1 end)`,
+        sql`coalesce((${userGames.earned}->>'platinum')::int, 0) = 0`,
+        sql`not exists (select 1 from ${notificationLog} n where n."userId" = ${userGames.userId} and n.tipo = 'uno-platino' and n.clave = ${userGames.gameId})`,
+      ),
+    )
+    .limit(maximo);
+
+  let enviados = 0;
+  for (const c of candidatos) {
+    if (Date.now() > hasta) break;
+    // Cuál falta, si ya tenemos la lista del juego (si no, el aviso va sin nombre).
+    const [falta] = await db
+      .select({ nombre: gameTrophies.name })
+      .from(userTrophies)
+      .innerJoin(gameTrophies, and(eq(gameTrophies.gameId, userTrophies.gameId), eq(gameTrophies.trophyId, userTrophies.trophyId)))
+      .where(
+        and(
+          eq(userTrophies.userId, c.userId),
+          eq(userTrophies.gameId, c.gameId),
+          eq(userTrophies.earned, false),
+          sql`coalesce(${gameTrophies.grade}, '') <> 'platinum'`,
+        ),
+      )
+      .limit(2);
+    await avisarUsuario(c.userId, {
+      titulo: c.platino ? `🎯 ¡A un trofeo del platino en ${c.titulo}!` : `🎯 ¡A un logro del 100 % en ${c.titulo}!`,
+      texto: falta ? `Te falta «${falta.nombre}».` : "Solo te falta uno: ábrelo para ver cuál.",
+      ruta: c.handle ? `/u/${c.handle}/${c.gameId}` : undefined,
+    }, "trofeos");
+    await apuntar(c.userId, "uno-platino", c.gameId);
+    enviados++;
   }
   return enviados;
 }

@@ -13,6 +13,8 @@ import { registrarPago, esApoyo } from "@/lib/apoyo";
 import { getLigaMensual } from "@/lib/ligas";
 import type { EventoMes } from "@/lib/eventos";
 import { SQL_FALSOS_100 } from "@/lib/porcentaje";
+import { avisarUnoParaPlatino } from "@/lib/avisosAutomaticos";
+import { notificationLog } from "@/db/schema";
 
 afterAll(async () => {
   // Cierra la conexión compartida para que vitest termine.
@@ -316,5 +318,37 @@ describe("juegos al 100 % sin estar completos (30 nov 2026)", () => {
 
     await db.execute(sql.raw(SQL_FALSOS_100));
     expect(await pct(steam)).toBe(99);
+  });
+});
+
+describe("aviso «a un trofeo del platino» (30 nov 2026)", () => {
+  it("avisa del que está a uno (PSN con platino y Steam al 100 %), no del que está a dos, y no repite", async () => {
+    const u = await crearUsuario();
+    const ahora = new Date();
+    const conPlatino = await crearJuego("psn", { definedTotal: 4, defined: { platinum: 1, gold: 0, silver: 0, bronze: 3 } });
+    const aDos = await crearJuego("psn", { definedTotal: 5, defined: { platinum: 1, gold: 0, silver: 0, bronze: 4 } });
+    const steam = await crearJuego("steam", { definedTotal: 10 });
+    // PSN: 2 de 3 bronces (falta 1 + el platino).
+    await darJuego(u.id, conPlatino, { earnedTotal: 2, progressPercent: 50, lastPlayedAt: ahora, earned: { platinum: 0, gold: 0, silver: 0, bronze: 2 } });
+    await trofeos(conPlatino, u.id, [
+      { id: "1", grade: "bronze", earnedAt: "2026-11-01T10:00:00Z" },
+      { id: "2", grade: "bronze", earnedAt: "2026-11-02T10:00:00Z" },
+      { id: "3", grade: "bronze" },
+      { id: "0", grade: "platinum" },
+    ]);
+    // PSN a dos: no.
+    await darJuego(u.id, aDos, { earnedTotal: 2, progressPercent: 40, lastPlayedAt: ahora, earned: { platinum: 0, gold: 0, silver: 0, bronze: 2 } });
+    // Steam: 9 de 10.
+    await darJuego(u.id, steam, { earnedTotal: 9, progressPercent: 90, lastPlayedAt: ahora });
+
+    const enviados = await avisarUnoParaPlatino(Date.now() + 30_000, 20, ahora);
+    const avisados = await db
+      .select({ clave: notificationLog.clave })
+      .from(notificationLog)
+      .where(and(eq(notificationLog.userId, u.id), eq(notificationLog.tipo, "uno-platino")));
+    expect(enviados).toBe(2);
+    expect(avisados.map((a) => a.clave).sort()).toEqual([conPlatino, steam].sort());
+
+    expect(await avisarUnoParaPlatino(Date.now() + 30_000, 20, ahora)).toBe(0);
   });
 });

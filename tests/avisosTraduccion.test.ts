@@ -100,4 +100,12 @@ describe("normalizarIdioma", () => {
     expect(normalizarIdioma("ja-JP")).toBe("es");
     expect(normalizarIdioma(null)).toBe("es");
   });
+
+  it("«a un trofeo del platino» (30 nov 2026)", () => {
+    expect(traducirAviso("🎯 ¡A un trofeo del platino en Ghost of Tsushima!", "en")).toBe("🎯 One trophy away from the platinum in Ghost of Tsushima!");
+    expect(traducirAviso("🎯 ¡A un logro del 100 % en Hades!", "de")).toBe("🎯 Nur noch ein Erfolg bis 100 % in Hades!");
+    expect(traducirAviso("Te falta «Sin vuelta atrás».", "fr")).toBe("Il te manque « Sin vuelta atrás ».");
+    expect(traducirAviso("Solo te falta uno: ábrelo para ver cuál.", "pt")).toBe("Só te falta um: abre-o para ver qual.");
+    expect(traducirAviso("🎯 ¡A un trofeo del platino en Elden Ring!", "es")).toBe("🎯 ¡A un trofeo del platino en Elden Ring!");
+  });
 });

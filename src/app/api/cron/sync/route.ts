@@ -13,7 +13,7 @@ import { enviarResumenesSemanales } from "@/lib/resumenSemanal";
 import { enviarCorreosSemanales } from "@/lib/correo";
 import { cerrarGuerrasVencidas } from "@/lib/clanWars";
 import { traeSecretoCron } from "@/lib/secretoCron";
-import { avisarAdelantos, avisarLanzamientos, avisarPerdibles } from "@/lib/avisosAutomaticos";
+import { avisarAdelantos, avisarLanzamientos, avisarPerdibles, avisarUnoParaPlatino } from "@/lib/avisosAutomaticos";
 import { recordarSesiones } from "@/lib/sesiones";
 import { revisarRetosCoop } from "@/lib/coop";
 import { cerrarRetosAmigos } from "@/lib/retosAmigos";
@@ -462,11 +462,12 @@ export async function GET(request: Request) {
   // Avisos automáticos (lib/avisosAutomaticos.ts): perdibles al empezar un
   // juego, lanzamientos de deseados y adelantos en la liga del mes. Cada
   // uno en su try: que falle uno no se lleva por delante a los otros.
-  const avisosAuto = { perdibles: 0, lanzamientos: 0, adelantos: 0, sesiones: 0, retosCoop: 0, retosAmigos: 0 };
+  const avisosAuto = { perdibles: 0, unoParaPlatino: 0, lanzamientos: 0, adelantos: 0, sesiones: 0, retosCoop: 0, retosAmigos: 0 };
   if (!agotado) {
     const limite = arranque + PRESUPUESTO_MS - MARGEN_MS / 2;
     for (const [clave, tarea] of [
       ["perdibles", () => avisarPerdibles(limite)],
+      ["unoParaPlatino", () => avisarUnoParaPlatino(limite)],
       ["lanzamientos", () => avisarLanzamientos(limite)],
       ["adelantos", () => avisarAdelantos(limite)],
       ["sesiones", () => recordarSesiones(limite)],
