@@ -104,14 +104,29 @@ export async function POST(request: Request) {
     const efectoPedido = efectoNombreSolicitado?.trim() ? EFECTO_POR_CLAVE.get(efectoNombreSolicitado.trim()) : undefined;
     let efectoFinal: string | null = null;
     if (profileFrame || (presetBanner && BANNER_REQUISITOS[presetBanner] !== undefined) || tituloPedido || efectoPedido) {
-      const [nivel, insignias] = await Promise.all([
+      const [nivel, insignias, [equipado]] = await Promise.all([
         getParagonLevel(session.user.id),
         getDb().select({ id: userBadges.badgeId }).from(userBadges).where(eq(userBadges.userId, session.user.id)),
+        // Lo que ya lleva puesto (30 nov 2026): si baja de nivel (p. ej. se
+        // corrige un 100 % que no lo era), lo que ya tenía se queda; solo no
+        // puede elegir algo NUEVO que ya no le toca. Antes se le quitaba en
+        // silencio al guardar cualquier otra cosa.
+        getDb()
+          .select({
+            profileFrame: users.profileFrame,
+            profileBannerUrl: users.profileBannerUrl,
+            tituloDesbloqueado: users.tituloDesbloqueado,
+            efectoNombre: users.efectoNombre,
+          })
+          .from(users)
+          .where(eq(users.id, session.user.id))
+          .limit(1),
       ]);
-      if (profileFrame && !marcoDisponible(profileFrame, nivel.level, insignias.map((i) => i.id))) profileFrame = null;
-      if (presetBanner && nivel.level < (BANNER_REQUISITOS[presetBanner] ?? 0)) bannerFinal = null;
-      if (tituloPedido && tituloDesbloqueado(tituloPedido, nivel.level, insignias.map((i) => i.id))) tituloFinal = tituloPedido.clave;
-      if (efectoPedido && efectoDisponible(efectoPedido, nivel.level, insignias.map((i) => i.id))) efectoFinal = efectoPedido.clave;
+      const ids = insignias.map((i) => i.id);
+      if (profileFrame && profileFrame !== equipado?.profileFrame && !marcoDisponible(profileFrame, nivel.level, ids)) profileFrame = null;
+      if (presetBanner && banner !== equipado?.profileBannerUrl && nivel.level < (BANNER_REQUISITOS[presetBanner] ?? 0)) bannerFinal = null;
+      if (tituloPedido && (tituloPedido.clave === equipado?.tituloDesbloqueado || tituloDesbloqueado(tituloPedido, nivel.level, ids))) tituloFinal = tituloPedido.clave;
+      if (efectoPedido && (efectoPedido.clave === equipado?.efectoNombre || efectoDisponible(efectoPedido, nivel.level, ids))) efectoFinal = efectoPedido.clave;
     }
 
     let profileSectionOrder: string[] | null = null;
@@ -150,7 +165,11 @@ export async function POST(request: Request) {
     let mostrado: [string | null, string | null] = [antes?.firstName ?? null, antes?.lastName ?? null];
     if (antes && antes.firstName == null && antes.lastName == null && antes.name && antes.name !== antes.handle) {
       const [n, ...resto] = antes.name.trim().split(/\s+/);
-      mostrado = [n || null, resto.join(" ") || null];
+      // Con el mismo tope de 50 caracteres que nombre/apellido: si no, un
+      // nombre de Google con una palabra larguísima contaba como «tocado»
+      // en cada guardado y se recortaba sin querer.
+      const tope = (t: string) => Array.from(t).slice(0, 50).join("") || null;
+      mostrado = [tope(n ?? ""), tope(resto.join(" "))];
     }
     const nombreTocado = !antes || mostrado[0] !== nombre || mostrado[1] !== apellido;
     await db.update(users).set({

@@ -112,6 +112,22 @@ jobs:
           # compilar.env lo usa aún la revisión de IGDB, abajo.
           rm -f "$RUNNER_TEMP/ejecutar.yaml"
 
+      # Juegos al 100 % sin estar completos (30 nov 2026, lib/porcentaje.ts).
+      # DESPUÉS de desplegar, por lo mismo que la revisión de IGDB de abajo: la
+      # revisión vieja (con el redondeo de antes) podía volver a escribir 100.
+      - name: Corregir porcentajes (después de desplegar)
+        continue-on-error: true
+        run: |
+          T="$RUNNER_TEMP/migrar"
+          mkdir -p "$T/scripts/migraciones" "$T/src/lib"
+          cp scripts/migraciones/corregir-porcentajes.mts "$T/scripts/migraciones/"
+          cp src/lib/porcentaje.ts "$T/src/lib/"
+          cd "$T" && node -e "
+            const e = require('dotenv').parse(require('fs').readFileSync(process.argv[1]));
+            const env = { ...process.env, DATABASE_URL: e.DIRECT_URL || e.DATABASE_URL || '' };
+            require('child_process').execFileSync('npx', ['--no-install', 'tsx', 'scripts/migraciones/corregir-porcentajes.mts'], { stdio: 'inherit', env });
+          " "$RUNNER_TEMP/compilar.env"
+
       # Emparejamientos con IGDB que son de otro juego (16 nov 2026): «The
       # Forest» acabó como «Märchen Forest», con su carátula. Idempotente; si
       # falla, no para el despliegue. DESPUÉS de desplegar (17 nov 2026):

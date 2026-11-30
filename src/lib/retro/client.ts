@@ -1,5 +1,6 @@
 import "server-only";
 import { gameKey, type Game, type Trophy } from "@/lib/types";
+import { porcentajeHaciaAbajo } from "@/lib/porcentaje";
 
 /**
  * RetroAchievements (5 nov 2026): logros de juegos retro (NES, SNES, Mega
@@ -116,7 +117,7 @@ export async function fetchLibrary(usuario: string): Promise<Game[]> {
         deviceLabel: j.ConsoleName ?? "Retro",
         iconUrl: medio(j.ImageIcon),
         lastPlayedAt: fechaRetro(j.MostRecentAwardedDate),
-        progressPercent: total > 0 ? Math.floor((ganados / total) * 100) : 0, // hacia abajo: 100 solo con todo
+        progressPercent: porcentajeHaciaAbajo(ganados, total),
         definedTotal: total,
         earnedTotal: ganados,
       };

@@ -10,6 +10,7 @@ import { rarity } from "@/lib/design";
 import type { Trophy } from "@/lib/types";
 import type { Prevision } from "@/lib/history";
 import type { PlatinoNuevo } from "@/lib/sync";
+import { porcentajeHaciaAbajo } from "@/lib/porcentaje";
 
 /**
  * Modo enfoque: el móvil como segunda pantalla mientras se juega en la tele.
@@ -180,7 +181,8 @@ export function FocusMode({
     });
   }
 
-  const porcentaje = total > 0 ? Math.round((earned / total) * 100) : 0;
+  // Hacia abajo, como en el resto de Paragon (199/200 no es 100 %).
+  const porcentaje = porcentajeHaciaAbajo(earned, total);
 
   return (
     <div

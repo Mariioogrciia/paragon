@@ -1,5 +1,6 @@
 import "server-only";
 import { gameKey, type Game, type Trophy, type TrophyGrade } from "@/lib/types";
+import { porcentajeHaciaAbajo } from "@/lib/porcentaje";
 
 /**
  * Cliente de Epic Games Store.
@@ -302,7 +303,7 @@ export function bibliotecaDesdeResumenes(entries: AchievementsSummaryEntry[]): G
         title: e.product.name,
         deviceLabel: "PC",
         iconUrl: bestImage(e.baseOfferForSandbox?.keyImages),
-        progressPercent: total > 0 && cuadra ? Math.floor((e.totalUnlocked / total) * 100) : 0, // hacia abajo: 100 solo con todo
+        progressPercent: cuadra ? porcentajeHaciaAbajo(e.totalUnlocked, total) : 0,
         definedTotal: total,
         earnedTotal: cuadra ? e.totalUnlocked : 0,
       };

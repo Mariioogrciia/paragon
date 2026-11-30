@@ -696,6 +696,7 @@ async function syncStoreMetadata(gameId: string, nativeId: string): Promise<void
 }
 
 import { searchGamesWithFallback } from "@/lib/igdb/client";
+import { porcentajeHaciaAbajo } from "@/lib/porcentaje";
 
 async function syncIgdbMetadata(gameId: string, title: string): Promise<void> {
   const [row] = await db
@@ -876,7 +877,7 @@ export async function syncGameTrophies(
           earnedTotal,
           // Hacia abajo (30 nov 2026): con Math.round, 199/200 salía 100 % y contaba
           // como platino en rankings sin estar completo.
-          progressPercent: Math.floor((earnedTotal / trophies.length) * 100),
+          progressPercent: porcentajeHaciaAbajo(earnedTotal, trophies.length),
         }
       : platform === "psn"
         ? {

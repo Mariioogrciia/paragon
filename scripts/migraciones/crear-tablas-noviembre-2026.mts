@@ -142,17 +142,6 @@ async function main() {
     const sinLogros = await sql`
       update "user_game" set "progressPercent" = 0, "earnedTotal" = 0, "trophiesSyncedAt" = null
       where "progressPercent" > 100`;
-    // 100 % sin estar completo (30 nov 2026): con Math.round, 199/200 se
-    // guardaba como 100 y contaba como platino en rankings. Fuera de PSN (allí
-    // el porcentaje es el de Sony); como la biblioteca solo lo sube, sin esto
-    // se quedaría así para siempre. Idempotente.
-    const redondeados = await sql`
-      update "user_game" ug
-      set "progressPercent" = floor(100.0 * ug."earnedTotal" / g."definedTotal")::int
-      from "game" g
-      where g."id" = ug."gameId" and g."platform" <> 'psn' and ug."progressPercent" = 100
-        and g."definedTotal" > 0 and ug."earnedTotal" < g."definedTotal"`;
-    console.log("Al 100 % sin estar completos, corregidos:", redondeados.count);
     console.log("Porcentajes de más de 100 rehechos:", psn.count, "de PSN por metales,", conLogros.count, "con sus logros,", sinLogros.count, "pendientes de sincronizar");
   } finally {
     await sql.end();

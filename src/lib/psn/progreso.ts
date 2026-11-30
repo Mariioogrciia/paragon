@@ -1,4 +1,5 @@
 import type { TrophyCounts } from "@/lib/types";
+import { porcentajeHaciaAbajo } from "@/lib/porcentaje";
 
 /**
  * Lo que vale cada metal para el porcentaje de PlayStation (el mismo reparto
@@ -19,5 +20,5 @@ export function progresoPsn(progreso: number | null | undefined, definidos: Part
   if (typeof progreso === "number" && Number.isFinite(progreso) && progreso >= 0 && progreso <= 100) return Math.round(progreso);
   const total = puntos(definidos);
   if (total === 0) return 0;
-  return Math.min(100, Math.floor((puntos(ganados) / total) * 100)); // hacia abajo: 100 solo con todo
+  return porcentajeHaciaAbajo(puntos(ganados), total);
 }

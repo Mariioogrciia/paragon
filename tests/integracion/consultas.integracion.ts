@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest";
-import { eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { sessions } from "@/db/schema";
+import { sessions, userGames } from "@/db/schema";
 import { crearJuego, crearUsuario, darJuego, trofeos } from "./datos";
 import { platinosMasRapidos } from "@/lib/platinoRapido";
 import { clasificacionEvento } from "@/lib/eventosComunidad";
@@ -12,6 +12,7 @@ import { apuntarMiembroServidor, miembrosParagonDelServidor, titulosParaAutocomp
 import { registrarPago, esApoyo } from "@/lib/apoyo";
 import { getLigaMensual } from "@/lib/ligas";
 import type { EventoMes } from "@/lib/eventos";
+import { SQL_FALSOS_100 } from "@/lib/porcentaje";
 
 afterAll(async () => {
   // Cierra la conexión compartida para que vitest termine.
@@ -293,5 +294,27 @@ describe("lo que ya no tienes", () => {
     await cambiarRetirado(u.id, "dispositivo", "PS3", false);
     r = await getRetirados(u.id);
     expect(r.dispositivos.size).toBe(0);
+  });
+});
+
+describe("juegos al 100 % sin estar completos (30 nov 2026)", () => {
+  it("los baja a su porcentaje de verdad, salvo PSN y los completos, y una segunda pasada no toca nada", async () => {
+    const u = await crearUsuario();
+    const steam = await crearJuego("steam", { definedTotal: 200 });
+    const steamCompleto = await crearJuego("steam", { definedTotal: 50 });
+    const psn = await crearJuego("psn", { definedTotal: 40 });
+    await darJuego(u.id, steam, { progressPercent: 100, earnedTotal: 199 });
+    await darJuego(u.id, steamCompleto, { progressPercent: 100, earnedTotal: 50 });
+    await darJuego(u.id, psn, { progressPercent: 100, earnedTotal: 39 });
+
+    await db.execute(sql.raw(SQL_FALSOS_100));
+    const pct = async (gameId: string) =>
+      (await db.select({ p: userGames.progressPercent }).from(userGames).where(and(eq(userGames.userId, u.id), eq(userGames.gameId, gameId))))[0].p;
+    expect(await pct(steam)).toBe(99);
+    expect(await pct(steamCompleto)).toBe(100);
+    expect(await pct(psn)).toBe(100);
+
+    await db.execute(sql.raw(SQL_FALSOS_100));
+    expect(await pct(steam)).toBe(99);
   });
 });
