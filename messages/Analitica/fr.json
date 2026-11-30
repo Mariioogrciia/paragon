@@ -59,7 +59,8 @@
       "oct.",
       "nov.",
       "déc."
-    ]
+    ],
+    "compartirMes": "Mon {mes} sur Paragon"
   },
   "planificador": {
     "ordenProximidad": "Le plus proche",

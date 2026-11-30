@@ -19,6 +19,7 @@ import {
 import { getProfileByUserId, listFriends } from "@/lib/profiles";
 import { CompararCon } from "./CompararCon";
 import type { DesgloseMes } from "@/lib/history";
+import { CompartirImagenMes } from "@/components/CompartirImagenMes";
 
 /** Días del mes "YYYY-MM" (28-31). */
 function diasDelMes(mes: string): number {
@@ -253,6 +254,11 @@ export default async function RitmoPage({
               t("helpOutOfRange")}
         </p>
       </div>
+
+      {/* La imagen del mes para compartir (30 nov 2026, api/mes/[handle]). */}
+      {profile?.handle && desglose.total > 0 && (
+        <CompartirImagenMes handle={profile.handle} mes={mes} tituloCompartir={t("compartirMes", { mes: nombreMes(mes, mesesLargos, t) })} />
+      )}
 
       {profile?.handle && <ProfileTabsNav handle={profile.handle} esMio />}
 
