@@ -160,7 +160,8 @@ fun SettingsScreen(
 
             OutlinedTextField(
                 value = nameInput,
-                onValueChange = { nameInput = it },
+                // Mismo tope que el servidor (50 caracteres, 30 nov 2026).
+                onValueChange = { nameInput = it.take(50) },
                 label = { Text(Textos.t(T.ajustes_nombre)) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Accent,

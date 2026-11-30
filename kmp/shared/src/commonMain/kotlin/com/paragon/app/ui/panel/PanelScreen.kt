@@ -242,8 +242,9 @@ fun PanelScreen(
                 }
 
                 val cercano = ok?.nearPlatinum?.firstOrNull()
-                // Un juego anclado ya platinado (solo le faltan DLC) no es "siguiente platino".
-                val objetivo = pinnedGame?.toGameProgress()?.takeIf { !it.platinado } ?: cercano
+                // Un juego anclado ya platinado (solo le faltan DLC) o al 100 % sin
+                // platino (30 nov 2026, como la web) no es "siguiente platino".
+                val objetivo = pinnedGame?.toGameProgress()?.takeIf { !it.terminado } ?: cercano
                 val siguientes = ok?.nextTrophies.orEmpty()
                 val siguienteDelObjetivo = objetivo?.let { o -> siguientes.firstOrNull { it.gameId == o.id } }
                 val otrosSiguientes = siguientes.filter { it !== siguienteDelObjetivo }.take(2)

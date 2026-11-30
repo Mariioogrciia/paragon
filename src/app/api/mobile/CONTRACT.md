@@ -1199,6 +1199,8 @@ distancia…), tipo tracker. Aparte de la ficha para no retrasarla. Admite
 
 Los juegos que la persona ha elegido platinar (marca `caza` de `retirado`, como mucho `maxCazas`).
 
+- `GET /api/mobile/panel/highlights`: cada tarjeta de juego lleva también `terminado` (30 nov 2026): platinado o al 100 % aunque no tenga platino («nada que cazar»); la app lo usa para no dar por «siguiente platino» un juego anclado ya terminado.
+- `POST /api/mobile/profile`: `name` se recorta a 50 caracteres y pasa el filtro de lenguaje ofensivo; `image` tiene que ser una URL http(s) de hasta 2048 caracteres (400 si no).
 - `GET /api/mobile/panel/highlights` trae `cazas` (en el orden elegido, sin platinados ni retirados), con los campos de las tarjetas más `faltan`, `tienePlatino`, `sinEmpezar`, `diasDesdeJugado`, `horasRestantes`; `maxCazas`; y cada fila de `platinables.*` lleva `caza: Boolean`.
 - `GET /api/mobile/games/{gameId}` → `marcas.caza`.
 - `PUT /api/mobile/retirados` con `{ "tipo": "caza", "valor": "<gameId>", "retirado": true|false }` la añade o la quita; responde `ok: false` si ya hay `maxCazas`.

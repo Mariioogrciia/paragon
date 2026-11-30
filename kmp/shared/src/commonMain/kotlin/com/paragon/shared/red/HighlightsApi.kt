@@ -15,6 +15,8 @@ data class GameCardDto(
     val percent: Int,
     /** Platino conseguido (del juego base), aunque queden DLC por completar. */
     val platinado: Boolean = false,
+    /** Nada que cazar: platinado o al 100 % aunque no tenga platino (30 nov 2026). Falta en servidores viejos. */
+    val terminado: Boolean = false,
 )
 
 /**

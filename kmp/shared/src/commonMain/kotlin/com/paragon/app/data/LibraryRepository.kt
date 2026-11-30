@@ -54,6 +54,9 @@ data class LibraryGame(
         totalTrophies = definedTotal,
         percent = progressPercent,
         platinado = isPlatinado,
+        // Misma regla que nadaQueCazar en la web (30 nov 2026): platinado o al
+        // 100 % aunque no tenga platino (el servidor ya redondea hacia abajo).
+        terminado = isPlatinado || progressPercent >= 100,
     )
 }
 

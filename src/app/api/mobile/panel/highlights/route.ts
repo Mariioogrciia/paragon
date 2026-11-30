@@ -1,6 +1,6 @@
 import { getMobileUserId } from "@/lib/mobileAuth";
 import { getLibrary, getProfileByUserId } from "@/lib/profiles";
-import { esPlatinoEquivalente } from "@/lib/stats";
+import { esPlatinoEquivalente, nadaQueCazar } from "@/lib/stats";
 import { platinables, type Platinable } from "@/lib/platinables";
 import { getRetirados } from "@/lib/retirados";
 import { consolasParaRetirar, sinRetirados, MAX_CAZAS, cazasDeBiblioteca } from "@/lib/retiradosReglas";
@@ -31,6 +31,9 @@ function toCard(game: Game) {
     // esto la app contaba los trofeos de DLC pendientes y lo daba por
     // "siguiente platino".
     platinado: esPlatinoEquivalente(game),
+    // Nada que cazar (30 nov 2026): platinado o al 100 % aunque no tenga
+    // platino. La app lo usa para el juego anclado, como la web.
+    terminado: nadaQueCazar(game),
   };
 }
 

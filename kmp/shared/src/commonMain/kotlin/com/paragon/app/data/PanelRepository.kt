@@ -61,6 +61,8 @@ data class GameProgress(
     val percent: Int,
     /** Platino del juego base conseguido: lo que quede son DLC, no es "siguiente platino". */
     val platinado: Boolean = false,
+    /** Nada que cazar (platinado o al 100 % sin platino): tampoco es "siguiente platino". */
+    val terminado: Boolean = false,
 )
 
 /** Perfil + stats reales, o por qué no se pudieron traer — ver /api/mobile/panel en el proyecto Next.js. */
@@ -138,6 +140,7 @@ private fun GameCardDto.toGameProgress() = GameProgress(
     totalTrophies = totalTrophies,
     percent = percent,
     platinado = platinado,
+    terminado = terminado || platinado,
 )
 
 private fun NextTrophyDto.toNextTrophy() = NextTrophy(
