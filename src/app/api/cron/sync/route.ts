@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { and, eq, isNull, lt, sql } from "drizzle-orm";
+import { and, eq, isNull, lt, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { games, notificationLog, platformAccounts, rateLimits, sessions, syncRuns, userGames, userTrophies } from "@/db/schema";
 import { resyncLibraries } from "@/lib/profiles";
@@ -202,6 +202,13 @@ export async function GET(request: Request) {
       masAntiguo: sql<Date | null>`min(${platformAccounts.lastAttemptedAt})`,
     })
     .from(platformAccounts)
+    // Solo las cuentas que resyncLibraries de verdad intenta (30 nov 2026):
+    // Epic (va por la extensión) y las privadas se saltan, así que su
+    // `lastAttemptedAt` se queda con una fecha vieja para siempre; con el
+    // `min(...)` de abajo, esas personas salían las primeras en TODAS las
+    // pasadas aunque su PSN se acabara de sincronizar, ocupando huecos (una
+    // con 301 juegos, decenas de segundos cada vez).
+    .where(and(ne(platformAccounts.platform, "epic"), eq(platformAccounts.isPublic, true)))
     .groupBy(platformAccounts.userId)
     // Solo quien lleve más de HORAS_ENTRE_RESYNC sin intentarse (7 oct 2026):
     // antes cada llamada (cada 10 min desde GitHub) resincronizaba a los 4
