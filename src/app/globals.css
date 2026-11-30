@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+/*
+ * Letras de latin-ext (ł, ř, ș, ő, ğ…) de las tres fuentes (30 nov 2026):
+ * next/font/local (documento.tsx) solo lleva el subconjunto latino; antes,
+ * con next/font/google, Google servía también este por unicode-range. Van
+ * DELANTE en cada pila: con su unicode-range solo se usan para esas letras.
+ */
+@font-face { font-family: "Barlow Ext"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fuentes/barlow-latin-ext-300-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Ext"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fuentes/barlow-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Ext"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fuentes/barlow-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Ext"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fuentes/barlow-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Ext"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fuentes/barlow-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Chakra Ext"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fuentes/chakra-petch-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Chakra Ext"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fuentes/chakra-petch-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Chakra Ext"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fuentes/chakra-petch-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Ext"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fuentes/jetbrains-mono-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Ext"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fuentes/jetbrains-mono-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Ext"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fuentes/jetbrains-mono-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
 :root {
   --background: #0a0d13;
   --surface: #10151f;
@@ -119,8 +137,8 @@
 /* Terminal: monoespaciada, esquinas rectas, sin sombra, líneas de barrido
    como un monitor CRT. La estética "hacker en la sala de servidores". */
 .estilo-terminal {
-  --font-sans: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
-  --font-heading: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: "JetBrains Ext", var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-heading: "JetBrains Ext", var(--font-jetbrains-mono), ui-monospace, monospace;
   --glow: color-mix(in srgb, var(--accent) 26%, var(--background));
 }
 .estilo-terminal [class*="rounded"] { border-radius: 2px !important; }
@@ -311,8 +329,8 @@
   --color-silver: var(--silver);
   --color-gold: var(--gold);
   --color-platinum: var(--platinum);
-  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-chakra), var(--font-barlow), ui-sans-serif, sans-serif;
+  --font-sans: "Barlow Ext", var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Chakra Ext", var(--font-chakra), "Barlow Ext", var(--font-barlow), ui-sans-serif, sans-serif;
 }
 
 html, body {
@@ -1424,9 +1442,9 @@ h3,
 .casa-epic .casa-barra-logo { background: #2a2a2e; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2); }
 
 /* Títulos por casa. */
-.casa-ps h1, .casa-ps h2 { font-family: var(--font-barlow), sans-serif; font-weight: 300; text-transform: none; letter-spacing: 0.01em; }
-.casa-steam h2 { font-family: var(--font-barlow), sans-serif; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.08em; color: #fff; }
-.casa-epic h1, .casa-epic h2 { text-transform: none; font-family: var(--font-barlow), sans-serif; font-weight: 700; }
+.casa-ps h1, .casa-ps h2 { font-family: "Barlow Ext", var(--font-barlow), sans-serif; font-weight: 300; text-transform: none; letter-spacing: 0.01em; }
+.casa-steam h2 { font-family: "Barlow Ext", var(--font-barlow), sans-serif; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.08em; color: #fff; }
+.casa-epic h1, .casa-epic h2 { text-transform: none; font-family: "Barlow Ext", var(--font-barlow), sans-serif; font-weight: 700; }
 
 /* Destacado común */
 .casa-destacado { position: relative; margin-bottom: 2.75rem; }
@@ -1451,7 +1469,7 @@ h3,
 
 /* PlayStation: arte a sangre y baldosas arriba. */
 .casa-ps-escena { position: relative; min-height: 28rem; overflow: hidden; border-radius: 20px; }
-.casa-ps-escena .casa-titulo { font-family: var(--font-barlow), sans-serif; font-weight: 300; letter-spacing: -0.01em; }
+.casa-ps-escena .casa-titulo { font-family: "Barlow Ext", var(--font-barlow), sans-serif; font-weight: 300; letter-spacing: -0.01em; }
 .casa-ps-baldosas { display: flex; align-items: flex-start; gap: 0.625rem; overflow-x: auto; padding: 0.25rem; scrollbar-width: none; }
 .casa-ps-baldosa {
   height: 3.5rem; width: 3.5rem; flex-shrink: 0; overflow: hidden; border-radius: 12px;
@@ -1479,7 +1497,7 @@ h3,
 @media (min-width: 900px) { .casa-steam-capsula { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
 .casa-steam-principal { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
 .casa-steam-lado { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem 1.25rem 1.25rem; background: linear-gradient(180deg, #2a3f5a, #0f1922); }
-.casa-steam-lado .casa-titulo { font-family: var(--font-barlow), sans-serif; font-size: 1.5rem; font-weight: 600; }
+.casa-steam-lado .casa-titulo { font-family: "Barlow Ext", var(--font-barlow), sans-serif; font-size: 1.5rem; font-weight: 600; }
 .casa-steam-miniaturas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.375rem; }
 .casa-steam-miniaturas button { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; opacity: 0.6; outline: 1px solid transparent; transition: opacity 150ms, outline-color 150ms; }
 .casa-steam-miniaturas button:hover, .casa-steam-miniaturas button[data-activa] { opacity: 1; outline-color: #66c0f4; }
@@ -1584,7 +1602,7 @@ h3,
 .manual-apartados { display: grid; gap: 1.75rem 3rem; }
 @media (min-width: 768px) { .manual-apartados { grid-template-columns: 1fr 1fr; } }
 .manual-apartado { max-width: 62ch; }
-.manual-apartado-titulo { margin-bottom: 0.375rem; font-family: var(--font-barlow), sans-serif; font-size: 1.0625rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--foreground); }
+.manual-apartado-titulo { margin-bottom: 0.375rem; font-family: "Barlow Ext", var(--font-barlow), sans-serif; font-size: 1.0625rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--foreground); }
 .manual-ir {
   display: inline-block;
   margin-top: 0.5rem;
@@ -1605,7 +1623,7 @@ h3,
   border: 1px solid var(--border);
   border-bottom-width: 3px;
   border-radius: 6px;
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: "JetBrains Ext", var(--font-jetbrains-mono), ui-monospace, monospace;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--foreground);

@@ -134,11 +134,34 @@ export async function POST(request: Request) {
     const nombre = firstName?.trim().slice(0, 50) || null;
     const apellido = lastName?.trim().slice(0, 50) || null;
     const nombreVisible = [nombre, apellido].filter(Boolean).join(" ");
+    // Solo si se han tocado esos dos campos (30 nov 2026): quien los rellenó
+    // cuando no se usaban para nada (y creía que eran privados) no tiene que
+    // verlos publicados por cambiar el fondo o el color.
+    // Se compara con lo que ENSEÑABA el formulario, con la misma regla que
+    // ProfileForm: sin nombre propio guardado, el nombre de Google o Discord
+    // partido en nombre + apellidos (salvo que el visible sea ya el @).
+    const [antes] = await db
+      .select({ firstName: users.firstName, lastName: users.lastName, name: users.name, handle: users.handle })
+      .from(users)
+      .where(eq(users.id, session.user.id))
+      .limit(1);
+    let mostrado: [string | null, string | null] = [antes?.firstName ?? null, antes?.lastName ?? null];
+    if (antes && antes.firstName == null && antes.lastName == null && antes.name && antes.name !== antes.handle) {
+      const [n, ...resto] = antes.name.trim().split(/\s+/);
+      mostrado = [n || null, resto.join(" ") || null];
+    }
+    const nombreTocado = !antes || mostrado[0] !== nombre || mostrado[1] !== apellido;
     await db.update(users).set({
       ...(handleNormalizado ? { handle: handleNormalizado } : {}),
       firstName: nombre,
       lastName: apellido,
-      name: nombreVisible || sql`coalesce(${handleNormalizado}, ${users.handle})`,
+      // Vacíos = «enséñame el @», siempre (así sigue al @ si cambia); con
+      // nombre, solo si se ha tocado.
+      ...(!nombreVisible
+        ? { name: sql`coalesce(${handleNormalizado}, ${users.handle})` }
+        : nombreTocado
+          ? { name: nombreVisible }
+          : {}),
       timezone: zona,
       profileTitle: profileTitle?.trim().slice(0, 60) || null,
       profileBackgroundGameId: profileBackgroundGameId?.trim().slice(0, 200) || null,

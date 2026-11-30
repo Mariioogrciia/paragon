@@ -33,7 +33,7 @@ import { TrophyRecommendations } from "@/components/TrophyRecommendations";
 import { paragonProgress } from "@/lib/level";
 import { PLATFORM_LABEL } from "@/lib/types";
 import { CollapsibleSection } from "@/components/CollapsibleSection";
-import { esPlatinoEquivalente, nadaQueCazar } from "@/lib/stats";
+import { nadaQueCazar } from "@/lib/stats";
 import { Landing } from "@/components/landing/Portada";
 import { SlidersHorizontal } from "lucide-react";
 import { getPanelOculto, type SeccionPanel } from "@/lib/panelPreferences";
@@ -79,7 +79,7 @@ async function Inicio() {
 
   // Detector de Atascos: solo tiene sentido mirarlo si hay un juego anclado
   // Y todavía no está platinado/100% (un juego ya terminado no se "atasca").
-  const juegoAnclado = games.find((g) => g.isPinned && !esPlatinoEquivalente(g)) ?? null;
+  const juegoAnclado = games.find((g) => g.isPinned && !nadaQueCazar(g)) ?? null;
 
   // Secciones ocultas por el usuario (Ajustes → Ocultar): ni se pintan ni
   // se piden sus datos.

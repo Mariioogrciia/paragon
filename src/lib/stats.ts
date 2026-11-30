@@ -68,11 +68,10 @@ export function esPlatinoEquivalente(
 export function nadaQueCazar(
   game: Pick<Game, "earned" | "platform" | "progressPercent" | "earnedTotal" | "definedTotal">,
 ): boolean {
-  return (
-    esPlatinoEquivalente(game) ||
-    game.progressPercent >= 100 ||
-    (game.definedTotal > 0 && game.earnedTotal >= game.definedTotal)
-  );
+  // Por el porcentaje, no por earnedTotal >= definedTotal: el resumen de
+  // PSN ha llegado a contar de más (27 donde la consola dice 25) y el juego
+  // desaparecía de lo pendiente sin estar acabado.
+  return esPlatinoEquivalente(game) || game.progressPercent >= 100;
 }
 
 export function gameProgress(game: Game): GameProgress {

@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import { and, eq, isNull, lt, ne, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, lt, ne, not, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { games, notificationLog, platformAccounts, rateLimits, sessions, syncRuns, userGames, userTrophies } from "@/db/schema";
 import { resyncLibraries } from "@/lib/profiles";
+import { plataformasPausadas } from "@/lib/ajustesSistema";
 import { syncGameTrophies } from "@/lib/sync";
 import { pegiPorTitulo } from "@/lib/igdb/client";
 import { HORAS_CADUCIDAD, HORAS_CADUCIDAD_XBOX } from "@/lib/syncHealth";
@@ -196,6 +197,7 @@ export async function GET(request: Request) {
   // nada útil). `lastAttemptedAt` sí avanza aunque falle, así que una
   // cuenta rota vuelve a intentarse de vez en cuando pero ya no bloquea a
   // las demás.
+  const pausadas = [...(await plataformasPausadas())] as (typeof platformAccounts.$inferSelect)["platform"][];
   const pendientes = await db
     .select({
       userId: platformAccounts.userId,
@@ -208,7 +210,14 @@ export async function GET(request: Request) {
     // `min(...)` de abajo, esas personas salían las primeras en TODAS las
     // pasadas aunque su PSN se acabara de sincronizar, ocupando huecos (una
     // con 301 juegos, decenas de segundos cada vez).
-    .where(and(ne(platformAccounts.platform, "epic"), eq(platformAccounts.isPublic, true)))
+    // Las pausadas desde Admin, tampoco: resyncLibraries las salta igual.
+    .where(
+      and(
+        ne(platformAccounts.platform, "epic"),
+        eq(platformAccounts.isPublic, true),
+        pausadas.length > 0 ? not(inArray(platformAccounts.platform, pausadas)) : undefined,
+      ),
+    )
     .groupBy(platformAccounts.userId)
     // Solo quien lleve más de HORAS_ENTRE_RESYNC sin intentarse (7 oct 2026):
     // antes cada llamada (cada 10 min desde GitHub) resincronizaba a los 4
@@ -228,6 +237,15 @@ export async function GET(request: Request) {
       agotado = true;
       break;
     }
+
+    // Intento apuntado ANTES de empezar (30 nov 2026): si se abandona por el
+    // tope duro, la sincronización sigue por detrás; sin esto, la siguiente
+    // pasada volvía a coger a la misma persona y las dos escribían a la vez.
+    await db
+      .update(platformAccounts)
+      .set({ lastAttemptedAt: new Date() })
+      .where(eq(platformAccounts.userId, fila.userId))
+      .catch((error) => console.error("[cron-sync] apuntar intento", error));
 
     try {
       const juegos = await conTope(resyncLibraries(fila.userId), arranque);

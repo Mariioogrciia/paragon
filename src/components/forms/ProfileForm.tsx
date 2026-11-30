@@ -127,7 +127,9 @@ export function ProfileForm({
   // Discord (17 nov 2026): es el que se ve en el perfil, y así guardar otra
   // cosa (el fondo, el color) no lo cambia sin querer.
   const [nombreOAuth, ...apellidosOAuth] = (user.name ?? "").trim().split(/\s+/);
-  const sinNombrePropio = user.firstName == null && user.lastName == null;
+  // Si el nombre visible es el @ (lo pone el servidor al dejarlos vacíos),
+  // no se copia: guardarlo como nombre lo dejaría fijo aunque cambie el @.
+  const sinNombrePropio = user.firstName == null && user.lastName == null && user.name !== user.handle;
   const inicial = useState(() => ({
     handle: user.handle ?? "",
     firstName: user.firstName ?? (sinNombrePropio ? nombreOAuth ?? "" : ""),

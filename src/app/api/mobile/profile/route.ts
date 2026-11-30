@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { errorMovil } from "@/lib/mensajesApi";
+import { contieneLenguajeOfensivo } from "@/lib/contentFilter";
 
 /** Guarda nombre/foto de Ajustes del perfil — `{ "name": "...", "image": "https://..." | null }`. */
 export async function POST(req: Request) {
@@ -18,11 +19,16 @@ export async function POST(req: Request) {
   }
 
   const body = await req.json().catch(() => null);
-  const name = typeof body?.name === "string" ? body.name.trim() : "";
+  // Mismo tope que la web (50) y el mismo filtro (30 nov 2026): este nombre
+  // se ve en perfiles, rankings y comentarios.
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 50) : "";
   const image = typeof body?.image === "string" ? body.image.trim() : null;
 
   if (!name) {
     return errorMovil(req, "El nombre a mostrar no puede estar vacío.", 400);
+  }
+  if (contieneLenguajeOfensivo(name)) {
+    return errorMovil(req, "Ese nombre no está permitido.", 400);
   }
 
   await setProfileInfo(userId, name, image || null);
