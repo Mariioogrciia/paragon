@@ -1,23 +1,26 @@
-Paragon bringt deine PlayStation-Trophäen und deine Steam- und Xbox-Erfolge an einem Ort zusammen. Gib einfach deine öffentliche ID ein: keine Passwörter oder Tokens von irgendeiner Plattform.
+Paragon bringt deine PlayStation-Trophäen und deine Erfolge von Steam, Xbox, Epic Games und RetroAchievements an einem Ort zusammen. Einfach deine öffentliche ID eingeben: keine Passwörter oder Tokens irgendeiner Plattform.
 
 🏆 DEIN FORTSCHRITT, KLAR
-• Deine ganze Bibliothek mit dem Fortschritt jedes Spiels, auf allen drei Plattformen.
-• Ein Tagebuch für jedes Platin: wann du jede Trophäe geholt hast, deine größte Hürde und deine größte Leistung.
-• Statistiken für deine Woche, dein Jahr und insgesamt, dein Jagdstil und deine Lieblingsstunde.
-• Fokus-Modus: die nächste Trophäe und was bis zum Platin noch fehlt.
+• Deine ganze Bibliothek mit dem Fortschritt jedes Spiels, von all deinen Plattformen.
+• „Kurz vor Platin“: die Spiele, die du am ehesten abschließt.
+• Meine Jagden: Wähle die Spiele, die du auf Platin bringen willst, und hab sie immer oben.
+• Ein Platin-Plan für jedes Spiel: zuerst das Verpassbare, dann der Rest.
+• Das Tagebuch jeder Platin: wann du jede Trophäe geholt hast, deine größte Hürde und deine größte Leistung.
+• Statistiken für deine Woche, deinen Monat, dein Jahr und insgesamt, dazu die Zeitleiste jedes Spiels mit Zoom.
+• Fokusmodus: deine nächste Trophäe und was bis zur Platin fehlt.
 
 👥 MIT DEINEN FREUNDEN
-• Monatsliga, private Ligen und Clans: miss dich mit wem du willst.
+• Monatsliga, private Ligen und Clans: Tritt gegen wen du willst an.
 • Vergleiche deine Trophäen mit denen eines Freundes.
-• Sitzungen, um Online-Trophäen gemeinsam zu holen.
-• Teile dein Platin mit einer Karte, fertig für Instagram oder TikTok.
+• Sitzungen, um Online-Trophäen in der Gruppe zu holen.
+• Teile deine Platins und deinen Monatsrückblick mit einem Bild für Instagram oder TikTok.
 
 🔔 NICHTS VERPASSEN
-• Benachrichtigungen, wenn du eine Trophäe holst, wenn dich ein Freund in der Liga überholt oder wenn ein gewünschtes Spiel billiger wird.
-• Ein Widget mit deinem angehefteten Spiel.
+• Benachrichtigungen, wenn du eine Trophäe holst, wenn dir nur noch eine bis zur Platin fehlt, wenn ein Spiel verpassbare Trophäen hat, wenn dich ein Freund in der Liga überholt oder wenn ein gewünschtes Spiel im Preis fällt.
+• Widget mit deinem angehefteten Spiel.
 
-Paragon liest nur deine öffentlichen Daten. Auf PlayStation muss dein Trophäenprofil öffentlich sein; auf Steam dein Profil und „Spieldetails“. Die App sagt dir genau, was fehlt.
+Paragon liest nur deine öffentlichen Daten. Bei PlayStation muss dein Trophäenprofil öffentlich sein; bei Steam dein Profil und „Spieldetails“. Die App sagt dir genau, was fehlt.
 
-Verfügbar auf Deutsch, Englisch, Spanisch, Französisch, Italienisch und Portugiesisch.
+Verfügbar auf Spanisch, Englisch, Deutsch, Französisch, Italienisch und Portugiesisch.
 
-Paragon steht in keiner Verbindung zu Sony Interactive Entertainment, Valve oder Microsoft.
+Paragon ist nicht mit Sony Interactive Entertainment, Valve, Microsoft oder Epic Games verbunden.

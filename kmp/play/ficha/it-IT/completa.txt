@@ -1,23 +1,26 @@
-Paragon riunisce in un solo posto i tuoi trofei PlayStation e i tuoi obiettivi Steam e Xbox. Scrivi il tuo ID pubblico ed è fatta: niente password né token di nessuna piattaforma.
+Paragon riunisce in un solo posto i tuoi trofei PlayStation e i tuoi obiettivi di Steam, Xbox, Epic Games e RetroAchievements. Inserisci il tuo ID pubblico e basta: nessuna password o token di nessuna piattaforma.
 
 🏆 I TUOI PROGRESSI, CHIARI
-• Tutta la tua libreria con i progressi di ogni gioco, delle tre piattaforme.
+• Tutta la tua libreria con i progressi di ogni gioco, su tutte le tue piattaforme.
+• «A un passo dal platino»: i giochi più vicini alla fine.
+• Le mie cacce: scegli i giochi che vuoi platinare e tienili sempre in cima.
+• Un piano per il platino di ogni gioco: prima ciò che si può perdere, poi il resto.
 • Il diario di ogni platino: quando hai ottenuto ogni trofeo, il tuo muro più grande e la tua impresa migliore.
-• Statistiche della tua settimana, del tuo anno e di sempre, il tuo stile di caccia e la tua ora preferita.
-• Modalità Focus: il prossimo trofeo da prendere e quanto ti manca per il platino.
+• Statistiche della settimana, del mese, dell'anno e di sempre, e la cronologia di ogni gioco con zoom.
+• Modalità Focus: il prossimo trofeo e cosa ti manca per il platino.
 
 👥 CON I TUOI AMICI
 • Lega mensile, leghe private e clan: sfida chi vuoi.
 • Confronta i tuoi trofei con quelli di un amico.
 • Sessioni per ottenere trofei online in gruppo.
-• Condividi i tuoi platini con una card pronta per Instagram o TikTok.
+• Condividi i tuoi platini e il riepilogo del mese con un'immagine pronta per Instagram o TikTok.
 
-🔔 SENZA PERDERTI NULLA
-• Notifiche quando ottieni un trofeo, quando un amico ti supera in lega o quando cala il prezzo di un gioco che desideri.
+🔔 NON PERDERTI NULLA
+• Avvisi quando ottieni un trofeo, quando ti manca un solo trofeo al platino, quando un gioco ha trofei perdibili, quando un amico ti supera nella lega o quando un gioco che vuoi cala di prezzo.
 • Widget con il tuo gioco fissato.
 
-Paragon legge solo i tuoi dati pubblici. Per PlayStation, il tuo profilo trofei deve essere pubblico; su Steam, il profilo e «Dettagli dei giochi». L'app ti dice esattamente cosa manca.
+Paragon legge solo i tuoi dati pubblici. Per PlayStation, il tuo profilo trofei deve essere pubblico; su Steam, il profilo e «Dettagli di gioco». L'app ti dice esattamente cosa manca.
 
-Disponibile in italiano, inglese, spagnolo, tedesco, francese e portoghese.
+Disponibile in spagnolo, inglese, tedesco, francese, italiano e portoghese.
 
-Paragon non è affiliato a Sony Interactive Entertainment, Valve o Microsoft.
+Paragon non è affiliato a Sony Interactive Entertainment, Valve, Microsoft o Epic Games.

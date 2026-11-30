@@ -1,23 +1,26 @@
-Paragon brings your PlayStation trophies and your Steam and Xbox achievements together in one place. Just enter your public ID: no passwords or tokens from any platform.
+Paragon brings your PlayStation trophies and your Steam, Xbox, Epic Games and RetroAchievements achievements together in one place. Just enter your public ID: no passwords or tokens from any platform.
 
-🏆 YOUR PROGRESS, CLEARLY
-• Your whole library with the progress of every game, across the three platforms.
-• A diary for every platinum: when you earned each trophy, your hardest wall and your biggest feat.
-• Stats for your week, your year and all time, your hunting style and your favourite hour.
-• Focus mode: the next trophy to go for and what's left for the platinum.
+🏆 YOUR PROGRESS, CLEAR
+• Your whole library with each game's progress, across all your platforms.
+• "One step from platinum": the games you're closest to finishing.
+• My hunts: pick the games you want to platinum and keep them at the top.
+• A platinum plan for each game: missables first, then everything else.
+• Each platinum's diary: when you earned every trophy, your biggest wall and your biggest feat.
+• Stats for your week, month, year and all time, plus each game's timeline with zoom.
+• Focus mode: your next trophy and what's left for the platinum.
 
 👥 WITH YOUR FRIENDS
-• Monthly league, private leagues and clans: compete with anyone you like.
+• Monthly league, private leagues and clans: compete with whoever you want.
 • Compare your trophies with a friend's.
 • Sessions to earn online trophies as a group.
-• Share your platinums with a card ready for Instagram or TikTok.
+• Share your platinums and your month's recap with an image ready for Instagram or TikTok.
 
-🔔 DON'T MISS A THING
-• Notifications when you earn a trophy, when a friend overtakes you in the league or when a game you want drops in price.
-• A widget with your pinned game.
+🔔 NEVER MISS A THING
+• Alerts when you earn a trophy, when you're one away from the platinum, when a game has missable trophies, when a friend overtakes you in the league or when a game you want drops in price.
+• Widget with your pinned game.
 
-Paragon only reads your public data. On PlayStation, your trophy profile must be public; on Steam, your profile and "Game details". The app tells you exactly what's missing.
+Paragon only reads your public data. For PlayStation, your trophy profile must be public; on Steam, your profile and "Game details". The app tells you exactly what's missing.
 
-Available in English, Spanish, German, French, Italian and Portuguese.
+Available in Spanish, English, German, French, Italian and Portuguese.
 
-Paragon is not affiliated with Sony Interactive Entertainment, Valve or Microsoft.
+Paragon is not affiliated with Sony Interactive Entertainment, Valve, Microsoft or Epic Games.

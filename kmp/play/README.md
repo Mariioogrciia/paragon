@@ -1,6 +1,8 @@
 # Publicar Paragon en Google Play
 
-Todo lo que pide la tienda ya está preparado aquí (16 oct 2026). Lo único
+Todo lo que pide la tienda ya está preparado aquí (16 oct 2026; textos al
+día el 30 nov 2026, con Epic, RetroAchievements, Mis cazas y los avisos
+nuevos). Para el iPhone, ver `kmp/appstore/README.md`. Lo único
 que no se puede hacer desde el código es la cuenta de desarrollador, el
 pago y rellenar los formularios de Play Console. Esta guía dice qué poner
 en cada uno.
@@ -105,6 +107,8 @@ Sitio web: la dirección de la web (o el dominio propio cuando lo haya).
     (reseñas, comentarios, notas) — funcionalidad de la app.
   - *Identificadores del dispositivo*: el token de notificaciones de
     Firebase — para los avisos.
+  - *Fotos y vídeos* → Fotos: la foto de perfil, **solo si la subes** desde
+    Ajustes — funcionalidad de la app (se ve en tu perfil); opcional.
   - Compartidos con terceros: no (Firebase y el alojamiento son
     proveedores que trabajan para la app, eso no cuenta como compartir).
   - Sin analíticas ni informes de fallos en la app (solo usa Firebase
@@ -146,7 +150,8 @@ final de la ficha de cada juego, siempre después del consentimiento.
    (`ca-app-pub-…/…`). La siguiente ejecución de "Publicar en las tiendas"
    ya sale con anuncios. Las compilaciones de depuración usan siempre el
    bloque de prueba de Google: **nunca pinches tus propios anuncios**.
-4. En Vercel, la variable `ADMOB_APP_ID` (el mismo valor) y redesplegar: así
+4. En el secret `ENV_PRODUCCION` de GitHub, la variable `ADMOB_APP_ID` (el
+   mismo valor) y volver a lanzar «Desplegar en Cloud Run»: así
    sale `https://<la web>/app-ads.txt`, que AdMob busca en el sitio web de
    la ficha de Play, y la política de privacidad nombra AdMob.
 5. Play Console: "Anuncios: sí", el formulario del ID de publicidad y
