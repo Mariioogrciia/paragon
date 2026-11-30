@@ -51,6 +51,12 @@ export function Footer() {
             {t("terminos")}
           </Link>
           <Link
+            href="/aviso-legal"
+            className="font-medium text-muted hover:text-foreground transition-colors"
+          >
+            {t("avisoLegal")}
+          </Link>
+          <Link
             href="/apoyar"
             className="font-medium text-muted hover:text-foreground transition-colors"
           >

@@ -52,7 +52,8 @@
     "noAfiliado": "Não afiliado à Sony nem à Valve",
     "publicidad": "Publicidade",
     "gestionarCookies": "Gerir cookies",
-    "apoyar": "Apoiar o Paragon"
+    "apoyar": "Apoiar o Paragon",
+    "avisoLegal": "Aviso legal"
   },
   "CookieBanner": {
     "ariaLabel": "Aviso de cookies",
@@ -741,5 +742,22 @@
     "que": "O teu perfil, a biblioteca e o progresso guardados no Paragon, as tuas ligas, clãs, amigos, avisos, definições e as sessões abertas. As tuas contas da PlayStation, do Steam, da Xbox ou da Epic não são tocadas: o Paragon só lia os teus dados públicos.",
     "sinAccesoTitulo": "Não consegues entrar?",
     "sinAcceso": "Escreve-nos para <email>mario.meca2005@gmail.com</email> a partir do email com que entras e apagamo-la no máximo em 30 dias."
+  },
+  "AvisoLegal": {
+    "titulo": "Aviso legal",
+    "ultimaActualizacion": "Última atualização: novembro de 2026",
+    "s1t": "Quem está por trás do Paragon",
+    "s1": "Em cumprimento do artigo 10.º da Lei espanhola 34/2002, de Serviços da Sociedade da Informação e Comércio Eletrónico (LSSI-CE), estes são os dados do titular deste site:",
+    "titular": "<strong>Titular:</strong> Mario García",
+    "nif": "<strong>NIF:</strong> {valor}",
+    "direccion": "<strong>Morada:</strong> {valor}",
+    "contacto": "<strong>Contacto:</strong> <email>mario.meca2005@gmail.com</email>",
+    "sitio": "<strong>Site:</strong> www.paragontrophies.com",
+    "s2t": "O que é e condições de utilização",
+    "s2": "O Paragon é um rastreador gratuito de troféus e conquistas de videojogos, desenvolvido como projeto pessoal. As condições de utilização estão nos <terminosLink>Termos e condições</terminosLink>.",
+    "s3t": "Propriedade intelectual",
+    "s3": "O design, o código e os textos do Paragon pertencem ao seu titular. Os nomes, logótipos, capas e ícones de jogos e troféus pertencem aos seus donos (Sony, Valve, Microsoft, Epic Games e os estúdios de cada jogo) e são mostrados apenas para os identificar. O Paragon <strong>não está afiliado</strong> a nenhum deles.",
+    "s4t": "Dados pessoais e lei aplicável",
+    "s4": "Como os teus dados são tratados está explicado na <privacidadLink>Política de privacidade</privacidadLink> e na <cookiesLink>Política de cookies</cookiesLink>. Este site rege-se pela legislação espanhola."
   }
 }

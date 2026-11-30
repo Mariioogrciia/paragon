@@ -16,6 +16,7 @@ export const NAMESPACES_GLOBALES = [
   "Shell.Error.texto",
   "Shell.Error.titulo",
   "Shell.Footer.apoyar",
+  "Shell.Footer.avisoLegal",
   "Shell.Footer.comoFunciona",
   "Shell.Footer.cookies",
   "Shell.Footer.desarrolladoPor",

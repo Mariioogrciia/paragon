@@ -52,7 +52,8 @@
     "noAfiliado": "Not affiliated with Sony or Valve",
     "publicidad": "Advertisement",
     "gestionarCookies": "Manage cookies",
-    "apoyar": "Support Paragon"
+    "apoyar": "Support Paragon",
+    "avisoLegal": "Legal notice"
   },
   "CookieBanner": {
     "ariaLabel": "Cookie notice",
@@ -741,5 +742,22 @@
     "que": "Your profile, the library and progress stored in Paragon, your leagues, clans, friends, notifications, settings and open sessions. Your PlayStation, Steam, Xbox or Epic accounts aren't touched: Paragon only read your public data.",
     "sinAccesoTitulo": "Can't sign in?",
     "sinAcceso": "Email us at <email>mario.meca2005@gmail.com</email> from the address you sign in with and we'll delete it within 30 days."
+  },
+  "AvisoLegal": {
+    "titulo": "Legal notice",
+    "ultimaActualizacion": "Last updated: November 2026",
+    "s1t": "Who is behind Paragon",
+    "s1": "In compliance with Article 10 of Spanish Law 34/2002 on Information Society Services and E-Commerce (LSSI-CE), these are the details of the owner of this website:",
+    "titular": "<strong>Owner:</strong> Mario García",
+    "nif": "<strong>Tax ID (NIF):</strong> {valor}",
+    "direccion": "<strong>Address:</strong> {valor}",
+    "contacto": "<strong>Contact:</strong> <email>mario.meca2005@gmail.com</email>",
+    "sitio": "<strong>Website:</strong> www.paragontrophies.com",
+    "s2t": "What it is and terms of use",
+    "s2": "Paragon is a free trophy and achievement tracker for video games, built as a personal project. The terms of use are in the <terminosLink>Terms and conditions</terminosLink>.",
+    "s3t": "Intellectual property",
+    "s3": "Paragon's design, code and texts belong to its owner. Game and trophy names, logos, covers and icons belong to their owners (Sony, Valve, Microsoft, Epic Games and each game's studio) and are shown only to identify them. Paragon is <strong>not affiliated</strong> with any of them.",
+    "s4t": "Personal data and applicable law",
+    "s4": "How your data is handled is explained in the <privacidadLink>Privacy policy</privacidadLink> and the <cookiesLink>Cookie policy</cookiesLink>. This website is governed by Spanish law."
   }
 }

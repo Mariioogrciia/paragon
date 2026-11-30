@@ -52,7 +52,8 @@
     "noAfiliado": "Nicht verbunden mit Sony oder Valve",
     "publicidad": "Anzeige",
     "gestionarCookies": "Cookies verwalten",
-    "apoyar": "Paragon unterstützen"
+    "apoyar": "Paragon unterstützen",
+    "avisoLegal": "Impressum"
   },
   "CookieBanner": {
     "ariaLabel": "Cookie-Hinweis",
@@ -741,5 +742,22 @@
     "que": "Dein Profil, die in Paragon gespeicherte Bibliothek und dein Fortschritt, deine Ligen, Clans, Freunde, Benachrichtigungen, Einstellungen und offenen Sitzungen. Deine PlayStation-, Steam-, Xbox- oder Epic-Konten bleiben unberührt: Paragon hat nur deine öffentlichen Daten gelesen.",
     "sinAccesoTitulo": "Du kommst nicht mehr rein?",
     "sinAcceso": "Schreib uns an <email>mario.meca2005@gmail.com</email> von der Adresse, mit der du dich anmeldest, und wir löschen es innerhalb von 30 Tagen."
+  },
+  "AvisoLegal": {
+    "titulo": "Impressum",
+    "ultimaActualizacion": "Zuletzt aktualisiert: November 2026",
+    "s1t": "Wer hinter Paragon steht",
+    "s1": "Gemäß Artikel 10 des spanischen Gesetzes 34/2002 über Dienste der Informationsgesellschaft und den elektronischen Geschäftsverkehr (LSSI-CE) sind dies die Angaben zum Betreiber dieser Website:",
+    "titular": "<strong>Betreiber:</strong> Mario García",
+    "nif": "<strong>Steuernummer (NIF):</strong> {valor}",
+    "direccion": "<strong>Anschrift:</strong> {valor}",
+    "contacto": "<strong>Kontakt:</strong> <email>mario.meca2005@gmail.com</email>",
+    "sitio": "<strong>Website:</strong> www.paragontrophies.com",
+    "s2t": "Was es ist und Nutzungsbedingungen",
+    "s2": "Paragon ist ein kostenloser Tracker für Trophäen und Erfolge in Videospielen, entwickelt als privates Projekt. Die Nutzungsbedingungen findest du in den <terminosLink>Nutzungsbedingungen</terminosLink>.",
+    "s3t": "Geistiges Eigentum",
+    "s3": "Design, Code und Texte von Paragon gehören dem Betreiber. Namen, Logos, Cover und Symbole von Spielen und Trophäen gehören ihren Inhabern (Sony, Valve, Microsoft, Epic Games und den Studios der Spiele) und werden nur zur Kennzeichnung gezeigt. Paragon ist mit keinem von ihnen <strong>verbunden</strong>.",
+    "s4t": "Personenbezogene Daten und anwendbares Recht",
+    "s4": "Wie deine Daten verarbeitet werden, steht in der <privacidadLink>Datenschutzerklärung</privacidadLink> und der <cookiesLink>Cookie-Richtlinie</cookiesLink>. Diese Website unterliegt spanischem Recht."
   }
 }

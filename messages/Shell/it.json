@@ -52,7 +52,8 @@
     "noAfiliado": "Non affiliato a Sony né a Valve",
     "publicidad": "Pubblicità",
     "gestionarCookies": "Gestisci cookie",
-    "apoyar": "Sostieni Paragon"
+    "apoyar": "Sostieni Paragon",
+    "avisoLegal": "Note legali"
   },
   "CookieBanner": {
     "ariaLabel": "Avviso sui cookie",
@@ -741,5 +742,22 @@
     "que": "Il tuo profilo, la libreria e il progresso salvati in Paragon, le tue leghe, clan, amici, avvisi, impostazioni e le sessioni aperte. I tuoi account PlayStation, Steam, Xbox o Epic non vengono toccati: Paragon leggeva solo i tuoi dati pubblici.",
     "sinAccesoTitulo": "Non riesci ad accedere?",
     "sinAcceso": "Scrivici a <email>mario.meca2005@gmail.com</email> dall'email con cui accedi e lo cancelliamo entro un massimo di 30 giorni."
+  },
+  "AvisoLegal": {
+    "titulo": "Note legali",
+    "ultimaActualizacion": "Ultimo aggiornamento: novembre 2026",
+    "s1t": "Chi c'è dietro Paragon",
+    "s1": "In conformità con l'articolo 10 della legge spagnola 34/2002 sui servizi della società dell'informazione e il commercio elettronico (LSSI-CE), questi sono i dati del titolare di questo sito:",
+    "titular": "<strong>Titolare:</strong> Mario García",
+    "nif": "<strong>Codice fiscale (NIF):</strong> {valor}",
+    "direccion": "<strong>Indirizzo:</strong> {valor}",
+    "contacto": "<strong>Contatto:</strong> <email>mario.meca2005@gmail.com</email>",
+    "sitio": "<strong>Sito web:</strong> www.paragontrophies.com",
+    "s2t": "Che cos'è e condizioni d'uso",
+    "s2": "Paragon è un tracker gratuito di trofei e obiettivi dei videogiochi, sviluppato come progetto personale. Le condizioni d'uso sono nei <terminosLink>Termini e condizioni</terminosLink>.",
+    "s3t": "Proprietà intellettuale",
+    "s3": "Il design, il codice e i testi di Paragon appartengono al suo titolare. Nomi, loghi, copertine e icone di giochi e trofei appartengono ai rispettivi proprietari (Sony, Valve, Microsoft, Epic Games e gli studi di ogni gioco) e sono mostrati solo per identificarli. Paragon <strong>non è affiliato</strong> a nessuno di loro.",
+    "s4t": "Dati personali e legge applicabile",
+    "s4": "Come vengono trattati i tuoi dati è spiegato nell'<privacidadLink>Informativa sulla privacy</privacidadLink> e nella <cookiesLink>Politica sui cookie</cookiesLink>. Questo sito è regolato dalla legge spagnola."
   }
 }

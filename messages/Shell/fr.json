@@ -52,7 +52,8 @@
     "noAfiliado": "Non affilié à Sony ni à Valve",
     "publicidad": "Publicité",
     "gestionarCookies": "Gérer les cookies",
-    "apoyar": "Soutenir Paragon"
+    "apoyar": "Soutenir Paragon",
+    "avisoLegal": "Mentions légales"
   },
   "CookieBanner": {
     "ariaLabel": "Avis sur les cookies",
@@ -741,5 +742,22 @@
     "que": "Ton profil, la bibliothèque et la progression enregistrées dans Paragon, tes ligues, clans, amis, notifications, réglages et sessions ouvertes. Tes comptes PlayStation, Steam, Xbox ou Epic ne sont pas touchés : Paragon ne lisait que tes données publiques.",
     "sinAccesoTitulo": "Tu ne peux pas te connecter ?",
     "sinAcceso": "Écris-nous à <email>mario.meca2005@gmail.com</email> depuis l'adresse avec laquelle tu te connectes et on le supprime sous 30 jours."
+  },
+  "AvisoLegal": {
+    "titulo": "Mentions légales",
+    "ultimaActualizacion": "Dernière mise à jour : novembre 2026",
+    "s1t": "Qui est derrière Paragon",
+    "s1": "Conformément à l'article 10 de la loi espagnole 34/2002 sur les services de la société de l'information et le commerce électronique (LSSI-CE), voici les informations du titulaire de ce site :",
+    "titular": "<strong>Titulaire :</strong> Mario García",
+    "nif": "<strong>Numéro fiscal (NIF) :</strong> {valor}",
+    "direccion": "<strong>Adresse :</strong> {valor}",
+    "contacto": "<strong>Contact :</strong> <email>mario.meca2005@gmail.com</email>",
+    "sitio": "<strong>Site web :</strong> www.paragontrophies.com",
+    "s2t": "Ce que c'est et conditions d'utilisation",
+    "s2": "Paragon est un suivi gratuit des trophées et succès de jeux vidéo, développé comme projet personnel. Les conditions d'utilisation se trouvent dans les <terminosLink>Conditions d'utilisation</terminosLink>.",
+    "s3t": "Propriété intellectuelle",
+    "s3": "Le design, le code et les textes de Paragon appartiennent à son titulaire. Les noms, logos, jaquettes et icônes des jeux et trophées appartiennent à leurs propriétaires (Sony, Valve, Microsoft, Epic Games et les studios de chaque jeu) et ne sont affichés que pour les identifier. Paragon <strong>n'est affilié</strong> à aucun d'eux.",
+    "s4t": "Données personnelles et droit applicable",
+    "s4": "Le traitement de tes données est expliqué dans la <privacidadLink>Politique de confidentialité</privacidadLink> et la <cookiesLink>Politique de cookies</cookiesLink>. Ce site est régi par le droit espagnol."
   }
 }

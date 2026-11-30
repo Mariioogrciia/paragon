@@ -164,3 +164,16 @@ unset CRON_SECRET
 ```
 
 Para probarlo sin esperar: `gcloud scheduler jobs run paragon-sync --location=europe-west1`.
+
+### 8. Aviso legal: NIF y dirección (30 nov 2026)
+
+La página `/aviso-legal` enseña el titular y el contacto. El NIF y el
+domicilio que pide la LSSI a un sitio con actividad económica (anuncios,
+Ko-fi) no van en el código: añade al secret `ENV_PRODUCCION`
+
+```
+PARAGON_TITULAR_NIF="12345678Z"
+PARAGON_TITULAR_DIRECCION="Calle…, CP Ciudad (Provincia)"
+```
+
+y vuelve a lanzar «Desplegar en Cloud Run». Sin ellas, esas dos líneas no salen.

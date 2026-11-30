@@ -45,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${dominio}/eliminar-cuenta`, changeFrequency: "yearly", priority: 0.1 },
     { url: `${dominio}/cookies`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${dominio}/terminos`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${dominio}/aviso-legal`, changeFrequency: "yearly", priority: 0.1 },
   ];
 
   try {

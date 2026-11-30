@@ -52,7 +52,8 @@
     "noAfiliado": "No afiliado a Sony ni a Valve",
     "publicidad": "Publicidad",
     "gestionarCookies": "Gestionar cookies",
-    "apoyar": "Apoya Paragon"
+    "apoyar": "Apoya Paragon",
+    "avisoLegal": "Aviso legal"
   },
   "CookieBanner": {
     "ariaLabel": "Aviso de cookies",
@@ -741,5 +742,22 @@
     "que": "Tu perfil, la biblioteca y el progreso guardados en Paragon, tus ligas, clanes, amigos, avisos, ajustes y las sesiones abiertas. Tus cuentas de PlayStation, Steam, Xbox o Epic no se tocan: Paragon solo leía tus datos públicos.",
     "sinAccesoTitulo": "¿No puedes entrar?",
     "sinAcceso": "Escríbenos a <email>mario.meca2005@gmail.com</email> desde el correo con el que entras y la borramos en un máximo de 30 días."
+  },
+  "AvisoLegal": {
+    "titulo": "Aviso legal",
+    "ultimaActualizacion": "Última actualización: noviembre de 2026",
+    "s1t": "Quién está detrás de Paragon",
+    "s1": "En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), estos son los datos del titular de este sitio web:",
+    "titular": "<strong>Titular:</strong> Mario García",
+    "nif": "<strong>NIF:</strong> {valor}",
+    "direccion": "<strong>Domicilio:</strong> {valor}",
+    "contacto": "<strong>Contacto:</strong> <email>mario.meca2005@gmail.com</email>",
+    "sitio": "<strong>Sitio web:</strong> www.paragontrophies.com",
+    "s2t": "Qué es y condiciones de uso",
+    "s2": "Paragon es un rastreador de trofeos y logros de videojuegos, gratuito, desarrollado como proyecto personal. Las condiciones de uso están en los <terminosLink>Términos y condiciones</terminosLink>.",
+    "s3t": "Propiedad intelectual",
+    "s3": "El diseño, el código y los textos de Paragon son de su titular. Los nombres, logotipos, carátulas e iconos de juegos y trofeos pertenecen a sus dueños (Sony, Valve, Microsoft, Epic Games y los estudios de cada juego) y se muestran solo para identificarlos. Paragon <strong>no está afiliado</strong> a ninguno de ellos.",
+    "s4t": "Datos personales y ley aplicable",
+    "s4": "Cómo se tratan tus datos está en la <privacidadLink>Política de privacidad</privacidadLink> y en la <cookiesLink>Política de cookies</cookiesLink>. Este sitio se rige por la legislación española."
   }
 }
