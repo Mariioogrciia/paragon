@@ -198,6 +198,11 @@ export async function GET(request: Request) {
   // cuenta rota vuelve a intentarse de vez en cuando pero ya no bloquea a
   // las demás.
   const pausadas = [...(await plataformasPausadas())] as (typeof platformAccounts.$inferSelect)["platform"][];
+  const cuentasQueSeSincronizan = and(
+    ne(platformAccounts.platform, "epic"),
+    eq(platformAccounts.isPublic, true),
+    pausadas.length > 0 ? not(inArray(platformAccounts.platform, pausadas)) : undefined,
+  );
   const pendientes = await db
     .select({
       userId: platformAccounts.userId,
@@ -211,13 +216,7 @@ export async function GET(request: Request) {
     // pasadas aunque su PSN se acabara de sincronizar, ocupando huecos (una
     // con 301 juegos, decenas de segundos cada vez).
     // Las pausadas desde Admin, tampoco: resyncLibraries las salta igual.
-    .where(
-      and(
-        ne(platformAccounts.platform, "epic"),
-        eq(platformAccounts.isPublic, true),
-        pausadas.length > 0 ? not(inArray(platformAccounts.platform, pausadas)) : undefined,
-      ),
-    )
+    .where(cuentasQueSeSincronizan)
     .groupBy(platformAccounts.userId)
     // Solo quien lleve más de HORAS_ENTRE_RESYNC sin intentarse (7 oct 2026):
     // antes cada llamada (cada 10 min desde GitHub) resincronizaba a los 4
@@ -241,10 +240,12 @@ export async function GET(request: Request) {
     // Intento apuntado ANTES de empezar (30 nov 2026): si se abandona por el
     // tope duro, la sincronización sigue por detrás; sin esto, la siguiente
     // pasada volvía a coger a la misma persona y las dos escribían a la vez.
+    // Solo las cuentas que se van a intentar (las mismas de la cola): si no,
+    // Admin enseñaba Epic o las privadas como «intentadas» sin tocarlas.
     await db
       .update(platformAccounts)
       .set({ lastAttemptedAt: new Date() })
-      .where(eq(platformAccounts.userId, fila.userId))
+      .where(and(eq(platformAccounts.userId, fila.userId), cuentasQueSeSincronizan))
       .catch((error) => console.error("[cron-sync] apuntar intento", error));
 
     try {

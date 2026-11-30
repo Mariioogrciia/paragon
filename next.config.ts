@@ -76,6 +76,12 @@ const nextConfig: NextConfig = {
   //   "allow-popups" para no romper ventanas que abra Paragon.
   async headers() {
     return [
+      // Las fuentes latin-ext de public/fuentes (globals.css), un año y sin
+      // revalidar (30 nov 2026): no cambian nunca; si cambiaran, con otro nombre.
+      {
+        source: "/fuentes/:archivo*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       {
         source: "/:path*",
         headers: [

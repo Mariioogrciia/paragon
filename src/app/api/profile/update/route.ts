@@ -131,8 +131,10 @@ export async function POST(request: Request) {
     // antes se guardaban aparte y en el perfil, rankings y comentarios salía
     // siempre el nombre completo que dio Google o Discord al registrarse.
     // Vacíos, se ve el @.
-    const nombre = firstName?.trim().slice(0, 50) || null;
-    const apellido = lastName?.trim().slice(0, 50) || null;
+    // Por caracteres (Array.from), no por unidades UTF-16: un emoji en la
+    // posición 50 se partía y quedaba «�».
+    const nombre = Array.from(firstName?.trim() ?? "").slice(0, 50).join("") || null;
+    const apellido = Array.from(lastName?.trim() ?? "").slice(0, 50).join("") || null;
     const nombreVisible = [nombre, apellido].filter(Boolean).join(" ");
     // Solo si se han tocado esos dos campos (30 nov 2026): quien los rellenó
     // cuando no se usaban para nada (y creía que eran privados) no tiene que

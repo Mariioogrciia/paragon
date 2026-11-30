@@ -116,7 +116,7 @@ export async function fetchLibrary(usuario: string): Promise<Game[]> {
         deviceLabel: j.ConsoleName ?? "Retro",
         iconUrl: medio(j.ImageIcon),
         lastPlayedAt: fechaRetro(j.MostRecentAwardedDate),
-        progressPercent: total > 0 ? Math.round((ganados / total) * 100) : 0,
+        progressPercent: total > 0 ? Math.floor((ganados / total) * 100) : 0, // hacia abajo: 100 solo con todo
         definedTotal: total,
         earnedTotal: ganados,
       };

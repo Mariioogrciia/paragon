@@ -302,7 +302,7 @@ export function bibliotecaDesdeResumenes(entries: AchievementsSummaryEntry[]): G
         title: e.product.name,
         deviceLabel: "PC",
         iconUrl: bestImage(e.baseOfferForSandbox?.keyImages),
-        progressPercent: total > 0 && cuadra ? Math.round((e.totalUnlocked / total) * 100) : 0,
+        progressPercent: total > 0 && cuadra ? Math.floor((e.totalUnlocked / total) * 100) : 0, // hacia abajo: 100 solo con todo
         definedTotal: total,
         earnedTotal: cuadra ? e.totalUnlocked : 0,
       };

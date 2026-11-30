@@ -7,6 +7,7 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { errorMovil } from "@/lib/mensajesApi";
 import { contieneLenguajeOfensivo } from "@/lib/contentFilter";
+import { esUrlHttp } from "@/lib/validacionPerfil";
 
 /** Guarda nombre/foto de Ajustes del perfil — `{ "name": "...", "image": "https://..." | null }`. */
 export async function POST(req: Request) {
@@ -21,7 +22,8 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   // Mismo tope que la web (50) y el mismo filtro (30 nov 2026): este nombre
   // se ve en perfiles, rankings y comentarios.
-  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 50) : "";
+  // Por caracteres, no por unidades UTF-16: así un emoji en la posición 50 no se parte.
+  const name = typeof body?.name === "string" ? Array.from(body.name.trim()).slice(0, 50).join("") : "";
   const image = typeof body?.image === "string" ? body.image.trim() : null;
 
   if (!name) {
@@ -29,6 +31,12 @@ export async function POST(req: Request) {
   }
   if (contieneLenguajeOfensivo(name)) {
     return errorMovil(req, "Ese nombre no está permitido.", 400);
+  }
+  // La foto, como en la web: solo una dirección http(s) de hasta 2048
+  // caracteres (30 nov 2026). Antes valía cualquier texto, también un
+  // data: de varios MB que se incrustaba en cada ranking.
+  if (image && !esUrlHttp(image)) {
+    return errorMovil(req, "La foto tiene que ser una dirección web (https://…).", 400);
   }
 
   await setProfileInfo(userId, name, image || null);

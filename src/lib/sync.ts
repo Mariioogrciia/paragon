@@ -874,7 +874,9 @@ export async function syncGameTrophies(
     platform === "steam" || platform === "xbox" || platform === "epic" || platform === "retro"
       ? {
           earnedTotal,
-          progressPercent: Math.round((earnedTotal / trophies.length) * 100),
+          // Hacia abajo (30 nov 2026): con Math.round, 199/200 salía 100 % y contaba
+          // como platino en rankings sin estar completo.
+          progressPercent: Math.floor((earnedTotal / trophies.length) * 100),
         }
       : platform === "psn"
         ? {

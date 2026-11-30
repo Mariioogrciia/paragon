@@ -117,7 +117,7 @@ async function main() {
     // lo guardado; y si no hay nada, a 0 y pendiente de sincronizar.
     const psn = await sql`
       update "user_game" ug
-      set "progressPercent" = least(100, round(100.0 * (
+      set "progressPercent" = least(100, floor(100.0 * (
             coalesce((ug."earned"->>'platinum')::int, 0) * 180 + coalesce((ug."earned"->>'gold')::int, 0) * 90 +
             coalesce((ug."earned"->>'silver')::int, 0) * 30 + coalesce((ug."earned"->>'bronze')::int, 0) * 15
           ) / nullif(
@@ -134,7 +134,7 @@ async function main() {
       from (
         select "userId", "gameId",
                count(*) filter (where earned) as ganados,
-               round(100.0 * count(*) filter (where earned) / count(*))::int as pct
+               floor(100.0 * count(*) filter (where earned) / count(*))::int as pct
         from "user_trophy"
         group by "userId", "gameId"
       ) l
@@ -142,6 +142,17 @@ async function main() {
     const sinLogros = await sql`
       update "user_game" set "progressPercent" = 0, "earnedTotal" = 0, "trophiesSyncedAt" = null
       where "progressPercent" > 100`;
+    // 100 % sin estar completo (30 nov 2026): con Math.round, 199/200 se
+    // guardaba como 100 y contaba como platino en rankings. Fuera de PSN (allí
+    // el porcentaje es el de Sony); como la biblioteca solo lo sube, sin esto
+    // se quedaría así para siempre. Idempotente.
+    const redondeados = await sql`
+      update "user_game" ug
+      set "progressPercent" = floor(100.0 * ug."earnedTotal" / g."definedTotal")::int
+      from "game" g
+      where g."id" = ug."gameId" and g."platform" <> 'psn' and ug."progressPercent" = 100
+        and g."definedTotal" > 0 and ug."earnedTotal" < g."definedTotal"`;
+    console.log("Al 100 % sin estar completos, corregidos:", redondeados.count);
     console.log("Porcentajes de más de 100 rehechos:", psn.count, "de PSN por metales,", conLogros.count, "con sus logros,", sinLogros.count, "pendientes de sincronizar");
   } finally {
     await sql.end();
