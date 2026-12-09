@@ -6,6 +6,118 @@ Partido del HANDOFF el 15 oct 2026, cuando pasaba de 2000 líneas.
 
 ## Noviembre de 2026
 
+### Auditoría de cierre, avisos nuevos, aviso legal y kits de tiendas (30 nov)
+
+- **Cron**: la cola va por la última cuenta que se sincroniza de verdad
+  (sin Epic, privadas ni plataformas pausadas), y el intento se apunta
+  antes de sincronizar (`bbfa24e`, `3384d48`, `a55b598`).
+- **Seguridad**: Next 16.4.2 → 16.4.6 (aviso publicado; el build se paraba
+  con «SecurityFatalError») y lockfile parcheado (zod, cadena de
+  firebase-admin): de 18 avisos a 4 moderados de drizzle-kit, solo de
+  desarrollo (`226ac18`, `60476f1`).
+- **Porcentajes hacia abajo** en todas partes (`lib/porcentaje.ts`,
+  `porcentajeHaciaAbajo`): con 199/200 salía 100 % y contaba como platino.
+  La corrección de lo guardado (`corregir-porcentajes.mts`) va en su paso
+  DESPUÉS de desplegar (`a55b598`, `b316a97`).
+- Nombre visible: solo cambia si se tocan Nombre/Apellido; tope de 50
+  caracteres de verdad (emojis enteros) y filtro de lenguaje también en la
+  app. Foto de perfil de la app: solo URL http(s) ≤ 2048. Si alguien baja
+  de nivel, el adorno que ya lleva se queda. Fuentes latin-ext bajo
+  demanda (`3384d48`, `a55b598`, `b316a97`).
+- **Aviso nuevo «¡A un trofeo del platino!»** (y «a un logro del 100 %»):
+  push, Discord y campana, una vez por juego, solo juegos jugados en los
+  últimos 14 días (`afcc89e`).
+- **Resumen del mes compartible**: `api/mes/[handle]`, imagen 1200×630 con
+  botón en `/ritmo` (`84ed50d`).
+- **Aviso legal (LSSI)** en `/aviso-legal`, 6 idiomas, en el pie y el
+  sitemap; NIF y domicilio por variable (CLOUD-RUN.md, paso 8) (`4a19b3c`).
+- App: el juego anclado usa `terminado` (regla `nadaQueCazar`) como la web
+  (`1a53d4f`).
+- **Tiendas**: ficha de Play al día en 6 idiomas y kit nuevo de la App
+  Store en `kmp/appstore` (guía, textos dentro de los límites de Apple,
+  privacidad, edades). Aviso: la norma 4.8 obliga a «Iniciar sesión con
+  Apple» si hay Google y Discord (`d2e8b51`).
+
+### Cron con el presupuesto de Cloud Run (19 nov)
+
+El cron seguía con los límites de cron-job.org (27 s): una biblioteca grande
+no terminaba nunca. Ahora 70 s, tope de 110 s y hasta 10 cuentas por pasada;
+Cloud Scheduler cada 30 min (CLOUD-RUN.md, paso 7) y GitHub de respaldo
+(`76af1d6`).
+
+### IGDB, nombre visible y fuentes locales (16-17 nov)
+
+- **IGDB solo empareja con el juego que se llama igual** y salió en su
+  plataforma (`lib/mismoTitulo.ts`, `esElMismoJuego`, `salioEn`); «The
+  Forest» se llevaba la carátula de otro. `scripts/migraciones/revisar-igdb.mts`
+  deshace los malos en cada despliegue (el primero deshizo 45 de 608). Se
+  afinó con los casos reales: coletillas de edición, años, ®/™ como espacio
+  (`8b15f0a`, `a8bb90c`, `a3cba6b`, `e7bb564`).
+- El fondo del perfil solo usa el arte de IGDB si es del juego elegido
+  (`46db8c9`).
+- **Cloud Run**: redirecciones y vueltas con el dominio y no con
+  `0.0.0.0:8080` (`origenPublico`/`urlPublica` en `lib/site.ts`, y un test)
+  (`9799176`).
+- Fuentes de la web desde el repo con `next/font/local`: el build fallaba al
+  bajar JetBrains Mono de Google y paraba todos los despliegues (`159bdb3`).
+- Lo que vio un amigo al probar: el nombre de Ajustes no se usaba en ningún
+  sitio, y «A un paso del platino» enseñaba juegos sin platino ya al 100 %
+  (regla `nadaQueCazar`) (`acb6a5c`).
+
+### PSN, NPSSO desde Admin, cronología con zoom y privacidad (12-15 nov)
+
+- **GTA V al 390 %**: Epic y PSN podían mandar porcentajes imposibles. Epic
+  se recalcula logro a logro y PSN por metales; luego PSN pasa a guardar lo
+  de Sony tal cual (ya no «solo sube») y la cuenta sale de la lista
+  completa con DLC (`aa5f23a`, `e02f441`, `27cad5a`, `3d9dff4`, `e753c1d`).
+- La migración de noviembre se lanza antes de cada despliegue (faltaba la
+  tabla `retirado` en producción y «A mis cazas» rompía la página) (`aa5f23a`).
+- **NPSSO de PSN desde Admin → Sistema**: se prueba con Sony, se guarda
+  cifrado en `credencial_servidor` y manda sobre `PSN_NPSSO`; si caduca y
+  hay otro que funciona, se borra solo (`cdc35d5`, `e753c1d`).
+- **Cronología de trofeos**: año bajo cada mes, zoom de 1× a 16×, «Ajustar
+  altura», burbujas a su altura (Tailwind 4 sumaba `translate`) (`aa0208e`,
+  `9a39962`, `afb1622`, `a0389b4`).
+- **Privacidad y cookies** al día tras la mudanza (Cloud Run en Bélgica,
+  Cloudflare, sin Vercel Analytics, extras opcionales) (`8fa5d3c`).
+- **«Mis cazas»**: hasta 8 juegos que quieres platinar, «Reanuda tus cazas»
+  en el inicio con selector, en web y app (`e1a5ca6`, `0c03c51`, `ff3c744`).
+- SEO: h1 en perfiles, títulos de ficha con lo que se busca, 308 a la ficha
+  de IGDB y 404 con noindex (`e33163e`).
+
+### Mudanza de Vercel a Google Cloud Run (10-12 nov)
+
+Vercel avisó de que pausaba la cuenta (115 % de la CPU del plan gratis).
+Primero se bajó el ritmo (sincronización cada 4 h, campana cada 5/3 min:
+`df57b95`, `bb33148`) y luego se mudó todo (`c6ecfce`): `Dockerfile` en
+tres etapas, `output: "standalone"`, workflow que construye, sube a Artifact
+Registry y despliega en europe-west1 con cada push a master, y
+`docs/CLOUD-RUN.md` con los pasos. Después:
+- Imagen sin atestaciones para que la limpieza no falle (`230cc7a`).
+- **Fichas y perfiles colgados**: la instancia se congela sin peticiones y
+  las conexiones a Supabase quedaban zombis. Pool nuevo tras 30 s parado,
+  socket que se corta a los 45 s, 10 conexiones por pool, 40 peticiones por
+  instancia (`3a50309`).
+- El cron llamaba a la dirección de Vercel (402) y no sincronizaba desde el
+  11 nov: dominio fijo y otra vez cada 30 min (`819493c`).
+
+### Ideas de cazador, estadísticas del juego y repaso de la app (8-11 nov)
+
+- **Capturas de la app en emulador** (`capturas-app.yml`, a mano; quedan en
+  la rama `capturas-app`, que el workflow reescribe) y modo demo completo;
+  con ellas, dos pasadas de arreglos visuales (`bc300dd`, `433d2e8`,
+  `48766c9`).
+- «A un paso del platino» con listas («Más cerca», «Lo que juegas ahora»,
+  «Fáciles sin empezar», «Doble platino»), filtros y avisos; «Lo que ya no
+  tienes» (tabla `retirado`); anclar = reservar tu próximo platino;
+  «Instalado» y «Oculto en tu perfil» (`1b2a732`, `23302b4`, `4d32df4`,
+  `d3e51b3`, `8e89ecc`, `ed99d3f`).
+- **Estadísticas dentro del juego** de Steam, tipo tracker, en web y app
+  (`lib/estadisticasJuego.ts`) (`8338629`, `ed99d3f`).
+- App: Manrope, nuevo «Entrar» con muro de carátulas, cabecera compacta
+  nativa, sin el espaciado de letras de Material (`aed0b4c`, `8654f16`,
+  `4ae7460`, `9b1c4b2`, `33f66fc`).
+
 ### La app se pone al día y auditoría de la app (6 nov)
 
 Pedido: «¿y para las apps hiciste auditoría?» → «sí». Lo nuevo de la web del

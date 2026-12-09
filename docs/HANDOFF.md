@@ -1,16 +1,80 @@
 # Paragon — traspaso
 
 Estado del proyecto para retomarlo sin releer nada más. Última
-actualización: **5 de noviembre de 2026**.
+actualización: **9 de diciembre de 2026** (con lo hecho hasta el 30 nov).
 
 Lo de cada día (qué se hizo, por qué y con qué commits) está en
 [`docs/HISTORIAL.md`](HISTORIAL.md), de lo más nuevo a lo más viejo; lo de
 antes del 23 sept, en [`docs/historial/`](historial/). Antes de dar
 algo por nuevo, buscar ahí (grep): casi todo tiene historia.
 
-## Lo del 5 nov 2026 (auditoría completa y todo lo que salió de ella) · leer primero
+## Lo del 7 al 30 nov 2026 (mudanza a Cloud Run, aviso legal, kits de tiendas) · leer primero
 
-**Rama**: `claude/keen-euler-s1sudo` (sin pasar a master todavía). Detalle de
+**Código**: todo en `master` (`d2e8b51`, 30 nov). La rama del 5 nov
+(`claude/keen-euler-s1sudo`) ya está dentro de master. No hay PR abiertas.
+Detalle de cada cosa en docs/HISTORIAL.md («Noviembre de 2026»).
+
+**Dónde vive la web ahora**: **Google Cloud Run** (europe-west1, escala a
+cero) desde el 10-11 nov; Vercel pausó la cuenta por pasarse de CPU y su
+dirección responde 402. Todo está en [`docs/CLOUD-RUN.md`](CLOUD-RUN.md):
+- Cada push a `master` construye la imagen (Dockerfile, Next standalone),
+  lanza la migración de tablas (idempotente), despliega y después corre
+  `revisar-igdb.mts` y `corregir-porcentajes.mts`.
+- Las variables de producción van en el secret de GitHub
+  **`ENV_PRODUCCION`** (no en Vercel). Donde en este documento ponga «en
+  Vercel», léase «en `ENV_PRODUCCION` y volver a desplegar».
+- Cloudflare lleva el dominio. Ya no hay Vercel Analytics ni firewall de
+  Vercel; `lib/site.ts` (`origenPublico`/`urlPublica`) da el dominio bueno
+  en vez de `0.0.0.0:8080`: **cualquier redirección nueva tiene que usarlo**
+  (hay un test que falla si no).
+- La base: pool nuevo tras 30 s parado y socket que se corta a los 45 s sin
+  datos (la instancia se congela sin peticiones y dejaba conexiones zombis).
+- El NPSSO de PSN se renueva en Admin → Sistema pegándolo (cifrado en
+  `credencial_servidor`), sin redesplegar.
+- Fuentes de la web desde el repo (`next/font/local`), no de Google al
+  compilar.
+- Cron: presupuesto de 70 s y hasta 10 cuentas por pasada; la cola solo
+  mira las cuentas que de verdad se sincronizan.
+
+**Hecho además** (6 idiomas en todo):
+- App: auditoría de pantallas con capturas en emulador (workflow
+  `capturas-app.yml`, rama `capturas-app`), letra Manrope, nuevo «Entrar»
+  con muro de carátulas, cabecera compacta nativa.
+- Cazador: «A un paso del platino» con pestañas y filtros, «Mis cazas»
+  (hasta 8), «Lo que ya no tienes» (consolas y juegos retirados), anclar =
+  reservar tu próximo platino, «Instalado» y «Oculto en tu perfil».
+- Estadísticas dentro del juego (Steam), cronología de trofeos con zoom,
+  resumen del mes compartible en `/ritmo`, aviso «¡A un trofeo del platino!».
+- Datos: PSN guarda lo de Sony tal cual (ya no «solo sube»), porcentajes
+  hacia abajo en todas partes (`lib/porcentaje.ts`; 199/200 ya no es 100 %),
+  IGDB solo empareja con el juego que se llama igual y en su plataforma
+  (`lib/mismoTitulo.ts`).
+- Nombre visible editable de verdad (Nombre/Apellido de Ajustes).
+- SEO de fichas y perfiles; privacidad y cookies al día tras la mudanza.
+- **Aviso legal (LSSI)** en `/aviso-legal`, enlazado en el pie y el sitemap.
+- Seguridad: Next 16.4.6 y dependencias parcheadas (quedan 4 avisos
+  moderados de drizzle-kit, solo de desarrollo).
+- **Tiendas**: ficha de Google Play al día (`kmp/play`) y kit nuevo de la
+  App Store (`kmp/appstore`: guía, textos en 6 idiomas, privacidad, edades).
+
+**Te toca a ti** (si no está hecho ya; desde aquí no se puede comprobar):
+1. **Cloud Scheduler cada 30 min** (CLOUD-RUN.md, paso 7): el cron de GitHub
+   llega cada 6-9 h. Sustituye al de cron-job.org y al de Supabase.
+2. **NIF y domicilio del aviso legal** en `ENV_PRODUCCION`
+   (`PARAGON_TITULAR_NIF`, `PARAGON_TITULAR_DIRECCION`; paso 8) y redesplegar.
+   Sin ellas la página sale sin esas dos líneas.
+3. **App Store**: seguir `kmp/appstore/README.md`. Ojo con la norma 4.8:
+   con entrar con Google y Discord, Apple exige también «Iniciar sesión con
+   Apple» (no está hecho).
+4. **Google Play**: subir la ficha nueva de `kmp/play` (y `ADMOB_APP_ID` en
+   `ENV_PRODUCCION`, no en Vercel).
+5. Lo del 5 nov que siga pendiente (abajo). La migración (paso 1) ya la
+   lanza el despliegue solo; las variables del paso 4 van en
+   `ENV_PRODUCCION`; el cron del paso 2 lo cubre Cloud Scheduler.
+
+## Lo del 5 nov 2026 (auditoría completa y todo lo que salió de ella)
+
+**Rama**: `claude/keen-euler-s1sudo`, ya en master. Detalle de
 cada cosa en docs/HISTORIAL.md («5 nov»).
 
 **Hecho** (todo con textos en los 6 idiomas; 336 pruebas puras + 13 de
@@ -80,6 +144,10 @@ servicio. Encontraron tres fallos de verdad que ya están arreglados (ver
 HISTORIAL): merece la pena añadir una cada vez que se toque una consulta.
 
 ## Dónde estamos (21 oct 2026)
+
+> Ojo (dic 2026): esto es de antes de la mudanza. Lo de Vercel (cupo,
+> firewall, cron-job.org, variables) ya no aplica: ver arriba y
+> docs/CLOUD-RUN.md.
 
 **Código**: la rama de trabajo `claude/focused-shannon-2l5u4p` es igual a
 master (`f0aac88`, 21 oct). Regla del usuario: **siempre push a master**
@@ -340,15 +408,15 @@ Mientras no exista `NEXT_PUBLIC_ADSENSE_CLIENT` no se carga nada de Google,
    (`components/PublicidadScripts.tsx`) y el enlace "Gestionar cookies" del
    pie lo vuelve a abrir.
 6. Opcional: "Anuncios automáticos" en AdSense; no hace falta tocar código.
-7. **Vercel Pro** (~20 $/mes) en cuanto haya anuncios: Hobby es solo para
-   uso no comercial.
+7. ~~Vercel Pro en cuanto haya anuncios~~: ya no aplica, la web está en
+   Cloud Run (sin esa restricción de uso comercial).
 **Aviso legal (LSSI) antes de los anuncios**: en España, una web personal
 con anuncios es un "servicio de la sociedad de la información" y el art. 10
 de la LSSI pide un aviso legal con nombre, **NIF**, **domicilio** y correo.
-Hoy no hace falta (no hay actividad económica), y por eso no está: son datos
-personales que el usuario tiene que decidir publicar. Al encender AdSense o
-AdMob, añadir una página `/aviso-legal` con ellos (o una dirección postal
-de empresa si la hay).
+**Hecho el 30 nov 2026**: `/aviso-legal` en los 6 idiomas, enlazada en el
+pie. El NIF y el domicilio salen de `PARAGON_TITULAR_NIF` y
+`PARAGON_TITULAR_DIRECCION` en `ENV_PRODUCCION` (docs/CLOUD-RUN.md, paso 8);
+sin ellas no se enseñan.
 Con anuncios activos, el aviso de cookies propio se oculta (lo sustituye el
 de Google) y `/privacidad` y `/cookies` cambian solos su texto para nombrar
 a Google y sus socios. La app de Android lleva AdMob igual de preparado y
