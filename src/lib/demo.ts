@@ -36,7 +36,6 @@ export const DEMO_JUGADOR: Player = {
   id: "demo",
   name: "Alex Cazatrofeos",
   accounts: [],
-  trophyLevel: 312,
 };
 
 export const DEMO_JUEGOS: Game[] = [
@@ -164,19 +163,23 @@ export const DEMO_JUEGOS: Game[] = [
     genres: ["Metroidvania", "Acción"],
   },
   {
-    id: "manual-DEMO0008:switch",
-    platform: "manual",
-    title: "The Legend of Zelda: Tears of the Kingdom",
-    deviceLabel: "Switch",
-    iconUrl: "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg",
-    lastPlayedAt: haceDias(46),
-    progressPercent: 100,
-    definedTotal: 1,
-    earnedTotal: 1,
-    rating: 5,
-    developer: "Nintendo EPD",
-    publisher: "Nintendo",
-    genres: ["Aventura"],
+    // Xbox, para que el ejemplo enseñe lo que promete la portada (varias
+    // plataformas en un perfil). Antes era un juego manual de Switch, y en
+    // la línea de dispositivos salía «Switch», que no se puede vincular.
+    id: "xbox-DEMO0008",
+    platform: "xbox",
+    title: "Forza Horizon 5",
+    deviceLabel: "Xbox Series",
+    iconUrl: "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ofx.jpg",
+    lastPlayedAt: haceDias(9),
+    progressPercent: 50,
+    definedTotal: 90,
+    earnedTotal: 45,
+    playtimeMinutes: 3_240,
+    rating: 4,
+    developer: "Playground Games",
+    publisher: "Xbox Game Studios",
+    genres: ["Carreras"],
   },
 ];
 

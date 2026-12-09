@@ -100,6 +100,10 @@ export const getRarestTrophiesThisWeek = unstable_cache(
           // Progreso declarado (Epic) no entra en la vitrina pública: lib/declarado.ts.
           ...noDeclaradoPorId(userTrophies.gameId),
           isNotNull(users.handle),
+          // La portada la ve cualquiera: solo perfiles públicos, como el
+          // feed y Comunidad (lib/comunidad.ts). Así una cuenta de prueba
+          // o alguien que lo tiene en privado no sale de escaparate.
+          eq(users.isPublicProfile, true),
           isNotNull(userTrophies.rarityPercent),
           isNotNull(userTrophies.earnedAt),
           gte(userTrophies.earnedAt, desde),
@@ -125,7 +129,7 @@ export const getRarestTrophiesThisWeek = unstable_cache(
     }
     return elegidos.map((r) => ({ ...r, rarityPercent: Number(r.rarityPercent ?? 0), earnedAt: r.earnedAt! }));
   },
-  ["rarest-trophies-week-v2"],
+  ["rarest-trophies-week-v3"],
   { revalidate: 300 },
 );
 
@@ -168,17 +172,31 @@ export const getRecentPlatinumActivity = unstable_cache(
           eq(gameTrophies.grade, "platinum"),
           ...noDeclaradoPorId(userTrophies.gameId),
           isNotNull(users.handle),
+          eq(users.isPublicProfile, true),
           isNotNull(userTrophies.earnedAt),
-          // Es una cinta "en directo": un platino de hace ocho meses no lo es.
-          gte(userTrophies.earnedAt, new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)),
+          // Es una cinta "en directo": un platino de hace un mes no lo es.
+          // Con 30 días salía una cinta entera de «hace 14 d … hace 28 d»
+          // que daba sensación de sitio vacío (revisión del 9 dic 2026);
+          // si en dos semanas no hay 4, la portada no la pinta.
+          gte(userTrophies.earnedAt, new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)),
         ),
       )
       .orderBy(desc(userTrophies.earnedAt))
-      .limit(limit);
+      .limit(limit * 3);
 
-    return rows.map((r) => ({ ...r, createdAt: r.createdAt! }));
+    // El mismo juego de la misma persona una sola vez: la versión de PS4 y
+    // la de PS5 son dos platinos en los datos, pero en la cinta se leía
+    // «RZ platinó GTA V» dos veces.
+    const vistos = new Set<string>();
+    const unicos = rows.filter((r) => {
+      const clave = `${r.userId}|${r.gameTitle.trim().toLowerCase()}`;
+      if (vistos.has(clave)) return false;
+      vistos.add(clave);
+      return true;
+    });
+    return unicos.slice(0, limit).map((r) => ({ ...r, createdAt: r.createdAt! }));
   },
-  ["recent-platinum-activity"],
+  ["recent-platinum-activity-v2"],
   { revalidate: 600 },
 );
 
@@ -217,7 +235,15 @@ export const getTopHunters = unstable_cache(
       .from(userGames)
       .innerJoin(gamesTable, eq(gamesTable.id, userGames.gameId))
       .innerJoin(users, eq(users.id, userGames.userId))
-      .where(and(eq(userGames.isWishlist, false), isNotNull(users.handle), ...noDeclaradoPorId(userGames.gameId)))
+      .where(
+        and(
+          eq(userGames.isWishlist, false),
+          isNotNull(users.handle),
+          // Solo perfiles públicos (ver getRarestTrophiesThisWeek).
+          eq(users.isPublicProfile, true),
+          ...noDeclaradoPorId(userGames.gameId),
+        ),
+      )
       .groupBy(users.id)
       .orderBy(desc(platinosSql))
       .limit(limit);
@@ -226,6 +252,6 @@ export const getTopHunters = unstable_cache(
       .map((r) => ({ ...r, platinos: Number(r.platinos ?? 0) }))
       .filter((r) => r.platinos > 0);
   },
-  ["top-hunters"],
+  ["top-hunters-v2"],
   { revalidate: 300 },
 );
