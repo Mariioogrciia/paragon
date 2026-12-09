@@ -427,6 +427,22 @@ export function Header({
               )}
             </div>
           )}
+
+          {/* Sin sesión, en móvil la cabecera solo tiene sitio para «Crear
+              cuenta»: quien ya tiene cuenta no veía por dónde entrar
+              (revisión del 9 dic 2026). Aquí sí cabe; desde `sm` ya está
+              en la propia cabecera. */}
+          {!user && (
+            <div className="mt-2 border-t border-border pt-2 sm:hidden">
+              <Link
+                href="/entrar"
+                onClick={() => setMenuAbierto(false)}
+                className="block rounded-lg px-3.5 py-2.5 text-[0.875rem] font-semibold text-muted transition-colors hover:text-foreground"
+              >
+                {t("entrar")}
+              </Link>
+            </div>
+          )}
         </nav>
       )}
     </header>

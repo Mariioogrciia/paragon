@@ -56,7 +56,10 @@ const PLATAFORMAS: { id: string; nombre: string; color: string; Logo: typeof Ste
 ];
 
 const TOTAL = PLATAFORMAS.reduce((s, p) => s + p.juegos.reduce((a, j) => a + j.tengo, 0), 0);
-const NIVEL = 42;
+// Con la curva real (lib/level.ts, 250·n·(n−1) de XP) unos 380 trofeos
+// repartidos así dan alrededor de nivel 6. Antes ponía 42, que pide más de
+// 400.000 XP: ningún perfil con estas cifras llega ahí.
+const NIVEL = 6;
 /** Progreso hacia el nivel siguiente (ejemplo). */
 const XP = 0.62;
 // Escritorio: las cuatro columnas en fila. Móvil (2x2): PlayStation y Xbox a

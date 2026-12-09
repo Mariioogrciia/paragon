@@ -11,6 +11,7 @@ import { CartaHolo } from "@/components/CartaHolo";
 import { Badges } from "@/components/Badges";
 import { coverGradient } from "@/lib/design";
 import { gameProgress, summarise } from "@/lib/stats";
+import { paragonProgress } from "@/lib/level";
 import { BackButton } from "@/components/BackButton";
 import { AvatarFrame } from "@/components/AvatarFrame";
 import { PlatformBanner } from "@/components/BannerPresets";
@@ -39,6 +40,10 @@ const DEMO_INSIGNIAS = ["first_blood", "cazador", "multiplataforma", "rolero", "
 export default async function EjemploPage() {
   const t = await getTranslations("Shell.Ejemplo");
   const stats = summarise(DEMO_JUEGOS);
+  // El mismo Nivel Paragon que la carta de un perfil de verdad
+  // (PerfilJugador), sacado de los juegos de ejemplo: antes era un 312 fijo
+  // que no cuadraba con los ~200 trofeos de la propia carta.
+  const nivelParagon = paragonProgress(DEMO_JUEGOS).level;
   const favoritos = DEMO_JUEGOS.filter((g) => gameProgress(g).platinumEarned).slice(0, 4);
 
   return (
@@ -93,7 +98,7 @@ export default async function EjemploPage() {
                 <span className="flex items-center justify-between text-[0.6875rem] font-bold">
                   <span className="text-[var(--accent-text)]">PARAGON</span>
                   <span className="carreras-cifra rounded-full border border-[rgb(var(--accent-rgb)/0.4)] px-2 py-0.5 text-[var(--accent-text)]">
-                    {t("nivel", { nivel: DEMO_JUGADOR.trophyLevel ?? 0 })}
+                    {t("nivel", { nivel: nivelParagon })}
                   </span>
                 </span>
                 <span className="mt-4 flex justify-center">
