@@ -146,6 +146,21 @@ jobs:
           key: konan-${{ runner.os }}-${{ hashFiles('kmp/**/*.gradle.kts') }}
           restore-keys: konan-${{ runner.os }}-
 
+      # Desde el 28 abr 2026 App Store Connect solo acepta builds hechas con
+      # el SDK de iOS 26 (Xcode 26 o posterior). macos-latest puede traer
+      # otro Xcode por defecto: se elige el más nuevo que haya, y si no llega
+      # a 26 se para aquí con un mensaje claro en vez de al subir.
+      - name: Elegir Xcode 26 o posterior
+        run: |
+          xcode=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -E 'Xcode_[0-9.]+\.app$' | sort -V | tail -1)
+          [ -n "$xcode" ] && sudo xcode-select -s "$xcode"
+          version=$(xcodebuild -version | head -1 | awk '{print $2}')
+          echo "Xcode $version ($(xcode-select -p))"
+          if [ "${version%%.*}" -lt 26 ]; then
+            echo "::error::Este runner trae Xcode $version y Apple exige Xcode 26 o posterior. Cambia runs-on a macos-26."
+            exit 1
+          fi
+
       - name: Generar iosApp.xcodeproj (XcodeGen)
         working-directory: kmp/iosApp
         run: |
