@@ -77,11 +77,11 @@ a mano.
 Presencia en Google Play → Ficha principal: copiar `ficha/<idioma>/*.txt` y
 subir los gráficos de `graficos/`. Añadir las traducciones (inglés, alemán
 y francés) con "Gestionar traducciones". Correo de contacto: el tuyo.
-Sitio web: la dirección de la web (o el dominio propio cuando lo haya).
+Sitio web: `https://www.paragontrophies.com`.
 
 ## 6. Formularios de "Contenido de la aplicación"
 
-- **Política de privacidad**: `https://<la web>/privacidad`.
+- **Política de privacidad**: `https://www.paragontrophies.com/privacidad`.
 - **Acceso a la aplicación**: hace falta iniciar sesión. Instrucciones para
   quien revisa: "Inicia sesión con cualquier cuenta de Google o Discord y
   vincula un ID público de PlayStation, Steam o Xbox (por ejemplo, una
@@ -98,7 +98,7 @@ Sitio web: la dirección de la web (o el dominio propio cuando lo haya).
   login con Google/Discord). No marcar que atrae a niños.
 - **Seguridad de los datos** (Data safety):
   - Recoge datos: sí. Cifrados en tránsito: sí. Se pueden borrar: sí, con
-    la URL `https://<la web>/eliminar-cuenta`.
+    la URL `https://www.paragontrophies.com/eliminar-cuenta`.
   - *Información personal*: nombre y correo (de la cuenta de Google o
     Discord) — para la cuenta; obligatorio.
   - *Identificadores de usuario*: el ID de PlayStation/Steam/Xbox que
@@ -119,7 +119,7 @@ Sitio web: la dirección de la web (o el dominio propio cuando lo haya).
     consentimiento). Y en "Contenido de la aplicación" → **ID de
     publicidad**: sí, para publicidad.
 - **Eliminación de la cuenta**: dentro de la app, Ajustes → "Eliminar
-  cuenta" (abajo del todo). URL pública: `https://<la web>/eliminar-cuenta`.
+  cuenta" (abajo del todo). URL pública: `https://www.paragontrophies.com/eliminar-cuenta`.
 - **Permisos**: solo internet y notificaciones. El lector de QR usa el
   escáner de Google Play Services, sin permiso de cámara.
 - **App de noticias / salud / finanzas / VPN**: no.
@@ -152,7 +152,7 @@ final de la ficha de cada juego, siempre después del consentimiento.
    bloque de prueba de Google: **nunca pinches tus propios anuncios**.
 4. En el secret `ENV_PRODUCCION` de GitHub, la variable `ADMOB_APP_ID` (el
    mismo valor) y volver a lanzar «Desplegar en Cloud Run»: así
-   sale `https://<la web>/app-ads.txt`, que AdMob busca en el sitio web de
+   sale `https://www.paragontrophies.com/app-ads.txt`, que AdMob busca en el sitio web de
    la ficha de Play, y la política de privacidad nombra AdMob.
 5. Play Console: "Anuncios: sí", el formulario del ID de publicidad y
    Seguridad de los datos (sección 6).

@@ -76,6 +76,25 @@ Con eso, Actions → «Publicar en las tiendas» → plataforma `ios` firma la a
 (la firma automática de Xcode crea certificados y perfiles) y la **sube a
 TestFlight**. El número de build es el de la ejecución, así que siempre sube.
 
+### 3b. Push y enlaces de la web (una vez, en el servidor)
+
+Sin esto la app sube y funciona, pero en el iPhone no llegan avisos y los
+enlaces de la web abren Safari en vez de la app.
+
+1. Apple Developer → Keys → «+» → marcar **Apple Push Notifications service
+   (APNs)** (y, si aún no la tienes, **Sign In with Apple** en la misma
+   clave). Descarga el `.p8` y apunta su Key ID.
+2. En el secret `ENV_PRODUCCION` de GitHub añade `APNS_KEY` (el `.p8`, con
+   los saltos de línea como `\n`), `APNS_KEY_ID`, `APNS_TEAM_ID` y
+   `APPLE_TEAM_ID` (los dos, el Team ID del paso 1). Vuelve a lanzar
+   «Desplegar en Cloud Run». Con `APPLE_TEAM_ID` la web sirve
+   `/.well-known/apple-app-site-association` (Universal Links).
+
+Ya está en el código (9 dic 2026): el **manifiesto de privacidad**
+(`PrivacyInfo.xcprivacy` en la app y el widget), sin el que la subida
+vuelve con «ITMS-91053», y el paso del workflow que elige **Xcode 26**,
+obligatorio para subir desde el 28 abr 2026.
+
 ## 4. TestFlight (pruebas)
 
 1. App Store Connect → TestFlight → la build aparece tras 10-30 min de
@@ -146,5 +165,6 @@ prueba (paso 7) o las capturas.
 | Service ID y clave de Sign in with Apple | Tú (en Apple Developer) |
 | Proveedor «Iniciar sesión con Apple» en Paragon | Claude, con esas claves |
 | Clave de App Store Connect API y los 4 secretos | Tú |
+| Clave de APNs y las 4 variables en `ENV_PRODUCCION` (3b) | Tú |
 | Subir a TestFlight | El workflow, al lanzarlo |
 | Ficha, privacidad, edades, notas de revisión | Tú, copiando de aquí |
