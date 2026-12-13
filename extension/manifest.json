@@ -3,7 +3,7 @@
   "name": "__MSG_nombre__",
   "description": "__MSG_descripcion__",
   "default_locale": "es",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "icons": {
     "16": "icons/icon128.png",
     "48": "icons/icon128.png",
@@ -19,8 +19,7 @@
   "content_scripts": [
     {
       "matches": [
-        "https://www.paragontrophies.com/movil/enlazar-extension*",
-        "https://platinos-nine.vercel.app/movil/enlazar-extension*"
+        "https://www.paragontrophies.com/movil/enlazar-extension*"
       ],
       "js": [
         "content.js"
@@ -29,8 +28,7 @@
     },
     {
       "matches": [
-        "https://www.paragontrophies.com/*",
-        "https://platinos-nine.vercel.app/*"
+        "https://www.paragontrophies.com/*"
       ],
       "js": [
         "marca.js"
@@ -50,8 +48,7 @@
   "host_permissions": [
     "https://ca.account.sony.com/*",
     "https://store.epicgames.com/*",
-    "https://www.paragontrophies.com/*",
-    "https://platinos-nine.vercel.app/*"
+    "https://www.paragontrophies.com/*"
   ],
   "permissions": [
     "storage"

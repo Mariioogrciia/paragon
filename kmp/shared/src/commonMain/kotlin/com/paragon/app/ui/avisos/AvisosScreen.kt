@@ -36,9 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.paragon.app.data.ahoraMillis
 import com.paragon.app.data.auth.TokenStore
-import com.paragon.app.data.isoAMillis
 import com.paragon.app.data.network.ApiClient
 import com.paragon.app.ui.common.CabeceraNativa
 import com.paragon.app.ui.common.huecoBarra
@@ -160,13 +158,4 @@ private fun FilaAviso(aviso: AvisoDto, onClick: () -> Unit) {
     }
 }
 
-private fun haceCuanto(iso: String): String? {
-    val millis = isoAMillis(iso) ?: return null
-    val minutos = ((ahoraMillis() - millis) / 60_000).coerceAtLeast(0)
-    return when {
-        minutos < 1 -> Textos.t(T.tiempo_ahora)
-        minutos < 60 -> Textos.t(T.tiempo_min, minutos)
-        minutos < 60 * 24 -> Textos.t(T.tiempo_h, minutos / 60)
-        else -> Textos.t(T.tiempo_d, minutos / (60 * 24))
-    }
-}
+private fun haceCuanto(iso: String?): String? = com.paragon.app.data.haceRato(iso)

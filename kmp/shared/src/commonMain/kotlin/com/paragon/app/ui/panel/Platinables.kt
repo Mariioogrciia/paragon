@@ -81,7 +81,8 @@ private fun fila(p: PlatinableDto): Fila {
             when (it) {
                 0 -> Textos.t(T.plat_hoy)
                 1 -> Textos.t(T.plat_ayer)
-                else -> Textos.t(T.plat_hace, it)
+                // «hace 5 d», «hace 2 meses»: como la web (data/Tiempo.kt).
+                else -> com.paragon.app.data.haceDias(it)
             }
         },
         p.horasRestantes?.takeIf { it > 0 }?.let { Textos.t(T.plat_horas, it) },
@@ -304,8 +305,11 @@ private fun FilaPlatinable(
             }
         }
         Column(Modifier.weight(1f).padding(start = 12.dp, end = 8.dp)) {
-            Text(f.titulo, color = Foreground, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(f.linea, color = Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 1.dp))
+            // Hasta dos líneas (auditoría del 13 dic 2026): en una sola, «Faltan 5 ·
+            // hace 30 días · ~21 h» se cortaba en «hace 30 dia…», y con la letra
+            // del sistema grande también el título.
+            Text(f.titulo, color = Foreground, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(f.linea, color = Muted, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 1.dp))
             if (f.avisos.isNotEmpty()) {
                 Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     f.avisos.take(3).forEach { a ->

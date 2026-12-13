@@ -539,7 +539,7 @@
   },
   "Privacidad": {
     "titulo": "Privacy Policy",
-    "ultimaActualizacion": "Last updated: November 2026",
+    "ultimaActualizacion": "Last updated: December 2026",
     "s1t": "Who processes your data",
     "s1": "Paragon is a personal project by <strong>Mario García</strong>, not a company. Under the General Data Protection Regulation (GDPR), Mario García is the data controller for the processing described here. You can write to <email>mario.meca2005@gmail.com</email> with any question or to exercise your rights (section 6).",
     "s2t": "What data we collect",
@@ -556,7 +556,7 @@
     "s3li2": "Calculating and showing your trophy, achievement and progress stats.",
     "s3li3": "Comparisons with friends, the community feed and leagues.",
     "s3li4": "Sending you the push or Discord alerts you turned on yourself.",
-    "s3p": "We <strong>never</strong> sell, rent or share your personal data with third parties for commercial or advertising purposes. Paragon shows no ads and uses no third-party advertising. We do count visits in an aggregated, anonymous way on our own server (no cookies, without identifying you — see the <cookiesLink>cookie policy</cookiesLink> for exactly what is counted).",
+    "s3p": "We <strong>never</strong> sell or rent your personal data, or share it with third parties for commercial purposes. The website shows no ads. The Android app may show them: they come from <strong>Google AdMob</strong>, and before loading any the app asks what you allow; only with your permission does it use the device's advertising ID to personalise and measure them (section 4). The iPhone app has no ads. We count website visits in an aggregated, anonymous way on our own server (no cookies, without identifying you — see the <cookiesLink>cookie policy</cookiesLink> for exactly what is counted).",
     "s3cookiesLink": "cookie policy",
     "s4t": "Who it's shared with, and why",
     "s4intro": "None of your data is sold. There are technical services that process it for us, or that we read public data from:",
@@ -614,9 +614,9 @@
   },
   "Cookies": {
     "titulo": "Cookie Policy",
-    "ultimaActualizacion": "Last updated: November 2026",
+    "ultimaActualizacion": "Last updated: December 2026",
     "s1t": "The short version",
-    "s1": "Paragon <strong>doesn't use advertising or analytics cookies</strong>. There are no tracking pixels and no Google Analytics. It only uses technical cookies: the ones that keep you signed in and the one that remembers the language you choose (listed one by one below). The usage analytics we do collect use no cookies and don't identify you.",
+    "s1": "The Paragon website <strong>doesn't use advertising or analytics cookies</strong>. There's no tracking pixel and no Google Analytics. It only uses technical cookies: the ones that keep you signed in and the one that remembers the language you choose (listed one by one below). The usage analytics we do measure use no cookies and don't identify you. The apps work differently (see \"In the Android and iPhone apps\").",
     "s2t": "Session cookie (essential)",
     "s2": "When you sign in with Google or Discord, Paragon stores a technical cookie (managed by Auth.js) that identifies your session so you don't have to log in again on every page. It's strictly necessary for the app to work — without it, an account can't stay logged in — which is why it doesn't ask for separate consent: cookie regulations (the ePrivacy Directive's Spanish transposition, LSSI-CE) exempt strictly necessary technical or operational cookies.",
     "s3t": "Local storage (not cookies)",
@@ -624,7 +624,7 @@
     "s4t": "Usage analytics (our own, cookieless)",
     "s4propia": "On our own server we count the pages that are viewed: only the kind of page (for example, \"a profile\", not which one), whether it was the first of the visit and which site you came from; and, once per visit, the browser and OS family, whether it's a phone, tablet or computer, the browser language, the screen width in ranges, whether you use dark mode and the link campaign (utm_source). We also measure how fast the site loads (Web Vitals) and which addresses return \"not found\". Everything is stored as daily counts, never tied to you: no cookies, no IP stored and nothing saved in your browser. If you have \"Do Not Track\" or Global Privacy Control on, nothing is counted. No external analytics service: we used Vercel Analytics until November 2026 and no longer do.",
     "s5t": "If this changes",
-    "s5": "If Paragon ever adds advertising or any non-essential cookie in the future, we'll ask for your explicit consent before turning it on and this page will be updated to explain it.",
+    "s5": "If the Paragon website ever adds advertising or any non-essential cookie in the future, we'll ask for your explicit consent before turning it on and this page will be updated to explain it.",
     "s6t": "More information",
     "s6": "To see what personal data is processed and why, check the <privacidadLink>Privacy Policy</privacidadLink> and the <terminosLink>Terms and Conditions</terminosLink>.",
     "s6privacidadLink": "Privacy Policy",
@@ -639,7 +639,9 @@
     "sLista3": "<c>authjs.callback-url</c>: which page to return to after signing in. Deleted when you close the browser.",
     "sLista4": "<c>NEXT_LOCALE</c>: the language you pick on the website. Lasts one year. It's a preference you ask for, so it's exempt.",
     "sTercerosT": "Content from other services that you load",
-    "sTerceros": "Guide videos play from youtube-nocookie.com (YouTube's privacy-enhanced mode) only when you open a video, and esports streams (Twitch, YouTube or Kick) only when you press \"Watch the stream\". From then on, those services may use their own cookies or storage, under their own policies."
+    "sTerceros": "Guide videos play from youtube-nocookie.com (YouTube's privacy-enhanced mode) only when you open a video, and esports streams (Twitch, YouTube or Kick) only when you press \"Watch the stream\". From then on, those services may use their own cookies or storage, under their own policies.",
+    "sAppsT": "In the Android and iPhone apps",
+    "sApps": "The apps don't use cookies: your session is kept in the device's protected storage (the Keychain on iPhone) and your settings stay on the phone. The Android app may show Google AdMob ads: before loading any it shows you Google's consent notice, and it only uses the device's advertising ID with your permission; you can change your choice in Settings → Ad privacy. The iPhone app has no ads. The rest of this page is about the website."
   },
   "NoEncontrado": {
     "titulo": "Nothing here",

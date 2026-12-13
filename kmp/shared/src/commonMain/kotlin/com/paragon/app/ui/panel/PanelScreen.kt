@@ -221,27 +221,11 @@ fun PanelScreen(
                         onCambiado = { ambitoPanel.launch { highlights = repository.getHighlights() } },
                     )
                 }
-                val recientes = ok?.recent.orEmpty()
-                if (recientes.isNotEmpty()) {
-                    TituloSeccion(Textos.t(T.inicio_sigue_jugando), Textos.t(T.inicio_ver_todo)) { onBiblioteca() }
-                    LazyRow(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        contentPadding = PaddingValues(horizontal = 20.dp),
-                    ) {
-                        items(recientes, key = { it.id }) { game ->
-                            TarjetaSigueJugando(
-                                game = game,
-                                onClick = { navController.navigate(Screen.GameDetail.routeFor(game.id)) },
-                                sharedTransitionScope = sharedTransitionScope,
-                                animatedVisibilityScope = animatedVisibilityScope,
-                            )
-                        }
-                    }
-                } else if (highlights == null && isInitialLoading) {
-                    com.paragon.app.ui.common.EsqueletoTarjetas(tarjetas = 1, alto = 280.dp, modifier = Modifier.padding(top = 24.dp).fillMaxWidth().height(300.dp))
-                }
-
-                val cercano = ok?.nearPlatinum?.firstOrNull()
+                // «Para hoy» va antes que «Sigue jugando» (auditoría del 13 dic
+                // 2026): era lo primero que se quedaba debajo de la barra de abajo.
+                val idsCazas = ok?.cazas.orEmpty().map { it.id }.toSet()
+                // El más cercano que no esté ya en «Reanuda tus cazas».
+                val cercano = ok?.nearPlatinum.orEmpty().firstOrNull { !it.terminado && it.id !in idsCazas }
                 // Un juego anclado ya platinado (solo le faltan DLC) o al 100 % sin
                 // platino (30 nov 2026, como la web) no es "siguiente platino".
                 val objetivo = pinnedGame?.toGameProgress()?.takeIf { !it.terminado } ?: cercano
@@ -303,6 +287,31 @@ fun PanelScreen(
                         fila()
                     }
                 }
+                // Sin repetir lo de arriba (auditoría del 13 dic 2026): el mismo
+                // juego salía en «Reanuda tus cazas», «Sigue jugando» y «Siguiente
+                // platino», y en «Sigue jugando» aparecían juegos ya terminados.
+                val recientes = ok?.recent.orEmpty().filter {
+                    !it.terminado && it.percent < 100 && it.id !in idsCazas && it.id != objetivo?.id
+                }
+                if (recientes.isNotEmpty()) {
+                    TituloSeccion(Textos.t(T.inicio_sigue_jugando), Textos.t(T.inicio_ver_todo)) { onBiblioteca() }
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        contentPadding = PaddingValues(horizontal = 20.dp),
+                    ) {
+                        items(recientes, key = { it.id }) { game ->
+                            TarjetaSigueJugando(
+                                game = game,
+                                onClick = { navController.navigate(Screen.GameDetail.routeFor(game.id)) },
+                                sharedTransitionScope = sharedTransitionScope,
+                                animatedVisibilityScope = animatedVisibilityScope,
+                            )
+                        }
+                    }
+                } else if (highlights == null && isInitialLoading) {
+                    com.paragon.app.ui.common.EsqueletoTarjetas(tarjetas = 1, alto = 280.dp, modifier = Modifier.padding(top = 24.dp).fillMaxWidth().height(300.dp))
+                }
+
                 // Qué te puedes platinar: lo más cerca y lo que juegas ahora (8 nov 2026).
                 ok?.platinables?.let { datos ->
                     SeccionPlatinables(

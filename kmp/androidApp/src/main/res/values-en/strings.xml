@@ -1102,8 +1102,12 @@
     <string name="texto_normal">Normal</string>
     <string name="texto_pequeno">Small</string>
     <string name="tiempo_ahora">just now</string>
+    <string name="tiempo_anio_pasado">last year</string>
+    <string name="tiempo_anios">%1$s years ago</string>
     <string name="tiempo_d">%1$sd ago</string>
     <string name="tiempo_h">%1$sh ago</string>
+    <string name="tiempo_mes_pasado">last month</string>
+    <string name="tiempo_meses">%1$s months ago</string>
     <string name="tiempo_min">%1$sm ago</string>
     <string name="tile_enfoque">Paragon · Focus</string>
     <string name="vista_cronologia">Timeline</string>

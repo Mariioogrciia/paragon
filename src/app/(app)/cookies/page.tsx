@@ -37,6 +37,13 @@ export default async function CookiesPage() {
         <p className="text-muted">{t.rich(anuncios ? "s1Anuncios" : "s1", richTags)}</p>
       </section>
 
+      {/* Auditoría de las apps (13 dic 2026): este aviso es de la web; las apps
+          no usan cookies, y la de Android puede llevar AdMob con su propio aviso. */}
+      <section className="space-y-3 text-sm leading-relaxed text-foreground/90">
+        <h2 className="text-lg font-bold text-foreground">{t("sAppsT")}</h2>
+        <p className="text-muted">{t("sApps")}</p>
+      </section>
+
       {anuncios && (
         <section className="space-y-3 text-sm leading-relaxed text-foreground/90">
           <h2 className="text-lg font-bold text-foreground">{t("sAnunciosT")}</h2>

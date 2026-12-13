@@ -1102,8 +1102,12 @@
     <string name="texto_normal">Normal</string>
     <string name="texto_pequeno">Klein</string>
     <string name="tiempo_ahora">gerade eben</string>
+    <string name="tiempo_anio_pasado">letztes Jahr</string>
+    <string name="tiempo_anios">vor %1$s Jahren</string>
     <string name="tiempo_d">vor %1$s T.</string>
     <string name="tiempo_h">vor %1$s Std.</string>
+    <string name="tiempo_mes_pasado">letzten Monat</string>
+    <string name="tiempo_meses">vor %1$s Monaten</string>
     <string name="tiempo_min">vor %1$s Min.</string>
     <string name="tile_enfoque">Paragon · Fokus</string>
     <string name="vista_cronologia">Zeitachse</string>

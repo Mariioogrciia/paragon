@@ -86,6 +86,12 @@
     "actualizar": {
       "title": "Aggiorna l'app di Paragon",
       "description": "Questa versione dell'app non può più accedere in modo sicuro. Installa l'ultima versione e accedi di nuovo da lì."
+    },
+    "confirmar": {
+      "title": "Collega l'app di Paragon",
+      "description": "Stai per accedere con il tuo account all'app di Paragon su questo dispositivo.",
+      "boton": "Collega",
+      "aviso": "Tocca solo se hai appena chiesto di accedere dall'app. Altrimenti chiudi questa scheda."
     }
   },
   "ajustesOcultar": {

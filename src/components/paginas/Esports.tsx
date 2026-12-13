@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { metaPublica } from "@/lib/seo";
-import { formatDistanceToNow } from "date-fns";
-import { es, enUS, de, fr } from "date-fns/locale";
+import { haceRato } from "@/lib/design";
 import { auth } from "@/auth";
 import { EsportsHub } from "@/components/EsportsHub";
 import { BackButton } from "@/components/BackButton";
@@ -21,7 +20,6 @@ export const metadatosEsports = metaPublica(
   "Partidos de hoy y próximos de League of Legends, Valorant, CS2 y más, con resultados y directos.",
 );
 
-const DATE_FNS_LOCALES = { es, en: enUS, de, fr } as const;
 const ORDEN_NIVEL: Record<string, number> = { s: 0, a: 1, b: 2 };
 
 /**
@@ -61,7 +59,6 @@ export async function PaginaEsports({ conSesion = true }: { conSesion?: boolean 
     imageUrl: item.imageUrl,
   }));
   const logos = new Map(favoritos.map((f) => [f.nombre, f.logo]));
-  const dateFnsLocale = DATE_FNS_LOCALES[locale as keyof typeof DATE_FNS_LOCALES] ?? es;
 
   const todas =
     esportsNews.length > 0 ? (
@@ -122,7 +119,7 @@ export async function PaginaEsports({ conSesion = true }: { conSesion?: boolean 
                             <span className="block font-semibold leading-snug transition-colors group-hover:text-[var(--accent-text)]">{n.title}</span>
                             <span className="mt-1 block text-xs text-muted">
                               <span className="font-bold text-foreground/80">{n.equipo}</span>
-                              {n.fuente && <> · {n.fuente}</>} · {formatDistanceToNow(new Date(n.pubDate), { addSuffix: true, locale: dateFnsLocale })}
+                              {n.fuente && <> · {n.fuente}</>} · {haceRato(n.pubDate, locale)}
                             </span>
                           </span>
                           <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-1 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

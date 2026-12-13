@@ -539,7 +539,7 @@
   },
   "Privacidad": {
     "titulo": "Política de Privacidad",
-    "ultimaActualizacion": "Última actualización: noviembre de 2026",
+    "ultimaActualizacion": "Última actualización: diciembre de 2026",
     "s1t": "Quién trata tus datos",
     "s1": "Paragon es un proyecto personal de <strong>Mario García</strong>, no una empresa. A efectos del Reglamento General de Protección de Datos (RGPD), Mario García es el responsable del tratamiento de los datos que se describen aquí. Puedes escribir a <email>mario.meca2005@gmail.com</email> para cualquier duda o para ejercer tus derechos (sección 6).",
     "s2t": "Qué datos recopilamos",
@@ -556,7 +556,7 @@
     "s3li2": "Calcular y enseñar tus estadísticas de trofeos, logros y progreso.",
     "s3li3": "La comparación entre amigos, el feed de comunidad y las ligas.",
     "s3li4": "Enviarte los avisos push o de Discord que tú mismo activaste.",
-    "s3p": "<strong>Nunca</strong> vendemos, alquilamos ni compartimos tus datos personales con terceros con fines comerciales o publicitarios. Paragon no muestra anuncios ni usa publicidad de terceros. Sí contamos las visitas de forma agregada y anónima en nuestro propio servidor (sin cookies y sin identificarte — ver la <cookiesLink>política de cookies</cookiesLink> para el detalle exacto de qué se cuenta).",
+    "s3p": "<strong>Nunca</strong> vendemos ni alquilamos tus datos personales, ni los compartimos con terceros con fines comerciales. La web no muestra anuncios. La app de Android sí puede mostrarlos: son de <strong>Google AdMob</strong>, y antes de cargar ninguno la app te pregunta qué permites; solo con tu permiso usa el identificador de publicidad del dispositivo para personalizarlos y medirlos (sección 4). La app de iPhone no lleva anuncios. Las visitas de la web las contamos de forma agregada y anónima en nuestro propio servidor (sin cookies y sin identificarte — ver la <cookiesLink>política de cookies</cookiesLink> para el detalle exacto de qué se cuenta).",
     "s3cookiesLink": "política de cookies",
     "s4t": "Con quién se comparte, y por qué",
     "s4intro": "Ningún dato tuyo se vende. Sí hay servicios técnicos que lo procesan por nosotros o de los que leemos datos públicos:",
@@ -614,9 +614,9 @@
   },
   "Cookies": {
     "titulo": "Política de Cookies",
-    "ultimaActualizacion": "Última actualización: noviembre de 2026",
+    "ultimaActualizacion": "Última actualización: diciembre de 2026",
     "s1t": "La versión corta",
-    "s1": "Paragon <strong>no usa cookies de publicidad ni de analítica</strong>. No hay ningún píxel de rastreo ni Google Analytics. Solo usa cookies técnicas: las que mantienen tu sesión iniciada y la que recuerda el idioma que eliges (abajo, una a una). La analítica de uso que sí medimos no usa cookies ni te identifica.",
+    "s1": "La web de Paragon <strong>no usa cookies de publicidad ni de analítica</strong>. No hay ningún píxel de rastreo ni Google Analytics. Solo usa cookies técnicas: las que mantienen tu sesión iniciada y la que recuerda el idioma que eliges (abajo, una a una). La analítica de uso que sí medimos no usa cookies ni te identifica. Las apps funcionan de otra forma (ver «En las apps de Android e iPhone»).",
     "s2t": "Cookie de sesión (imprescindible)",
     "s2": "Al iniciar sesión con Google o Discord, Paragon guarda una cookie técnica (gestionada por Auth.js) que identifica tu sesión para que no tengas que volver a entrar en cada página. Es estrictamente necesaria para que la aplicación funcione — sin ella no se puede mantener una cuenta iniciada — y por eso no pide consentimiento por separado: la normativa de cookies (LSSI-CE, transposición de la directiva ePrivacy) exime a las cookies técnicas u operativas imprescindibles.",
     "s3t": "Almacenamiento local (no son cookies)",
@@ -624,7 +624,7 @@
     "s4t": "Analítica de uso (propia, sin cookies)",
     "s4propia": "Contamos en nuestro propio servidor las páginas que se ven: solo el tipo de página (por ejemplo, «un perfil», no cuál), si era la primera de la visita y de qué web venías; y, una vez por visita, la familia de navegador y de sistema, si es móvil, tablet u ordenador, el idioma del navegador, el ancho de pantalla por tramos, si usas tema oscuro y la campaña del enlace (utm_source). También medimos lo rápido que carga la web (Web Vitals) y qué direcciones dan «no encontrado». Todo se guarda como recuentos por día, nunca asociado a ti: sin cookies, sin guardar tu IP y sin guardar nada en tu navegador. Si tienes activado «No rastrear» (Do Not Track o Global Privacy Control), no se cuenta nada. Ningún servicio externo de analítica: hasta noviembre de 2026 usábamos Vercel Analytics y ya no.",
     "s5t": "Si esto cambia",
-    "s5": "Si en el futuro Paragon incorporase publicidad o cualquier cookie no imprescindible, se pedirá tu consentimiento explícito antes de activarla y esta página se actualizará para explicarlo.",
+    "s5": "Si en el futuro la web de Paragon incorporase publicidad o cualquier cookie no imprescindible, se pedirá tu consentimiento explícito antes de activarla y esta página se actualizará para explicarlo.",
     "s6t": "Más información",
     "s6": "Para saber qué datos personales se tratan y con qué finalidad, mira la <privacidadLink>Política de Privacidad</privacidadLink> y los <terminosLink>Términos y Condiciones</terminosLink>.",
     "s6privacidadLink": "Política de Privacidad",
@@ -639,7 +639,9 @@
     "sLista3": "<c>authjs.callback-url</c>: a qué página volver después de iniciar sesión. Se borra al cerrar el navegador.",
     "sLista4": "<c>NEXT_LOCALE</c>: el idioma que eliges en la web. Dura un año. Es una preferencia que pides tú, y por eso está exenta.",
     "sTercerosT": "Contenido de otros servicios que cargas tú",
-    "sTerceros": "Los vídeos de las guías se reproducen desde youtube-nocookie.com (el modo de privacidad mejorada de YouTube) solo cuando abres un vídeo, y los directos de eSports (Twitch, YouTube o Kick) solo cuando pulsas «Ver el directo». Desde ese momento, esos servicios pueden usar sus propias cookies o almacenamiento, según sus políticas."
+    "sTerceros": "Los vídeos de las guías se reproducen desde youtube-nocookie.com (el modo de privacidad mejorada de YouTube) solo cuando abres un vídeo, y los directos de eSports (Twitch, YouTube o Kick) solo cuando pulsas «Ver el directo». Desde ese momento, esos servicios pueden usar sus propias cookies o almacenamiento, según sus políticas.",
+    "sAppsT": "En las apps de Android e iPhone",
+    "sApps": "Las apps no usan cookies: tu sesión se guarda en el almacenamiento protegido del propio dispositivo (en iPhone, en el Llavero) y tus ajustes, en el teléfono. La app de Android puede mostrar anuncios de Google AdMob: antes de cargar ninguno te enseña el aviso de consentimiento de Google, y solo con tu permiso usa el identificador de publicidad del dispositivo; puedes cambiar tu elección en Ajustes → Privacidad de los anuncios. La app de iPhone no lleva anuncios. El resto de esta página habla de la web."
   },
   "NoEncontrado": {
     "titulo": "Aquí no hay nada",

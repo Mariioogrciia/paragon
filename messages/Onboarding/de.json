@@ -86,6 +86,12 @@
     "actualizar": {
       "title": "Aktualisiere die Paragon-App",
       "description": "Diese App-Version kann sich nicht mehr sicher anmelden. Installiere die neueste Version und melde dich dort erneut an."
+    },
+    "confirmar": {
+      "title": "Paragon-App verbinden",
+      "description": "Du meldest dich mit deinem Konto in der Paragon-App auf diesem Gerät an.",
+      "boton": "Verbinden",
+      "aviso": "Tippe nur, wenn du gerade in der App die Anmeldung gestartet hast. Sonst schließe diesen Tab."
     }
   },
   "ajustesOcultar": {

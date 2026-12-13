@@ -1,7 +1,7 @@
 import React from "react";
 import { metaPublica } from "@/lib/seo";
 import Link from "@/components/Enlace";
-import { anunciosActivos, editorAdMob } from "@/lib/publicidad";
+import { anunciosActivos } from "@/lib/publicidad";
 import { getTranslations } from "next-intl/server";
 import { BackButton } from "@/components/BackButton";
 
@@ -80,7 +80,7 @@ export default async function PrivacidadPage() {
           <li>{t.rich("s3base3", richTags)}</li>
         </ul>
         <p className="text-muted">
-          {t.rich(anunciosActivos() || editorAdMob() ? "s3pAnuncios" : "s3p", {
+          {t.rich(anunciosActivos() ? "s3pAnuncios" : "s3p", {
             ...richTags,
             cookiesLink: (chunks) => <Link href="/cookies" className="text-accent hover:underline">{chunks}</Link>,
           })}
@@ -99,7 +99,9 @@ export default async function PrivacidadPage() {
           <li>{t.rich("s4li5", richTags)}</li>
           <li>{t.rich("s4liExtras", richTags)}</li>
           {anunciosActivos() && <li>{t.rich("s4liAnuncios", richTags)}</li>}
-          {editorAdMob() && <li>{t.rich("s4liAdMob", richTags)}</li>}
+          {/* Siempre (auditoría de las apps, 13 dic 2026): la app de Android lleva
+              AdMob aunque la web no tenga ADMOB_APP_ID, y la política es una sola. */}
+          <li>{t.rich("s4liAdMob", richTags)}</li>
         </ul>
         <p className="text-muted">{t("s4transfer")}</p>
       </Seccion>

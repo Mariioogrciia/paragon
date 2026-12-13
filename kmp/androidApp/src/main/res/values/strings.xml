@@ -1104,9 +1104,13 @@
     <string name="texto_normal">Normal</string>
     <string name="texto_pequeno">Pequeño</string>
     <string name="tiempo_ahora">ahora mismo</string>
-    <string name="tiempo_d">hace %1$sd</string>
-    <string name="tiempo_h">hace %1$sh</string>
-    <string name="tiempo_min">hace %1$smin</string>
+    <string name="tiempo_anio_pasado">el año pasado</string>
+    <string name="tiempo_anios">hace %1$s años</string>
+    <string name="tiempo_d">hace %1$s d</string>
+    <string name="tiempo_h">hace %1$s h</string>
+    <string name="tiempo_mes_pasado">el mes pasado</string>
+    <string name="tiempo_meses">hace %1$s meses</string>
+    <string name="tiempo_min">hace %1$s min</string>
     <string name="tile_enfoque">Paragon · Enfoque</string>
     <string name="vista_cronologia">Cronología</string>
     <string name="vista_cuadricula">Cuadrícula</string>

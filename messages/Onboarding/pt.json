@@ -86,6 +86,12 @@
     "actualizar": {
       "title": "Atualiza a app do Paragon",
       "description": "Esta versão da app já não consegue iniciar sessão de forma segura. Instala a última versão e volta a entrar a partir dela."
+    },
+    "confirmar": {
+      "title": "Ligar a app do Paragon",
+      "description": "Vais iniciar sessão com a tua conta na app do Paragon deste dispositivo.",
+      "boton": "Ligar",
+      "aviso": "Toca só se acabaste de pedir para entrar a partir da app. Caso contrário, fecha este separador."
     }
   },
   "ajustesOcultar": {

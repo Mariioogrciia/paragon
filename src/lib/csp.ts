@@ -44,7 +44,9 @@ export const DIRECTIVAS_CSP: Record<string, string[]> = {
   "frame-ancestors": ["'self'"],
   "object-src": ["'none'"],
   "base-uri": ["'self'"],
-  "form-action": ["'self'", "https://accounts.google.com", "https://discord.com", "https://steamcommunity.com", "https://www.epicgames.com"],
+  // paragon: el botón «Conectar» de /movil/enlazar acaba en un 303 a
+  // paragon://auth (13 dic 2026), y form-action también mira a dónde redirige.
+  "form-action": ["'self'", "paragon:", "https://accounts.google.com", "https://discord.com", "https://steamcommunity.com", "https://www.epicgames.com"],
 };
 
 /**

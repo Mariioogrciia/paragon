@@ -418,17 +418,7 @@ private fun platformGradient(platform: String): Brush = Brush.linearGradient(
     },
 )
 
-/** "hace 12 min", "hace 3 h"... a partir del ISO de syncedAt. */
-private fun haceCuanto(iso: String?): String? {
-    val millis = com.paragon.app.data.isoAMillis(iso) ?: return null
-    val minutos = ((com.paragon.app.data.ahoraMillis() - millis) / 60_000).coerceAtLeast(0)
-    return when {
-        minutos < 1 -> Textos.t(T.tiempo_ahora)
-        minutos < 60 -> Textos.t(T.tiempo_min, minutos)
-        minutos < 60 * 24 -> Textos.t(T.tiempo_h, minutos / 60)
-        else -> Textos.t(T.tiempo_d, minutos / (60 * 24))
-    }
-}
+private fun haceCuanto(iso: String?): String? = com.paragon.app.data.haceRato(iso)
 
 /**
  * Una plataforma (rediseño del 5 oct 2026, como /ajustes/plataformas en la

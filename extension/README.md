@@ -44,15 +44,17 @@ volviendo a pulsar "Sincronizar" cuando haga falta, no es un fallo.
 1. `chrome://extensions` → activa "Modo de desarrollador" → "Cargar
    descomprimida" → selecciona esta carpeta (`extension/`).
 2. Pulsa el icono de la extensión → "Conectar con Paragon" (te pedirá
-   iniciar sesión si no la tienes ya).
+   iniciar sesión si no la tienes ya) y, en la página que se abre, el botón
+   «Conectar» (desde el 13 dic 2026 abrir la página ya no crea el token).
 3. En otra pestaña, entra en `playstation.com` con tu cuenta real de PSN.
 4. Vuelve al popup de la extensión → "Sincronizar PSN ahora".
 
 El dominio va a pelo (un manifest no puede leer variables de entorno):
 `https://www.paragontrophies.com` desde la 1.2.0 (21 oct 2026) en
-`manifest.json`, `popup.js` y `background.js`. El manifest sigue aceptando
-también `platinos-nine.vercel.app`, que sigue sirviendo /api y /movil para
-las versiones viejas.
+`manifest.json`, `popup.js` y `background.js`. Desde la 1.4.1 (13 dic 2026)
+el manifest ya no acepta `platinos-nine.vercel.app`: ese dominio redirige
+sus páginas (también /movil) al nuevo, y el token solo se acepta si llega
+desde `www.paragontrophies.com/movil/enlazar-extension`.
 
 ## Idiomas (desde la 1.3.0)
 

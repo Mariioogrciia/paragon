@@ -322,7 +322,7 @@ fun TarjetaSigueJugando(
         Column(
             Modifier.align(Alignment.BottomStart).fillMaxWidth().background(Background.copy(alpha = 0.86f)).padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
-            Text(game.title, color = Foreground, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(game.title, color = Foreground, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 19.sp)
             Box(Modifier.padding(top = 8.dp).fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(Border)) {
                 Box(Modifier.fillMaxWidth(game.percent.coerceIn(0, 100) / 100f).height(6.dp).background(Accent))
             }

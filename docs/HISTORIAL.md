@@ -6,6 +6,42 @@ Partido del HANDOFF el 15 oct 2026, cuando pasaba de 2000 líneas.
 
 ## Diciembre de 2026
 
+### Auditoría de las apps: Android, iOS y extensión (13 dic)
+
+- **Privacidad**: `/privacidad` decía «Paragon no muestra anuncios» con la
+  app de Android llevando AdMob. Ahora dice que la web no los muestra, que
+  la app de Android puede (AdMob, con consentimiento previo) y que la de
+  iPhone no; la línea de Google AdMob sale siempre, no solo con
+  `ADMOB_APP_ID`. `/cookies` tiene una sección «En las apps de Android e
+  iPhone» y aclara que el resto es de la web. La ventaja de Ko-fi dice «la
+  web sigue sin anuncios». Fecha: diciembre de 2026. **Textos legales
+  redactados por Claude: revisarlos.**
+- **Conectar la app y la extensión con un botón**: abrir `/movil/enlazar`
+  ya no gasta la sesión del navegador ni crea la de la app, y abrir
+  `/movil/enlazar-extension` ya no crea un token. Las dos páginas enseñan
+  «Conectar», un POST a `./conectar` (route handlers) que solo se acepta
+  desde la propia web (`vieneDeLaWeb` en `lib/site.ts`, más SameSite=Lax).
+  La app recibe un 303 a `paragon://auth?c=…` (CSP `form-action` con
+  `paragon:`); la extensión, una página mínima con el `data-token`, que
+  las copias viejas de la extensión también leen.
+- **Dominio viejo**: `next.config.ts` ya redirige también `/movil` de
+  `platinos-nine.vercel.app` (solo queda fuera `/api`). La extensión 1.4.1
+  ya no acepta ese dominio y su background solo guarda el token si llega de
+  `www.paragontrophies.com/movil/enlazar-extension`. Ojo: el Vercel está
+  bloqueado y sirve un despliegue del 10 nov, así que la redirección no
+  llega allí hasta que se pause el proyecto o vuelva a desplegar.
+- **App, Inicio**: «Para hoy» (con «Siguiente platino») va antes que «Sigue
+  jugando»; «Sigue jugando» sin juegos terminados ni los que ya salen en
+  «Reanuda tus cazas» o en «Siguiente platino»; el siguiente platino
+  automático salta los juegos de tus cazas. Platinables con título y línea
+  en dos líneas (se cortaba en «hace 30 dia…», «~21…»), y «Sigue jugando»
+  con el título en dos.
+- **Fechas iguales que en la web**: `haceRato`/`haceDias` en
+  `data/Tiempo.kt` («hace 5 d», «el mes pasado», «hace 2 meses», «hace 3
+  años»), usadas en feed, avisos, cuentas vinculadas, últimos trofeos y
+  platinables. En la web, noticias y eSports dejan `formatDistanceToNow`
+  («hace alrededor de 1 mes») por `haceRato`.
+
 ### Auditoría de la web en producción, con y sin sesión (13 dic)
 
 - **Panel en móvil**: la tarjeta de «A un paso del platino» medía 421 px

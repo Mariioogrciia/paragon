@@ -172,8 +172,8 @@ vez GitHub canceló el job sin llegar a ejecutar ningún paso).
 
 **Las tres piezas**:
 - **Web** (`src/`, Next 16.4.2 en Vercel, **`www.paragontrophies.com`**;
-  `platinos-nine.vercel.app` sigue sirviendo `/api` y `/movil` para las
-  apps y la extensión viejas). En **6 idiomas**: es/en/de/fr/it/pt
+  `platinos-nine.vercel.app` solo sirve `/api` para las apps viejas: desde
+  el 13 dic 2026 `/movil` también redirige al dominio nuevo). En **6 idiomas**: es/en/de/fr/it/pt
   (portugués de Portugal; `Admin` en it/pt es copia del inglés).
 - **App Android** (`kmp/androidApp` + `kmp/shared`): versión 1.1
   (versionCode 2), 6 idiomas. APK de debug desde la CI. Push por FCM, widget

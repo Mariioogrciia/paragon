@@ -86,6 +86,12 @@
     "actualizar": {
       "title": "Mets à jour l'app Paragon",
       "description": "Cette version de l'app ne peut plus se connecter de façon sécurisée. Installe la dernière version et reconnecte-toi depuis celle-ci."
+    },
+    "confirmar": {
+      "title": "Connecter l'app Paragon",
+      "description": "Tu vas te connecter avec ton compte dans l'app Paragon de cet appareil.",
+      "boton": "Connecter",
+      "aviso": "Appuie seulement si tu viens de demander la connexion depuis l'app. Sinon, ferme cet onglet."
     }
   },
   "ajustesOcultar": {

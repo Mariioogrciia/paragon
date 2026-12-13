@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { auth } from "@/auth";
-import { COOKIES_SESION, mintMobileSession } from "@/lib/mobileAuth";
-import { cifrarParaApp, claveDeEnlaceValida } from "@/lib/enlaceMovil";
+import { COOKIES_SESION } from "@/lib/mobileAuth";
+import { claveDeEnlaceValida } from "@/lib/enlaceMovil";
 import { getTranslations } from "next-intl/server";
 
 /**
@@ -16,7 +16,8 @@ const COOKIE_NAMES = COOKIES_SESION;
 /**
  * Puente entre el login (Google/Discord, sin contraseña) y la app nativa de
  * Android. La cookie que llega aquí es "prestada" (la puso el login por
- * Custom Tab/Chrome) — `mintMobileSession` la cambia por un token propio
+ * Custom Tab/Chrome) — al pulsar «Conectar», `mintMobileSession`
+ * (en ./conectar/route.ts) la cambia por un token propio
  * del móvil y BORRA la prestada, para que cerrar sesión en el Chrome de ese
  * teléfono y cerrar sesión en la app sean cosas independientes (ver
  * lib/mobileAuth.ts). Ese token propio es el que se manda a la app por un
@@ -64,19 +65,27 @@ export default async function EnlazarMovilPage({ searchParams }: { searchParams:
     );
   }
 
-  const token = await mintMobileSession(session.user.id, sesionPrestada);
-  const deepLink = `paragon://auth?c=${cifrarParaApp(token, k)}`;
-
+  // Abrir esta página ya no crea la sesión (auditoría de las apps, 13 dic
+  // 2026): bastaba con que alguien con la sesión iniciada abriera un enlace
+  // preparado para que se le cerrara la sesión del navegador y le quedara
+  // una de 30 días de más. Ahora hace falta pulsar «Conectar», que es un
+  // POST a ./conectar (route.ts) y solo desde esta misma web.
   return (
     <main className="mx-auto max-w-md px-6 py-16 text-center">
-      <h1 className="font-heading text-xl font-bold">{t("movilEnlazar.linking.title")}</h1>
+      <h1 className="font-heading text-xl font-bold">{t("movilEnlazar.confirmar.title")}</h1>
       <p className="mt-3 text-sm text-muted">
-        {t("movilEnlazar.linking.description")}
+        {t("movilEnlazar.confirmar.description")}
       </p>
-      <a href={deepLink} className="mt-6 inline-block font-semibold text-accent underline">
-        {t("movilEnlazar.linking.openApp")}
-      </a>
-      <meta httpEquiv="refresh" content={`0;url=${deepLink}`} />
+      <form method="post" action="/movil/enlazar/conectar" className="mt-6">
+        <input type="hidden" name="k" value={k} />
+        <button
+          type="submit"
+          className="w-full rounded-xl bg-accent px-5 py-3 font-semibold text-background transition-opacity hover:opacity-90"
+        >
+          {t("movilEnlazar.confirmar.boton")}
+        </button>
+      </form>
+      <p className="mt-4 text-xs text-muted">{t("movilEnlazar.confirmar.aviso")}</p>
     </main>
   );
 }

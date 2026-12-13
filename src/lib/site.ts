@@ -52,6 +52,18 @@ export function urlPublica(req: Request): URL {
 }
 
 /**
+ * Un POST que viene de un formulario de la propia web (auditoría de las
+ * apps, 13 dic 2026): los botones «Conectar» de /movil/enlazar y
+ * /movil/enlazar-extension. La cookie de sesión ya es SameSite=Lax (otra web
+ * no puede mandarla en un POST), y esto es la segunda llave: si el navegador
+ * dice de dónde viene la petición, tiene que ser de aquí.
+ */
+export function vieneDeLaWeb(req: Request): boolean {
+  const origen = req.headers.get("origin");
+  return origen === null || origen === origenPublico(req);
+}
+
+/**
  * Los perfiles públicos de quien hace Paragon: los mismos enlaces que el pie
  * (components/Footer.tsx). Van en los datos estructurados del sitio
  * (lib/datosEstructurados.ts) para que los buscadores sepan quién está detrás.

@@ -112,11 +112,15 @@ const nextConfig: NextConfig = {
     return [
       {
         // Dominio propio (21 oct 2026, ver DOMINIO en lib/site.ts): quien
-        // entre por la dirección vieja va a la nueva. Menos /api y /movil:
-        // las apps y la extensión ya instaladas siguen llamando a vercel.app,
-        // y una redirección a otro dominio les haría perder la sesión (el
-        // móvil no reenvía la cabecera Authorization a otro host).
-        source: "/:path((?!api/|movil/|_next/).*)",
+        // entre por la dirección vieja va a la nueva. Menos /api: las apps
+        // ya instaladas pueden seguir llamando a vercel.app, y una redirección
+        // a otro dominio les haría perder la sesión (el móvil no reenvía la
+        // cabecera Authorization a otro host). /movil sí redirige desde el
+        // 13 dic 2026 (auditoría de las apps): son páginas que se abren en el
+        // navegador, y conectar la app o la extensión tiene que pasar por el
+        // dominio bueno, no por una copia vieja que crea sesiones sin pedir
+        // confirmación.
+        source: "/:path((?!api/|_next/).*)",
         has: [{ type: "host", value: "platinos-nine.vercel.app" }],
         destination: "https://www.paragontrophies.com/:path",
         permanent: true,

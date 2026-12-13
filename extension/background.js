@@ -5,6 +5,12 @@ const BASE_URL = "https://www.paragontrophies.com";
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === "PARAGON_TOKEN") {
+    // Solo desde la página de conectar de Paragon (content.js), nunca de otra
+    // web ni del dominio antiguo (auditoría de las apps, 13 dic 2026).
+    if (!sender.url?.startsWith(`${BASE_URL}/movil/enlazar-extension`) || typeof message.token !== "string") {
+      sendResponse({ ok: false });
+      return false;
+    }
     chrome.storage.local.set({ paragonToken: message.token }).then(() => sendResponse({ ok: true }));
     return true;
   }

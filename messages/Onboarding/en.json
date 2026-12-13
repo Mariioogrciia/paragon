@@ -86,6 +86,12 @@
     "actualizar": {
       "title": "Update the Paragon app",
       "description": "This version of the app can no longer sign in securely. Install the latest version and sign in again from it."
+    },
+    "confirmar": {
+      "title": "Connect the Paragon app",
+      "description": "You are about to sign in to the Paragon app on this device with your account.",
+      "boton": "Connect",
+      "aviso": "Only tap this if you just asked to sign in from the app. Otherwise, close this tab."
     }
   },
   "ajustesOcultar": {

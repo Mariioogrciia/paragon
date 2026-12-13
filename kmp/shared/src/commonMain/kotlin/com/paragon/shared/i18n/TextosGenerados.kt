@@ -1108,40 +1108,44 @@ object T {
     val texto_normal = Texto(1098)
     val texto_pequeno = Texto(1099)
     val tiempo_ahora = Texto(1100)
-    val tiempo_d = Texto(1101)
-    val tiempo_h = Texto(1102)
-    val tiempo_min = Texto(1103)
-    val tile_enfoque = Texto(1104)
-    val vista_cronologia = Texto(1105)
-    val vista_cuadricula = Texto(1106)
-    val vista_lista = Texto(1107)
-    val widget_objetivo = Texto(1108)
-    val widget_racha_cero = Texto(1109)
-    val widget_racha_cero_sub = Texto(1110)
-    val widget_racha_dias = Texto(1111)
-    val widget_racha_mejor = Texto(1112)
-    val widget_sin_objetivo = Texto(1113)
-    val widget_sin_objetivo_sub = Texto(1114)
-    val wrap_comparas = Texto(1115)
-    val wrap_dias_activos = Texto(1116)
-    val wrap_dias_seguidos_1 = Texto(1117)
-    val wrap_dias_seguidos_n = Texto(1118)
-    val wrap_eso_fue = Texto(1119)
-    val wrap_genero = Texto(1120)
-    val wrap_genero_titulos = Texto(1121)
-    val wrap_hola = Texto(1122)
-    val wrap_juego = Texto(1123)
-    val wrap_mejor_mes = Texto(1124)
-    val wrap_percentil = Texto(1125)
-    val wrap_racha = Texto(1126)
-    val wrap_repartidos_1 = Texto(1127)
-    val wrap_repartidos_n = Texto(1128)
-    val wrap_top = Texto(1129)
-    val wrap_trofeos_conseguidos = Texto(1130)
-    val wrap_trofeos_mes = Texto(1131)
-    val wrap_trofeos_n = Texto(1132)
-    val wrap_vacio = Texto(1133)
-    val wrap_vacio_sub = Texto(1134)
+    val tiempo_anio_pasado = Texto(1101)
+    val tiempo_anios = Texto(1102)
+    val tiempo_d = Texto(1103)
+    val tiempo_h = Texto(1104)
+    val tiempo_mes_pasado = Texto(1105)
+    val tiempo_meses = Texto(1106)
+    val tiempo_min = Texto(1107)
+    val tile_enfoque = Texto(1108)
+    val vista_cronologia = Texto(1109)
+    val vista_cuadricula = Texto(1110)
+    val vista_lista = Texto(1111)
+    val widget_objetivo = Texto(1112)
+    val widget_racha_cero = Texto(1113)
+    val widget_racha_cero_sub = Texto(1114)
+    val widget_racha_dias = Texto(1115)
+    val widget_racha_mejor = Texto(1116)
+    val widget_sin_objetivo = Texto(1117)
+    val widget_sin_objetivo_sub = Texto(1118)
+    val wrap_comparas = Texto(1119)
+    val wrap_dias_activos = Texto(1120)
+    val wrap_dias_seguidos_1 = Texto(1121)
+    val wrap_dias_seguidos_n = Texto(1122)
+    val wrap_eso_fue = Texto(1123)
+    val wrap_genero = Texto(1124)
+    val wrap_genero_titulos = Texto(1125)
+    val wrap_hola = Texto(1126)
+    val wrap_juego = Texto(1127)
+    val wrap_mejor_mes = Texto(1128)
+    val wrap_percentil = Texto(1129)
+    val wrap_racha = Texto(1130)
+    val wrap_repartidos_1 = Texto(1131)
+    val wrap_repartidos_n = Texto(1132)
+    val wrap_top = Texto(1133)
+    val wrap_trofeos_conseguidos = Texto(1134)
+    val wrap_trofeos_mes = Texto(1135)
+    val wrap_trofeos_n = Texto(1136)
+    val wrap_vacio = Texto(1137)
+    val wrap_vacio_sub = Texto(1138)
 }
 
 internal fun textosES(): Array<String> = arrayOf(
@@ -2246,9 +2250,13 @@ internal fun textosES(): Array<String> = arrayOf(
     "Normal",
     "Pequeño",
     "ahora mismo",
-    "hace {0}d",
-    "hace {0}h",
-    "hace {0}min",
+    "el año pasado",
+    "hace {0} años",
+    "hace {0} d",
+    "hace {0} h",
+    "el mes pasado",
+    "hace {0} meses",
+    "hace {0} min",
     "Paragon · Enfoque",
     "Cronología",
     "Cuadrícula",
@@ -3384,8 +3392,12 @@ internal fun textosEN(): Array<String> = arrayOf(
     "Normal",
     "Small",
     "just now",
+    "last year",
+    "{0} years ago",
     "{0}d ago",
     "{0}h ago",
+    "last month",
+    "{0} months ago",
     "{0}m ago",
     "Paragon · Focus",
     "Timeline",
@@ -4522,8 +4534,12 @@ internal fun textosDE(): Array<String> = arrayOf(
     "Normal",
     "Klein",
     "gerade eben",
+    "letztes Jahr",
+    "vor {0} Jahren",
     "vor {0} T.",
     "vor {0} Std.",
+    "letzten Monat",
+    "vor {0} Monaten",
     "vor {0} Min.",
     "Paragon · Fokus",
     "Zeitachse",
@@ -5660,8 +5676,12 @@ internal fun textosFR(): Array<String> = arrayOf(
     "Normal",
     "Petit",
     "à l'instant",
+    "l’année dernière",
+    "il y a {0} ans",
     "il y a {0} j",
     "il y a {0} h",
+    "le mois dernier",
+    "il y a {0} mois",
     "il y a {0} min",
     "Paragon · Focus",
     "Chronologie",
@@ -6798,8 +6818,12 @@ internal fun textosIT(): Array<String> = arrayOf(
     "Normale",
     "Piccolo",
     "proprio ora",
+    "l'anno scorso",
+    "{0} anni fa",
     "{0}g fa",
     "{0}h fa",
+    "il mese scorso",
+    "{0} mesi fa",
     "{0}min fa",
     "Paragon · Focus",
     "Cronologia",
@@ -7936,8 +7960,12 @@ internal fun textosPT(): Array<String> = arrayOf(
     "Normal",
     "Pequeno",
     "agora mesmo",
+    "no ano passado",
+    "há {0} anos",
     "há {0}d",
     "há {0}h",
+    "no mês passado",
+    "há {0} meses",
     "há {0}min",
     "Paragon · Foco",
     "Cronologia",

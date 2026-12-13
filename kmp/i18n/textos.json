@@ -5282,7 +5282,7 @@
  "tiempo_d": {
   "de": "vor {0} T.",
   "en": "{0}d ago",
-  "es": "hace {0}d",
+  "es": "hace {0} d",
   "fr": "il y a {0} j",
   "it": "{0}g fa",
   "pt": "há {0}d"
@@ -5290,7 +5290,7 @@
  "tiempo_h": {
   "de": "vor {0} Std.",
   "en": "{0}h ago",
-  "es": "hace {0}h",
+  "es": "hace {0} h",
   "fr": "il y a {0} h",
   "it": "{0}h fa",
   "pt": "há {0}h"
@@ -5298,7 +5298,7 @@
  "tiempo_min": {
   "de": "vor {0} Min.",
   "en": "{0}m ago",
-  "es": "hace {0}min",
+  "es": "hace {0} min",
   "fr": "il y a {0} min",
   "it": "{0}min fa",
   "pt": "há {0}min"
@@ -9078,5 +9078,37 @@
   "fr": "Aucun jeu non platiné avec ce nom.",
   "it": "Nessun gioco non platinato con questo nome.",
   "pt": "Nenhum jogo por platinar com esse nome."
+ },
+ "tiempo_mes_pasado": {
+  "de": "letzten Monat",
+  "en": "last month",
+  "es": "el mes pasado",
+  "fr": "le mois dernier",
+  "it": "il mese scorso",
+  "pt": "no mês passado"
+ },
+ "tiempo_meses": {
+  "de": "vor {0} Monaten",
+  "en": "{0} months ago",
+  "es": "hace {0} meses",
+  "fr": "il y a {0} mois",
+  "it": "{0} mesi fa",
+  "pt": "há {0} meses"
+ },
+ "tiempo_anio_pasado": {
+  "de": "letztes Jahr",
+  "en": "last year",
+  "es": "el año pasado",
+  "fr": "l’année dernière",
+  "it": "l'anno scorso",
+  "pt": "no ano passado"
+ },
+ "tiempo_anios": {
+  "de": "vor {0} Jahren",
+  "en": "{0} years ago",
+  "es": "hace {0} años",
+  "fr": "il y a {0} ans",
+  "it": "{0} anni fa",
+  "pt": "há {0} anos"
  }
 }
