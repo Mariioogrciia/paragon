@@ -130,7 +130,7 @@
     "logros": "Succès",
     "tooltipPlatino": "Vrais platines de PSN/Epic, plus le 100 % sur Steam/Xbox : ça compte pareil.",
     "tooltipMetales": "Seuls PSN et Epic distribuent de l'or, de l'argent et du bronze.",
-    "tooltipLogros": "Succès isolés de Steam et Xbox : ces plateformes ne les classent pas par métal, mais chacun compte quand même ici."
+    "tooltipLogros": "Succès isolés de Steam et Xbox, et ceux d'Epic qui arrivent sans métal : ils ne sont pas classés par métal, mais chacun compte quand même ici."
   },
   "TrophyIcon": {
     "grade": {
@@ -267,8 +267,8 @@
     "save": "Enregistrer"
   },
   "CostePorHora": {
-    "hoursPlayed": "{price}€ · {hours}h jouées",
-    "perHour": "{value}€/h",
+    "hoursPlayed": "{price} · {hours} h jouées",
+    "perHour": "{value}/h",
     "invested": "Investi",
     "hoursGained": "Heures obtenues",
     "averagePerHour": "€/heure en moyenne",

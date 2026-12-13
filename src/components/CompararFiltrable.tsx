@@ -135,7 +135,7 @@ export function CompararFiltrable({
                       <div className="h-full rounded-full" style={{ width: `${p.percent}%`, background: "var(--accent-grad-h)" }} />
                     </div>
                     {juego.horas[i] !== undefined && (
-                      <span className="text-[0.625rem] text-muted">{t("CompararFiltrable.horas", { horas: juego.horas[i]!.toFixed(0) })}</span>
+                      <span className="text-[0.6875rem] text-muted">{t("CompararFiltrable.horas", { horas: juego.horas[i]!.toFixed(0) })}</span>
                     )}
                   </div>
                 ))}

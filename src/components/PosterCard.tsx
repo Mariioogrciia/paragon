@@ -1,3 +1,4 @@
+import { NombreGenero } from "@/components/NombreGenero";
 import Link from "@/components/Enlace";
 import type { ReactNode } from "react";
 import { coverGradient } from "@/lib/design";
@@ -59,7 +60,7 @@ export function PosterCard({
           <div className="mt-1.5 flex flex-wrap gap-1">
             {game.genres.slice(0, 2).map((g) => (
               <span key={g} className="rounded-md bg-white/15 px-1.5 py-0.5 text-[0.5625rem] font-bold uppercase text-white backdrop-blur-sm">
-                {g}
+                <NombreGenero genero={g} />
               </span>
             ))}
           </div>

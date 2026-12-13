@@ -1,5 +1,5 @@
 import type { Game } from "@/lib/types";
-import { esPlatinoEquivalente } from "@/lib/stats";
+import { esPlatinoEquivalente, gruposPorTitulo } from "@/lib/stats";
 
 const DIA_MS = 86_400_000;
 
@@ -119,13 +119,34 @@ export interface CosteHora {
  * real). Sin uno de los dos, ni se calcula ni se adivina.
  */
 export function costePorHora(games: Game[]): CosteHora[] {
-  return games
-    .filter((g) => !g.isWishlist && g.pricePaid != null && g.playtimeMinutes && g.playtimeMinutes > 0)
-    .map((g) => {
-      const horas = g.playtimeMinutes! / 60;
-      return { gameId: g.id, titulo: g.title, iconUrl: g.iconUrl, precio: g.pricePaid!, horas, costeHora: g.pricePaid! / horas };
-    })
+  return conPrecioYHoras(games)
+    .map(({ principal, precio, horas }) => ({
+      gameId: principal.id,
+      titulo: principal.title,
+      iconUrl: principal.iconUrl,
+      precio,
+      horas,
+      costeHora: precio / horas,
+    }))
     .sort((a, b) => a.costeHora - b.costeHora);
+}
+
+/**
+ * Juegos con precio y horas, por título (auditoría 13 dic 2026):
+ * - Las copias del mismo juego se suman (`gruposPorTitulo`, lo mismo que
+ *   «Horas por juego»). Antes cada copia iba por su lado y GTA V salía con
+ *   1750 h en un sitio y 1655 h en otro.
+ * - Lo que costó 0 € (gratis, PS Plus, Game Pass) no entra: salía primero en
+ *   «Mejor amortizados» a 0,00 €/h y bajaba la media de todo lo demás.
+ */
+function conPrecioYHoras(games: Game[]): { principal: Game; precio: number; horas: number }[] {
+  return gruposPorTitulo(games)
+    .map(({ principal, copias, horasTotal }) => {
+      const conPrecio = copias.filter((g) => g.pricePaid != null);
+      const precio = conPrecio.reduce((acc, g) => acc + g.pricePaid!, 0);
+      return { principal, precio: conPrecio.length > 0 ? precio : 0, horas: horasTotal };
+    })
+    .filter((g) => g.precio > 0 && g.horas > 0);
 }
 
 export interface ResumenFinanciero {
@@ -143,10 +164,10 @@ export interface ResumenFinanciero {
  * Infinity que no significan nada.
  */
 export function resumenFinanciero(games: Game[]): ResumenFinanciero {
-  const conDatos = games.filter((g) => !g.isWishlist && g.pricePaid != null && g.playtimeMinutes && g.playtimeMinutes > 0);
+  const conDatos = conPrecioYHoras(games);
 
-  const totalGastado = conDatos.reduce((acc, g) => acc + g.pricePaid!, 0);
-  const totalHoras = conDatos.reduce((acc, g) => acc + g.playtimeMinutes! / 60, 0);
+  const totalGastado = conDatos.reduce((acc, g) => acc + g.precio, 0);
+  const totalHoras = conDatos.reduce((acc, g) => acc + g.horas, 0);
 
   return {
     totalGastado,
@@ -167,7 +188,7 @@ export interface EficienciaJuego {
 }
 
 export interface ResumenEficiencia {
-  /** Media de `diferenciaPct` de todos los juegos con dato — tu ritmo general frente a HLTB. */
+  /** Mediana de `diferenciaPct` de todos los juegos con dato — tu ritmo general frente a HLTB. */
   ritmoMedioPct: number | null;
   juegosConDatos: number;
 }
@@ -206,8 +227,13 @@ export function eficienciaPersonal(games: Game[]): EficienciaJuego[] {
 
 export function resumenEficiencia(eficiencia: EficienciaJuego[]): ResumenEficiencia {
   if (eficiencia.length === 0) return { ritmoMedioPct: null, juegosConDatos: 0 };
-  const media = eficiencia.reduce((acc, e) => acc + e.diferenciaPct, 0) / eficiencia.length;
-  return { ritmoMedioPct: Math.round(media), juegosConDatos: eficiencia.length };
+  // La mediana, no la media (auditoría 13 dic 2026): un solo juego con horas
+  // de online encima (GTA V, 1750 h contra unas 95 de HLTB, −1749 %) arrastraba
+  // la media de todos los demás.
+  const orden = eficiencia.map((e) => e.diferenciaPct).sort((a, b) => a - b);
+  const mitad = Math.floor(orden.length / 2);
+  const mediana = orden.length % 2 === 1 ? orden[mitad] : (orden[mitad - 1] + orden[mitad]) / 2;
+  return { ritmoMedioPct: Math.round(mediana), juegosConDatos: eficiencia.length };
 }
 
 export interface DeudaBacklog {

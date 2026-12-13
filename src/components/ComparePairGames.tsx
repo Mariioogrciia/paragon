@@ -39,7 +39,7 @@ export function ComparePairGames({
   return (
     <FiltroJuegosComunes juegos={comunes} vacioMensaje={t("ComparePairGames.vacioMensaje")}>
       {(visibles) => (
-        <div className="grid gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5">
           {visibles.map((row) => (
             <div
               key={row.id}

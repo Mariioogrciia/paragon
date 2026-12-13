@@ -170,15 +170,15 @@ export default async function CompararPage({
             <div className="mt-5 grid grid-cols-3 gap-3.5">
               <div>
                 <p className="font-heading text-4xl font-bold leading-none text-platinum">{stats.platinos}</p>
-                <p className="mt-2 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-muted">{t("CompararPage.statPlatinos")}</p>
+                <p className="mt-2 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-muted">{t("CompararPage.statPlatinos")}</p>
               </div>
               <div>
                 <p className="font-heading text-4xl font-bold leading-none">{stats.trofeos.toLocaleString(locale)}</p>
-                <p className="mt-2 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-muted">{t("CompararPage.statTrofeos")}</p>
+                <p className="mt-2 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-muted">{t("CompararPage.statTrofeos")}</p>
               </div>
               <div>
                 <p className="font-heading text-4xl font-bold leading-none">{stats.completadoMedio}%</p>
-                <p className="mt-2 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-muted">{t("CompararPage.statMedio")}</p>
+                <p className="mt-2 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-muted">{t("CompararPage.statMedio")}</p>
               </div>
             </div>
           </div>

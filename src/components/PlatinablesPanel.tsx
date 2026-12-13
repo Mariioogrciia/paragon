@@ -101,6 +101,12 @@ export function PlatinablesPanel({
       (filtro !== "suscripcion" || j.suscripcion),
   );
   const visibles = todos ? lista : lista.slice(0, 6);
+  // El mismo juego en dos consolas (Fall Guys de PS4 y de PS5, cada uno con su
+  // lista de trofeos) salía dos veces sin decir cuál era cuál (auditoría 13 dic
+  // 2026): a esos se les pone la consola al lado del nombre.
+  const vistos = new Map<string, number>();
+  for (const j of base) vistos.set(j.titulo, (vistos.get(j.titulo) ?? 0) + 1);
+  const repetidos = new Set([...vistos].filter(([, n]) => n > 1).map(([titulo]) => titulo));
 
   const pastilla = (activa: boolean) =>
     activa
@@ -175,9 +181,9 @@ export function PlatinablesPanel({
       {lista.length === 0 ? (
         <p className="rounded-[14px] border border-dashed border-border px-4 py-6 text-center text-sm text-muted">{textos[`vacio_${pestana}`]}</p>
       ) : (
-        <ul className="grid gap-2.5 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {visibles.map((j) => (
-            <li key={j.id} className="group/fila relative">
+            <li key={j.id} className="group/fila relative min-w-0">
               {!j.sinOcultar && (
                 <button
                   type="button"
@@ -187,7 +193,7 @@ export function PlatinablesPanel({
                   aria-pressed={cazas.has(j.id)}
                   // Icono de diana del mismo estilo que la × (13 nov 2026): el emoji
                   // en gris quedaba raro en el móvil. Encendida, con el color de acento.
-                  className={`absolute right-8 top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full transition-[opacity,background-color,color] ${
+                  className={`absolute right-10 top-1 z-10 flex h-8 w-8 items-center justify-center rounded-full transition-[opacity,background-color,color] ${
                     cazas.has(j.id)
                       ? "opacity-100"
                       : "text-muted opacity-60 hover:bg-surface-2 hover:text-[var(--accent-text)] hover:opacity-100 sm:opacity-0 sm:group-hover/fila:opacity-100"
@@ -203,7 +209,7 @@ export function PlatinablesPanel({
                   onClick={() => retirar(j.id)}
                   title={textos.yaNoLoTengo}
                   aria-label={`${textos.yaNoLoTengo}: ${j.titulo}`}
-                  className="absolute right-1.5 top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full text-sm text-muted opacity-60 transition-opacity hover:bg-surface-2 hover:text-foreground hover:opacity-100 sm:opacity-0 sm:group-hover/fila:opacity-100"
+                  className="absolute right-1 top-1 z-10 flex h-8 w-8 items-center justify-center rounded-full text-base text-muted opacity-60 transition-opacity hover:bg-surface-2 hover:text-foreground hover:opacity-100 sm:opacity-0 sm:group-hover/fila:opacity-100"
                 >
                   ×
                 </button>
@@ -227,7 +233,12 @@ export function PlatinablesPanel({
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate pr-12 text-sm font-bold group-hover:text-[var(--accent-text)]">{j.titulo}</span>
+                  <span className="block truncate pr-16 text-sm font-bold group-hover:text-[var(--accent-text)]">
+                    {j.titulo}
+                    {repetidos.has(j.titulo) && j.dispositivos.length > 0 && (
+                      <span className="font-semibold text-muted"> · {j.dispositivos.map((d) => nombresConsola[d] ?? d).join(" / ")}</span>
+                    )}
+                  </span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
                     <span className="font-semibold text-platinum">{j.faltan}</span>
                     {j.extra.map((e) => (
@@ -237,7 +248,7 @@ export function PlatinablesPanel({
                   {(j.avisos.length > 0 || j.amigos) && (
                     <span className="mt-1 flex flex-wrap gap-1">
                       {j.avisos.map((a) => (
-                        <span key={a} className="rounded-full px-2 py-0.5 text-[0.625rem] font-bold" style={{ background: "rgb(var(--accent-rgb) / 0.12)", color: "var(--accent-text)" }}>
+                        <span key={a} className="rounded-full px-2 py-0.5 text-[0.6875rem] font-bold" style={{ background: "rgb(var(--accent-rgb) / 0.12)", color: "var(--accent-text)" }}>
                           {a}
                         </span>
                       ))}

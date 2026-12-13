@@ -130,7 +130,7 @@
     "logros": "Conquistas",
     "tooltipPlatino": "Platinas reais da PSN/Epic, mais os 100% de conquistas no Steam/Xbox: contam igual.",
     "tooltipMetales": "Só a PSN e a Epic dão ouro, prata e bronze.",
-    "tooltipLogros": "Conquistas soltas do Steam e da Xbox: essas plataformas não as classificam por metal, mas aqui cada uma conta."
+    "tooltipLogros": "Conquistas soltas do Steam e da Xbox, e as da Epic que chegam sem metal: não são classificadas por metal, mas aqui cada uma conta."
   },
   "TrophyIcon": {
     "grade": {
@@ -267,8 +267,8 @@
     "save": "Guardar"
   },
   "CostePorHora": {
-    "hoursPlayed": "{price}€ · {hours}h jogadas",
-    "perHour": "{value}€/h",
+    "hoursPlayed": "{price} · {hours} h jogadas",
+    "perHour": "{value}/h",
     "invested": "Investido",
     "hoursGained": "Horas obtidas",
     "averagePerHour": "€/hora em média",

@@ -129,7 +129,7 @@ export function RitmoTrophyList({
             );
           })}
         </div>
-        <div className="mt-1.5 flex justify-between text-[0.625rem] text-muted">
+        <div className="mt-1.5 flex justify-between text-[0.6875rem] text-muted">
           <span>1</span>
           <span>{porDia.length}</span>
         </div>

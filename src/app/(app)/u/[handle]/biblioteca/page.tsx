@@ -12,6 +12,7 @@ import { getLibrary, getProfileByHandle } from "@/lib/profiles";
 import { ocultosDelPerfil } from "@/lib/retirados";
 import { summarise } from "@/lib/stats";
 import type { GameStatus, SortKey } from "@/lib/stats";
+import type { Game } from "@/lib/types";
 
 // Copiada tal cual de `/u/[handle]` al mudar aquí la biblioteca: el panel
 // enlaza con `?estado=a-punto` y `?estado=abandonado`, y esos enlaces ahora
@@ -27,6 +28,24 @@ const ESTADOS_VALIDOS = [
 ];
 
 const ORDENES_VALIDOS = ["reciente", "progreso", "titulo", "pendientes", "asequible", "horas"];
+
+/**
+ * Lo que la rejilla no usa no viaja al navegador (auditoría 13 dic 2026: la
+ * biblioteca metía 405 KB de datos en el HTML). Las reseñas enteras, el XP
+ * por plataforma o el id de IGDB no se pintan ni filtran aquí.
+ */
+function paraLaRejilla(g: Game): Game {
+  const copia = { ...g };
+  delete copia.review;
+  delete copia.reviewDate;
+  delete copia.steamTrophyXp;
+  delete copia.xboxTrophyXp;
+  delete copia.epicTrophyXp;
+  delete copia.igdbId;
+  delete copia.service;
+  delete copia.playtimeRecentMinutes;
+  return copia;
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }) {
   const { handle } = await params;
@@ -103,7 +122,7 @@ export default async function BibliotecaPage({
           </div>
 
           <LibraryGrid
-            games={games}
+            games={games.map(paraLaRejilla)}
             handle={handle}
             collections={carpetas}
             esMio={esMio}

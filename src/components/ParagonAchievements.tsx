@@ -45,7 +45,7 @@ export async function ParagonAchievements({ medidas, earnedIds }: { medidas: Med
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm font-bold">{secreto ? t("ParagonAchievements.hiddenName") : t(`Badges.items.${logro.id}.name`)}</h3>
                     {!secreto && (
-                      <span className="shrink-0 text-[0.625rem] font-bold uppercase" style={{ color: conseguido ? "var(--good)" : "var(--muted)" }}>
+                      <span className="shrink-0 text-[0.6875rem] font-bold uppercase" style={{ color: conseguido ? "var(--good)" : "var(--muted)" }}>
                         {conseguido
                           ? t("ParagonAchievements.earned")
                           : t("ParagonAchievements.progressFraction", { value: Math.min(valor, logro.objetivo), target: logro.objetivo })}

@@ -15,6 +15,7 @@ import { relativeDate } from "@/lib/design";
 import { Dorsal } from "@/components/carreras/Dorsal";
 import { libreaDe } from "@/lib/librea";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { puestoConEmpates } from "@/lib/puestos";
 
 export const metadata = {
   title: "Liga - Paragon",
@@ -161,7 +162,7 @@ export default async function LeaguePage({ params }: { params: Promise<{ id: str
               return (
                 <tr key={member.userId} className="carreras-fila border-b border-border" style={{ ["--librea" as string]: libreaDe(member.userId).fondo }}>
                   <td className="py-3 pl-4 pr-2">
-                    <Dorsal id={member.userId} texto={`P${index + 1}`} />
+                    <Dorsal id={member.userId} texto={`P${puestoConEmpates(league.standings, index, (m) => m.points)}`} />
                   </td>
                   <td className="px-2 py-3">
                     <div className="flex min-w-0 items-center gap-3">
@@ -174,7 +175,7 @@ export default async function LeaguePage({ params }: { params: Promise<{ id: str
                         <span className="truncate font-heading text-[0.9375rem] font-bold uppercase tracking-wide">{nombre}</span>
                       )}
                       {member.userId === league.ownerId && (
-                        <span className="shrink-0 text-[0.625rem] font-bold uppercase tracking-wide text-muted">{t("LigaPage.dueño")}</span>
+                        <span className="shrink-0 text-[0.6875rem] font-bold uppercase tracking-wide text-muted">{t("LigaPage.dueño")}</span>
                       )}
                       {/* `movimiento` sale de la foto semanal del cron (/api/cron/league-snapshot):
                           null hasta que corra para esta liga o para alguien recién unido. */}
@@ -191,7 +192,7 @@ export default async function LeaguePage({ params }: { params: Promise<{ id: str
                   </td>
                   <td className="py-3 pl-2 pr-4 text-right">
                     <span className="carreras-cifra text-sm text-muted">
-                      {index === 0 ? t("LigaPage.lider") : `−${(league.standings[0].points - member.points).toLocaleString(idioma)}`}
+                      {member.points === league.standings[0].points ? t("LigaPage.lider") : `−${(league.standings[0].points - member.points).toLocaleString(idioma)}`}
                     </span>
                   </td>
                   {isOwner && (

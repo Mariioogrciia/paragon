@@ -3,8 +3,7 @@ import Link from "@/components/Enlace";
 import { useLocale, useTranslations } from "next-intl";
 import type { getFeed } from "@/lib/feed";
 import type { Hito } from "@/lib/comunidad";
-import { formatDistanceToNow } from "date-fns";
-import { localeFechas } from "@/lib/localeFechas";
+import { haceRato } from "@/lib/design";
 import { addActivityCommentAction, borrarEstadoAction, toggleActivityReactionAction } from "@/app/actions";
 import { REACCIONES } from "@/lib/reacciones";
 import { AchievementIcon } from "@/components/AchievementIcon";
@@ -64,8 +63,9 @@ function NombreAutor({ user }: { user: Autor }) {
 }
 
 function Hace({ fecha }: { fecha: Date }) {
-  const locale = localeFechas(useLocale());
-  return <div className="mt-0.5 text-xs text-muted/60">{formatDistanceToNow(new Date(fecha), { addSuffix: true, locale })}</div>;
+  // «hace 5 min», «hace 3 h», «hace 2 meses»: no «hace alrededor de 1 mes»
+  // de date-fns (auditoría 13 dic 2026), y lo mismo que la campana y la cinta.
+  return <div className="mt-0.5 text-xs text-muted/60">{haceRato(fecha, useLocale())}</div>;
 }
 
 function TarjetaHito({ hito }: { hito: Hito }) {
@@ -106,7 +106,7 @@ function TarjetaHito({ hito }: { hito: Hito }) {
 
 function TarjetaActividad({ activity, currentUserId }: { activity: FeedActivity; currentUserId: string | null }) {
   const t = useTranslations("Analitica.activityFeed");
-  const fechas = localeFechas(useLocale());
+  const idioma = useLocale();
   const esPlatino = activity.type === "platinum";
 
   let actionText = "";
@@ -145,7 +145,7 @@ function TarjetaActividad({ activity, currentUserId }: { activity: FeedActivity;
 
       <div className="min-w-0 flex-1">
         {esPlatino && !portada && (
-          <span className="mb-1 inline-flex items-center gap-1 text-[0.625rem] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--platinum)" }}>
+          <span className="mb-1 inline-flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--platinum)" }}>
             <TrophyIcon grade="platinum" size={12} /> {t("platinoEtiqueta")}
           </span>
         )}
@@ -186,7 +186,7 @@ function TarjetaActividad({ activity, currentUserId }: { activity: FeedActivity;
                   aria-label={t(`reaccion.${r.clave}`)}
                   aria-pressed={mia}
                   title={t(`reaccion.${r.clave}`)}
-                  className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold transition-all hover:-translate-y-0.5 hover:border-accent ${
+                  className={`flex min-h-8 min-w-10 items-center justify-center gap-1 rounded-full border px-2.5 py-1 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-accent ${
                     mia ? "border-accent bg-accent/15 text-[var(--accent-text)]" : n > 0 ? "border-border text-foreground" : "border-transparent text-muted opacity-60 hover:opacity-100"
                   }`}
                 >
@@ -209,7 +209,9 @@ function TarjetaActividad({ activity, currentUserId }: { activity: FeedActivity;
             placeholder={t("comentarioPlaceholder")}
             className="min-w-0 flex-1 bg-transparent border-b border-border/50 text-xs px-2 py-1.5 focus:outline-none focus:border-accent transition-colors"
           />
-          <button type="submit" className="shrink-0 text-xs font-semibold text-muted transition-colors hover:text-accent">
+          {/* Botones del feed con algo de cuerpo para el dedo (auditoría 13 dic
+              2026: «Enviar» medía 33×16 px y las reacciones 34×22). */}
+          <button type="submit" className="-my-1 min-h-9 shrink-0 rounded-lg px-3 text-xs font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-accent">
             {t("enviar")}
           </button>
         </form>
@@ -218,7 +220,7 @@ function TarjetaActividad({ activity, currentUserId }: { activity: FeedActivity;
             {activity.comments.map((comment, index) => (
               <div key={index} className="text-xs bg-muted/10 p-2 rounded-lg">
                 <span className="font-semibold">{comment.userName || t("alguien")}</span>: {comment.body}
-                <div className="text-[0.625rem] text-muted/60 mt-0.5">{formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true, locale: fechas })}</div>
+                <div className="text-[0.6875rem] text-muted/60 mt-0.5">{haceRato(comment.createdAt, idioma)}</div>
               </div>
             ))}
           </div>

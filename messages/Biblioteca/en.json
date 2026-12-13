@@ -130,7 +130,7 @@
     "logros": "Achievements",
     "tooltipPlatino": "Real platinums from PSN/Epic, plus 100% completion on Steam/Xbox: it counts the same.",
     "tooltipMetales": "Only PSN and Epic hand out gold, silver and bronze.",
-    "tooltipLogros": "Loose achievements from Steam and Xbox: those platforms don't grade by metal, but each one still counts here."
+    "tooltipLogros": "Loose achievements from Steam and Xbox, plus Epic ones that come without a metal: they aren't graded by metal, but each one still counts here."
   },
   "TrophyIcon": {
     "grade": {
@@ -267,8 +267,8 @@
     "save": "Save"
   },
   "CostePorHora": {
-    "hoursPlayed": "{price}€ · {hours}h played",
-    "perHour": "{value}€/h",
+    "hoursPlayed": "{price} · {hours} h played",
+    "perHour": "{value}/h",
     "invested": "Invested",
     "hoursGained": "Hours gained",
     "averagePerHour": "Average €/hour",

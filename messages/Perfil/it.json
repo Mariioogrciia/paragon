@@ -290,8 +290,8 @@
     "generoNinguno": "Nessuno",
     "sinGeneros": "Non ci sono ancora generi nel tuo catalogo",
     "titulosDeGenero": "Hai {count} titoli di questo genere",
-    "juegoMasExprimido": "Gioco più spremuto",
-    "horasJugadas": "{horas} ore giocate",
+    "juegoMasExprimido": "Gioco più spremuto (di sempre)",
+    "horasJugadas": "{horas} ore in totale",
     "trofeosConseguidos": "{trofeos} trofei ottenuti",
     "resumenDelAnio": "Riepilogo dell'anno",
     "trofeos": "trofei",
@@ -321,8 +321,8 @@
     "trofeosConseguidos": "trofei<br></br>ottenuti",
     "generoMasJugado": "Genere più giocato",
     "titulosDeGenero": "{count, plural, one {1 titolo di questo genere} other {# titoli di questo genere}}",
-    "juegoMasExprimido": "Gioco più spremuto",
-    "horasJugadas": "{horas} ore giocate",
+    "juegoMasExprimido": "Gioco più spremuto (di sempre)",
+    "horasJugadas": "{horas} ore in totale",
     "trofeosConseguidosCount": "{n} trofei ottenuti",
     "tuMejorMes": "Il tuo mese migliore",
     "trofeosEseMes": "trofei in quel mese",
@@ -383,7 +383,7 @@
     "title": "Paragon Score",
     "subtitle": "Punteggio unificato tra le piattaforme",
     "platformStats": "{puntos} pt · {count, plural, one {# trofeo} other {# trofei}}",
-    "explanation": "PSN pesa per metallo (bronzo/argento/oro/platino) e Xbox per il suo Gamerscore reale — entrambi dati ufficiali di ogni piattaforma. Steam non ha un peso proprio per obiettivo, quindi qui si stima dalla sua rarità globale (più raro, più punti): è un'approssimazione, non un dato verificabile come gli altri due."
+    "explanation": "PSN pesa per metallo (bronzo/argento/oro/platino) e Xbox per il suo Gamerscore reale — entrambi dati ufficiali di ogni piattaforma. Steam non ha un peso proprio per obiettivo, quindi qui si stima dalla sua rarità globale (più raro, più punti): è un'approssimazione, non un dato verificabile come gli altri due. Epic non dà punti: i suoi progressi li invia l'estensione del browser e Paragon non può verificarli."
   },
   "ParagonAchievements": {
     "heading": "Obiettivi di Paragon",
@@ -401,43 +401,43 @@
     "items": {
       "first_blood": {
         "name": "Primo sangue",
-        "description": "Hai ottenuto il tuo primo platino"
+        "description": "Ottieni il tuo primo platino."
       },
       "cazador": {
         "name": "Cacciatore",
-        "description": "Hai ottenuto 10 platini"
+        "description": "Ottieni 10 platini."
       },
       "experto": {
         "name": "Esperto",
-        "description": "Hai ottenuto 50 platini"
+        "description": "Ottieni 50 platini."
       },
       "leyenda": {
         "name": "Leggenda",
-        "description": "Hai ottenuto 100 platini"
+        "description": "Ottieni 100 platini."
       },
       "coleccionista": {
         "name": "Collezionista",
-        "description": "Hai più di 100 giochi nella tua libreria"
+        "description": "Abbi più di 100 giochi nella tua libreria."
       },
       "madrugador": {
         "name": "Mattiniero",
-        "description": "Utente pioniere di Paragon"
+        "description": "Sii tra i primi utenti di Paragon."
       },
       "critico": {
         "name": "Critico",
-        "description": "Hai scritto almeno 3 recensioni"
+        "description": "Scrivi almeno 3 recensioni."
       },
       "sociable": {
         "name": "Socievole",
-        "description": "Hai almeno 3 amici"
+        "description": "Abbi almeno 3 amici."
       },
       "rolero": {
         "name": "Ruolista",
-        "description": "Hai giocato 5 giochi di ruolo"
+        "description": "Gioca a 5 giochi di ruolo."
       },
       "multiplataforma": {
         "name": "Multipiattaforma",
-        "description": "Hai PlayStation, Steam e Xbox collegati e in sincronizzazione"
+        "description": "Collega PlayStation, Steam e Xbox e mantienili sincronizzati."
       },
       "joya_rara": {
         "name": "Gemma rara",

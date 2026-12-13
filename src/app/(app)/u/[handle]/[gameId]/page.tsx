@@ -20,7 +20,7 @@ import { TrophyList } from "@/components/TrophyList";
 import { ManualGameStatus } from "@/components/ManualGameStatus";
 import { listCollections } from "@/lib/collections";
 import { getGameDetails } from "@/lib/igdb/client";
-import { colorFor, coverGradient, rarity, relativeDate } from "@/lib/design";
+import { colorFor, coverGradient, formatoPorcentaje, rarity, relativeDate } from "@/lib/design";
 import { getGameDetail, getLibrary, getProfileByHandle, resolveAvatarUrl } from "@/lib/profiles";
 import { getCommunityRating } from "@/lib/ratings";
 import { gameProgress, nextSteps, repartoDlc, summarise } from "@/lib/stats";
@@ -53,8 +53,8 @@ import { Suspense } from "react";
 import { EstadisticasJuegoCard } from "@/components/EstadisticasJuegoCard";
 
 async function ProximoRow({ trophy }: { trophy: Trophy }) {
-  const t = await getTranslations("Biblioteca");
-  const r = trophy.rarityPercent !== undefined ? rarity(trophy.rarityPercent, await getLocale()) : null;
+  const [t, idioma] = await Promise.all([getTranslations("Biblioteca"), getLocale()]);
+  const r = trophy.rarityPercent !== undefined ? rarity(trophy.rarityPercent, idioma) : null;
 
   return (
     <div
@@ -91,10 +91,10 @@ async function ProximoRow({ trophy }: { trophy: Trophy }) {
         </p>
         {r && (
           <p
-            className="mt-1.5 inline-block rounded-full px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em]"
+            className="mt-1.5 inline-block rounded-full px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.08em]"
             style={{ background: r.bg, color: r.fg }}
           >
-            {r.label} · {trophy.rarityPercent!.toFixed(1)}%
+            {r.label} · {formatoPorcentaje(trophy.rarityPercent!, idioma)}
           </p>
         )}
       </div>

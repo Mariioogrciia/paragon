@@ -287,7 +287,7 @@ export function AppearanceSettings({ nivel, juegosPaleta = [] }: { nivel: number
                   style={muestra ? { backgroundImage: `url(${muestra.portada})` } : undefined}
                 />
                 <div className="min-w-0">
-                  <p className="text-[0.625rem] font-bold text-[var(--accent-text)]">{t("appearanceSettings.previewNext")}</p>
+                  <p className="text-[0.6875rem] font-bold text-[var(--accent-text)]">{t("appearanceSettings.previewNext")}</p>
                   <p className="font-heading mt-0.5 truncate text-sm font-bold">{muestra?.titulo ?? "Elden Ring"}</p>
                   <p className="mt-1 flex items-center gap-1 text-[0.6875rem] text-muted">
                     <TrophyIcon grade="platinum" size={12} />

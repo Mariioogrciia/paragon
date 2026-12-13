@@ -85,7 +85,7 @@ export function BarrasMeses({
       </div>
       <div className="mt-1.5 flex gap-[2px]">
         {porMes.map((m) => (
-          <span key={m.mes} className="flex-1 text-center text-[0.625rem] font-semibold uppercase text-white/50">
+          <span key={m.mes} className="flex-1 text-center text-[0.6875rem] font-semibold uppercase text-white/50">
             {corto.format(new Date(2026, m.mes - 1, 1))}
           </span>
         ))}

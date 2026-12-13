@@ -93,7 +93,7 @@ export function GameCard({
             LibraryGrid, arriba-der. StatusBadge, abajo-der. Pegi). */}
         {game.isPinned && !hidePinBadge && (
           <span
-            className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full px-2 py-1 text-[0.625rem] font-bold uppercase tracking-[0.03em]"
+            className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full px-2 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.03em]"
             style={{ background: "rgba(226, 181, 62, 0.85)", color: "#0b0d10" }}
             title={t("objetivoActualTitle")}
           >

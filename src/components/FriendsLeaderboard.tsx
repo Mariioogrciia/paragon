@@ -23,7 +23,7 @@ export async function FriendsLeaderboard({ personas, propioUserId }: { personas:
 
   return (
     <div className="overflow-hidden rounded-2xl" style={{ border: "1px solid var(--border)", background: "var(--surface)" }}>
-      <div className="grid grid-cols-[1fr_auto_auto_auto] gap-3 border-b border-border px-4 py-2 text-[0.625rem] font-bold uppercase tracking-widest text-muted">
+      <div className="grid grid-cols-[1fr_auto_auto_auto] gap-3 border-b border-border px-4 py-2 text-[0.6875rem] font-bold uppercase tracking-widest text-muted">
         <span></span>
         <span className="text-right">{t("FriendsLeaderboard.horas")}</span>
         <span className="text-right">{t("FriendsLeaderboard.trofeos")}</span>

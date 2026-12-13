@@ -39,7 +39,7 @@ export async function TarjetaNoticia({ item, badge }: { item: NewsItem; badge?: 
               {formatDistanceToNow(new Date(item.pubDate), { addSuffix: true, locale: dateFnsLocale })}
             </span>
             {badge && (
-              <span className="rounded-full bg-[rgb(var(--accent-rgb)/0.15)] px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide text-[var(--accent-text)]">
+              <span className="rounded-full bg-[rgb(var(--accent-rgb)/0.15)] px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wide text-[var(--accent-text)]">
                 {badge}
               </span>
             )}

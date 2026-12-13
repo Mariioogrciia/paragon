@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "@/components/Enlace";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { formatoPorcentaje } from "@/lib/design";
 import { TrophyPhoto } from "@/components/TrophyList";
 import { TrophyGuideModal } from "@/components/TrophyGuideModal";
 import type { TrophyRecommendation } from "@/lib/recommendations";
@@ -23,6 +24,7 @@ export function TrophyRecommendations({
   // de anclar que ya tiene ese modal: no hacía falta inventar un segundo
   // sitio para fijar un trofeo, solo enchufarlo aquí también.
   const t = useTranslations("Analitica.trophyRecommendations");
+  const locale = useLocale();
   const [activa, setActiva] = useState<TrophyRecommendation | null>(null);
 
   const trofeoDeRecomendacion = (r: TrophyRecommendation): Trophy => ({
@@ -63,7 +65,7 @@ export function TrophyRecommendations({
                   <span className="mt-1 block truncate text-xs text-muted">{t("progresoCompletado", { juego: r.gameTitle, pct: r.gameProgress })}</span>
                 </span>
               </Link>
-              <span className="shrink-0 text-xs font-bold text-good">{r.rarityPercent?.toFixed(1)}%</span>
+              <span className="shrink-0 text-xs font-bold text-good">{r.rarityPercent != null ? formatoPorcentaje(r.rarityPercent, locale) : ""}</span>
 
               <button
                 onClick={() => setActiva(r)}

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { colorFor } from "@/lib/design";
+import { colorFor, formatoPorcentaje } from "@/lib/design";
 import { GRADES, type Trophy, type TrophyGrade } from "@/lib/types";
 
 /** Alto del área de puntos (sin la fila de meses de abajo). */
@@ -472,7 +472,7 @@ export function TrophyTimeline({ trophies }: { trophies: Trophy[] }) {
             >
               <p className="text-xs font-bold">{p.name}</p>
               <p className="mt-0.5 text-[0.6875rem] text-muted">
-                {formatFecha(p.fechaMillis, locale)} · {p.rarityPercent.toFixed(1)}%
+                {formatFecha(p.fechaMillis, locale)} · {formatoPorcentaje(p.rarityPercent, locale)}
               </p>
             </div>,
             document.body,
@@ -521,7 +521,7 @@ export function TrophyTimeline({ trophies }: { trophies: Trophy[] }) {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[0.8125rem] font-semibold">{p.name}</p>
                     <p className="text-[0.6875rem] text-muted">
-                      {p.grade ? GRADE_LABEL[p.grade] : "?"} · {p.rarityPercent.toFixed(1)}%
+                      {p.grade ? GRADE_LABEL[p.grade] : "?"} · {formatoPorcentaje(p.rarityPercent, locale)}
                     </p>
                   </div>
                 </div>
@@ -538,7 +538,7 @@ export function TrophyTimeline({ trophies }: { trophies: Trophy[] }) {
 function EjeY({ marcas, locale }: { marcas: number[]; locale: string }) {
   return (
     <div
-      className="flex shrink-0 flex-col justify-between pr-2 text-right text-[0.625rem] text-muted"
+      className="flex shrink-0 flex-col justify-between pr-2 text-right text-[0.6875rem] text-muted"
       style={{
         width: 38,
         height: PLOT_HEIGHT_PX,

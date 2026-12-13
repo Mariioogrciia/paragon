@@ -14,8 +14,8 @@ describe("relativeDate", () => {
     expect(relativeDate(hace(0))).toBe("hoy");
     expect(relativeDate(hace(1))).toBe("ayer");
     expect(relativeDate(hace(5))).toBe("hace 5 d");
-    expect(relativeDate(hace(90))).toBe("hace 3 m");
-    expect(relativeDate(hace(800))).toBe("hace 2 a");
+    expect(relativeDate(hace(90))).toBe("hace 3 meses");
+    expect(relativeDate(hace(800))).toBe("hace 2 años");
   });
 
   it("traduce a otros idiomas", () => {

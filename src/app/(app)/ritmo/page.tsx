@@ -101,7 +101,7 @@ function ComparacionMes({
           </div>
         ))}
       </div>
-      <div className="mt-1.5 flex justify-between text-[0.625rem] text-muted">
+      <div className="mt-1.5 flex justify-between text-[0.6875rem] text-muted">
         <span>1</span>
         <span>{Math.ceil(n / 2)}</span>
         <span>{n}</span>
@@ -163,7 +163,7 @@ function BarrasNavegables({
               className="group flex h-full flex-1 flex-col justify-end"
             >
               <span
-                className="mb-1 text-center text-[0.625rem] font-bold tabular-nums transition-opacity"
+                className="mb-1 text-center text-[0.6875rem] font-bold tabular-nums transition-opacity"
                 style={{ opacity: activo ? 1 : 0 }}
               >
                 {m.total}
@@ -189,7 +189,7 @@ function BarrasNavegables({
         {meses.map((m) => (
           <span
             key={m.mes}
-            className="flex-1 text-center text-[0.625rem]"
+            className="flex-1 text-center text-[0.6875rem]"
             style={{
               color: m.mes === seleccionado ? "var(--accent-text)" : "var(--muted)",
               fontWeight: m.mes === seleccionado ? 700 : 400,

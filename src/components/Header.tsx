@@ -355,7 +355,11 @@ export function Header({
                 className="shrink-0 rounded-lg px-4 py-2 text-[0.8125rem] font-bold text-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgb(var(--accent-rgb) / 0.6)]"
                 style={{ background: "var(--accent-grad)", boxShadow: "0 8px 24px rgb(var(--accent-rgb) / 0.25)" }}
               >
-                {t("crearCuenta")}
+                {/* En móvil el botón dice «Entrar» (auditoría 13 dic 2026): quien
+                    ya tenía cuenta solo veía «Crear cuenta» y tenía que buscar
+                    en el menú. Lleva a la misma página, donde también se crea. */}
+                <span className="sm:hidden">{t("entrar")}</span>
+                <span className="hidden sm:inline">{t("crearCuenta")}</span>
               </Link>
             </>
           )}

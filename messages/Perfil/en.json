@@ -290,8 +290,8 @@
     "generoNinguno": "None",
     "sinGeneros": "No genres in your catalog yet",
     "titulosDeGenero": "You have {count} titles in this genre",
-    "juegoMasExprimido": "Most played game",
-    "horasJugadas": "{horas} hours played",
+    "juegoMasExprimido": "Most played game (all time)",
+    "horasJugadas": "{horas} hours in total",
     "trofeosConseguidos": "{trofeos} trophies earned",
     "resumenDelAnio": "Year in review",
     "trofeos": "trophies",
@@ -321,8 +321,8 @@
     "trofeosConseguidos": "trophies<br></br>earned",
     "generoMasJugado": "Most played genre",
     "titulosDeGenero": "{count, plural, one {1 title in this genre} other {# titles in this genre}}",
-    "juegoMasExprimido": "Most played game",
-    "horasJugadas": "{horas} hours played",
+    "juegoMasExprimido": "Most played game (all time)",
+    "horasJugadas": "{horas} hours in total",
     "trofeosConseguidosCount": "{n} trophies earned",
     "tuMejorMes": "Your best month",
     "trofeosEseMes": "trophies that month",
@@ -383,7 +383,7 @@
     "title": "Paragon Score",
     "subtitle": "A unified score across platforms",
     "platformStats": "{puntos} pts · {count, plural, one {# trophy} other {# trophies}}",
-    "explanation": "PSN weighs by metal (bronze/silver/gold/platinum) and Xbox by its real Gamerscore — both are official data from each platform. Steam has no per-achievement weight of its own, so here it's estimated by global rarity (rarer means more points): it's an approximation, not verifiable data like the other two."
+    "explanation": "PSN weighs by metal (bronze/silver/gold/platinum) and Xbox by its real Gamerscore — both are official data from each platform. Steam has no per-achievement weight of its own, so here it's estimated by global rarity (rarer means more points): it's an approximation, not verifiable data like the other two. Epic doesn't score: its progress is sent by the browser extension and Paragon can't verify it."
   },
   "ParagonAchievements": {
     "heading": "Paragon Achievements",
@@ -401,43 +401,43 @@
     "items": {
       "first_blood": {
         "name": "First Blood",
-        "description": "You earned your first platinum"
+        "description": "Earn your first platinum."
       },
       "cazador": {
         "name": "Hunter",
-        "description": "You've earned 10 platinums"
+        "description": "Earn 10 platinums."
       },
       "experto": {
         "name": "Expert",
-        "description": "You've earned 50 platinums"
+        "description": "Earn 50 platinums."
       },
       "leyenda": {
         "name": "Legend",
-        "description": "You've earned 100 platinums"
+        "description": "Earn 100 platinums."
       },
       "coleccionista": {
         "name": "Collector",
-        "description": "You have over 100 games in your library"
+        "description": "Have over 100 games in your library."
       },
       "madrugador": {
         "name": "Early Bird",
-        "description": "Paragon pioneer user"
+        "description": "Be one of Paragon's first users."
       },
       "critico": {
         "name": "Critic",
-        "description": "You've written at least 3 reviews"
+        "description": "Write at least 3 reviews."
       },
       "sociable": {
         "name": "Social",
-        "description": "You have at least 3 friends"
+        "description": "Have at least 3 friends."
       },
       "rolero": {
         "name": "RPG Fan",
-        "description": "You've played 5 RPG games"
+        "description": "Play 5 RPGs."
       },
       "multiplataforma": {
         "name": "Cross-Platform",
-        "description": "You have PlayStation, Steam, and Xbox linked and syncing"
+        "description": "Link PlayStation, Steam and Xbox and keep them syncing."
       },
       "joya_rara": {
         "name": "Rare gem",

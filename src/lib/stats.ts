@@ -183,6 +183,15 @@ export function summarise(allGames: Game[]): PlayerSummary {
 
     if (!PLATFORMS_WITH_METALS.includes(g.platform)) {
       logrosSinMetal += g.earnedTotal;
+    } else {
+      // Lo que el total del juego cuenta y su desglose por metal no
+      // (auditoría 13 dic 2026: el perfil decía 4849 trofeos y los metales +
+      // logros sumaban 68 menos). Pasa con Epic, cuyo progreso declarado trae
+      // el total sin metales, y con resúmenes de PSN que no cuadran. Va a
+      // «logros» para que la fila sume lo mismo que el total.
+      const conMetal =
+        (g.earned?.platinum ?? 0) + (g.earned?.gold ?? 0) + (g.earned?.silver ?? 0) + (g.earned?.bronze ?? 0);
+      logrosSinMetal += Math.max(0, g.earnedTotal - conMetal);
     }
 
     trofeos += g.earnedTotal;

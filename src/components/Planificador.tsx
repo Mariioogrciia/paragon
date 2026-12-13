@@ -206,7 +206,7 @@ export function Planificador({
                 )}
               </div>
               <div className="relative z-10 min-w-0 flex-1">
-                <p className="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-accent">{t("siguiente")}</p>
+                <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-accent">{t("siguiente")}</p>
                 <p className="truncate text-lg font-bold text-foreground">{ordered[0].title}</p>
                 <p className="text-xs text-muted">
                   {t("progresoFaltan", { pct: ordered[0].progressPercent, faltan: faltan(ordered[0]), hltb: formatHltb(ordered[0], t) ? `· ${formatHltb(ordered[0], t)}` : "" })}

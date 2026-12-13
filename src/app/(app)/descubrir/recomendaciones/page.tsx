@@ -24,7 +24,7 @@ const LABEL_ADQUISICION: Record<string, string> = {
 function BadgeAfinidad({ valor }: { valor: number | null }) {
   if (valor === null) return null;
   return (
-    <span className="rounded-full bg-black/60 px-2 py-0.5 text-[0.625rem] font-bold text-accent backdrop-blur-sm">
+    <span className="rounded-full bg-black/60 px-2 py-0.5 text-[0.6875rem] font-bold text-accent backdrop-blur-sm">
       {valor}% afín
     </span>
   );
@@ -88,7 +88,7 @@ export default async function RecomendacionesPage() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
                 {g.acquisitionFormat && LABEL_ADQUISICION[g.acquisitionFormat] && (
-                  <div className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[0.625rem] font-bold text-white backdrop-blur-sm">
+                  <div className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[0.6875rem] font-bold text-white backdrop-blur-sm">
                     {LABEL_ADQUISICION[g.acquisitionFormat]}
                   </div>
                 )}
@@ -112,7 +112,7 @@ export default async function RecomendacionesPage() {
                 key={g.igdbId}
                 game={g}
                 badge={
-                  <span className="rounded-full bg-black/60 px-2 py-0.5 text-[0.625rem] font-bold text-white backdrop-blur-sm">
+                  <span className="rounded-full bg-black/60 px-2 py-0.5 text-[0.6875rem] font-bold text-white backdrop-blur-sm">
                     ~{g.hltbCompletionist}h · {g.perdibles === 0 ? t("perdiblesCero") : t("perdiblesOtro", { n: g.perdibles })}
                   </span>
                 }

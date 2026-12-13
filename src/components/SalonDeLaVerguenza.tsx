@@ -123,7 +123,7 @@ export function SalonDeLaVerguenza({ juegos }: { juegos: JuegoSinEmpezar[] }) {
             {g.iconUrl ? (
               <img loading="lazy" decoding="async" src={g.iconUrl} alt={g.titulo} className="h-11 w-11 rounded-lg object-cover" />
             ) : (
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg text-[0.625rem] font-bold text-muted" style={{ background: "var(--surface-2)" }}>
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg text-[0.6875rem] font-bold text-muted" style={{ background: "var(--surface-2)" }}>
                 {g.titulo.slice(0, 2).toUpperCase()}
               </div>
             )}

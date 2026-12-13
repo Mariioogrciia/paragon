@@ -47,8 +47,19 @@ export const DIRECTIVAS_CSP: Record<string, string[]> = {
   "form-action": ["'self'", "https://accounts.google.com", "https://discord.com", "https://steamcommunity.com", "https://www.epicgames.com"],
 };
 
-export function politicaCsp(informe = "/api/csp"): string {
-  const partes = Object.entries(DIRECTIVAS_CSP).map(([d, v]) => `${d} ${v.join(" ")}`);
+/**
+ * Los dominios de AdSense y del mensaje de consentimiento de Google solo
+ * entran con los anuncios encendidos (`NEXT_PUBLIC_ADSENSE_CLIENT`, ver
+ * lib/publicidad.ts). Auditoría 13 dic 2026: con los anuncios apagados, la
+ * CSP los permitía igual mientras el aviso de cookies dice «sin publicidad».
+ * Así la política dice lo mismo que el aviso (que con anuncios ni se enseña:
+ * lo sustituye el de Google). Mismo criterio que `clienteAdSense()`; va
+ * copiado porque next.config.ts importa este archivo sin los alias `@/`.
+ */
+const DE_ANUNCIOS = /googlesyndication\.com|fundingchoicesmessages\.google\.com|googletagservices\.com|doubleclick\.net/;
+
+export function politicaCsp(informe = "/api/csp", conAnuncios = /^ca-pub-\d{10,20}$/.test(process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() ?? "")): string {
+  const partes = Object.entries(DIRECTIVAS_CSP).map(([d, v]) => `${d} ${(conAnuncios ? v : v.filter((x) => !DE_ANUNCIOS.test(x))).join(" ")}`);
   partes.push(`report-uri ${informe}`);
   return partes.join("; ");
 }

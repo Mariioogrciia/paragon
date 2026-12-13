@@ -10,7 +10,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { Avatar } from "@/components/Avatar";
-import { StatTile } from "@/components/StatTile";
+import { TrophyCountRow } from "@/components/TrophyCounts";
 import { getLibrary, getProfileByHandle, getUserBadges, getFriendshipStatus, resolveAvatarUrl } from "@/lib/profiles";
 import { PLATFORM_LABEL } from "@/lib/types";
 import { FriendRequestButton } from "@/components/FriendRequestButton";
@@ -120,7 +120,7 @@ export async function PerfilJugador({
   conSesion?: boolean;
 }) {
   const { handle } = await params;
-  const [t, locale] = await Promise.all([getTranslations("Perfil"), getLocale()]);
+  const [t, tShell, locale] = await Promise.all([getTranslations("Perfil"), getTranslations("Shell"), getLocale()]);
 
   const profile = await getProfileByHandle(handle);
   if (!profile) notFound();
@@ -448,7 +448,7 @@ export async function PerfilJugador({
                 ].map((s) => (
                   <span key={s.l} className="min-w-0">
                     <span className="carreras-cifra block text-lg leading-none" style={s.c ? { color: s.c } : undefined}>{s.v}</span>
-                    <span className="mt-1 block text-[0.625rem] font-semibold leading-tight text-muted">{s.l}</span>
+                    <span className="mt-1 block text-[0.6875rem] font-semibold leading-tight text-muted">{s.l}</span>
                   </span>
                 ))}
               </span>
@@ -584,12 +584,15 @@ export async function PerfilJugador({
             ),
             stats: (
               <div key="stats">
-                <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                  <StatTile value={stats.platinos} label={t("PerfilPage.statPlatinos")} accent="var(--platinum)" />
-                  <StatTile value={stats.trofeos} label={t("PerfilPage.statTrofeos")} />
-                  <StatTile value={stats.juegos} label={t("PerfilPage.statJuegos")} />
-                  <StatTile value={`${stats.completadoMedio}%`} label={t("PerfilPage.statCompletadoMedio")} />
-                </div>
+                {/* Antes, cuatro casillas con lo mismo que la carta de arriba
+                    (platinos, trofeos, juegos y %): salía dos veces (auditoría
+                    13 dic 2026). Ahora el desglose por metal, que la carta no da. */}
+                <TrophyCountRow
+                  counts={stats.counts}
+                  summary={tShell("Home.trofeosEnJuegos", { trofeos: stats.trofeos.toLocaleString(locale), juegos: stats.juegos })}
+                  tieneMetales={stats.tieneMetales}
+                  logrosSinMetal={stats.logrosSinMetal}
+                />
                 <Link href={`/u/${handle}/estadisticas`} className="mt-3 inline-block text-xs font-bold uppercase tracking-wide text-accent hover:underline">
                   {t("PerfilPage.verEstadisticas")}
                 </Link>

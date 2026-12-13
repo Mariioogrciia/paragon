@@ -6,62 +6,20 @@ import { Avatar } from "@/components/Avatar";
 import { EpicGamesLogo, PlayStationLogo, SteamLogo, XboxLogo } from "@/components/ui/PlatformLogos";
 
 type Juego = { titulo: string; tengo: number; total: number };
+type IdPlataforma = "psn" | "steam" | "xbox" | "epic";
 
-// Datos de ejemplo (la sección lo dice): cuatro bibliotecas sueltas que suman un perfil.
-const PLATAFORMAS: { id: string; nombre: string; color: string; Logo: typeof SteamLogo; juegos: Juego[] }[] = [
-  {
-    id: "psn",
-    nombre: "PlayStation",
-    color: "#2f7ad6",
-    Logo: PlayStationLogo,
-    juegos: [
-      { titulo: "God of War Ragnarök", tengo: 38, total: 48 },
-      { titulo: "Bloodborne", tengo: 40, total: 40 },
-      { titulo: "Returnal", tengo: 12, total: 31 },
-    ],
-  },
-  {
-    id: "steam",
-    nombre: "Steam",
-    color: "#66c0f4",
-    Logo: SteamLogo,
-    juegos: [
-      { titulo: "Hollow Knight", tengo: 39, total: 63 },
-      { titulo: "Hades", tengo: 49, total: 49 },
-      { titulo: "Celeste", tengo: 19, total: 32 },
-    ],
-  },
-  {
-    id: "xbox",
-    nombre: "Xbox",
-    color: "#16a316",
-    Logo: XboxLogo,
-    juegos: [
-      { titulo: "Halo Infinite", tengo: 71, total: 119 },
-      { titulo: "Forza Horizon 5", tengo: 45, total: 90 },
-      { titulo: "Starfield", tengo: 22, total: 50 },
-    ],
-  },
-  {
-    id: "epic",
-    nombre: "Epic Games",
-    color: "#c9ced6",
-    Logo: EpicGamesLogo,
-    juegos: [
-      { titulo: "Alan Wake 2", tengo: 18, total: 40 },
-      { titulo: "Control", tengo: 20, total: 60 },
-      { titulo: "Death Stranding", tengo: 9, total: 55 },
-    ],
-  },
+// Las cuatro bibliotecas sueltas que suman un perfil. Los juegos y el nivel ya
+// no van escritos aquí: llegan de la portada, sacados del perfil de ejemplo
+// (lib/demo.ts), para que /ejemplo enseñe lo mismo (auditoría 13 dic 2026:
+// aquí God of War Ragnarök iba 38/48 y en /ejemplo, 36/36, y Hades, Celeste,
+// Halo o Alan Wake ni estaban).
+const PLATAFORMAS: { id: IdPlataforma; nombre: string; color: string; Logo: typeof SteamLogo }[] = [
+  { id: "psn", nombre: "PlayStation", color: "#2f7ad6", Logo: PlayStationLogo },
+  { id: "steam", nombre: "Steam", color: "#66c0f4", Logo: SteamLogo },
+  { id: "xbox", nombre: "Xbox", color: "#16a316", Logo: XboxLogo },
+  { id: "epic", nombre: "Epic Games", color: "#c9ced6", Logo: EpicGamesLogo },
 ];
 
-const TOTAL = PLATAFORMAS.reduce((s, p) => s + p.juegos.reduce((a, j) => a + j.tengo, 0), 0);
-// Con la curva real (lib/level.ts, 250·n·(n−1) de XP) unos 380 trofeos
-// repartidos así dan alrededor de nivel 6. Antes ponía 42, que pide más de
-// 400.000 XP: ningún perfil con estas cifras llega ahí.
-const NIVEL = 6;
-/** Progreso hacia el nivel siguiente (ejemplo). */
-const XP = 0.62;
 // Escritorio: las cuatro columnas en fila. Móvil (2x2): PlayStation y Xbox a
 // la izquierda, Steam y Epic a la derecha — mismo orden que PLATAFORMAS.
 const CENTROS_FILA = [125, 375, 625, 875];
@@ -107,11 +65,25 @@ function Trayectorias({
  * anillo de nivel se llena y el nivel sube. El estado final está pintado desde
  * el principio: sin JS, o con movimiento reducido, se ve igual, solo quieto.
  */
-export function Convergencia({ cazadores = [] }: { cazadores?: { id: string; nombre: string; imagen: string | null }[] }) {
+export function Convergencia({
+  cazadores = [],
+  juegos,
+  nivel: nivelFinal,
+  progreso,
+}: {
+  cazadores?: { id: string; nombre: string; imagen: string | null }[];
+  /** Los juegos del perfil de ejemplo, por plataforma (lib/demo.ts). */
+  juegos: Record<IdPlataforma, Juego[]>;
+  /** Nivel Paragon del perfil de ejemplo, con la curva real (lib/level.ts). */
+  nivel: number;
+  /** Lo que lleva hacia el siguiente nivel, de 0 a 1. */
+  progreso: number;
+}) {
   const t = useTranslations("Shell.Home");
   const raiz = useRef<HTMLDivElement>(null);
   const [fundiendo, setFundiendo] = useState(false);
-  const [nivel, setNivel] = useState(NIVEL);
+  const [nivel, setNivel] = useState(nivelFinal);
+  const TOTAL = Object.values(juegos).reduce((s, lista) => s + lista.reduce((a, j) => a + j.tengo, 0), 0);
 
   useEffect(() => {
     const el = raiz.current;
@@ -124,7 +96,7 @@ export function Convergencia({ cazadores = [] }: { cazadores?: { id: string; nom
         const inicio = performance.now();
         const paso = (ahora: number) => {
           const p = Math.min(1, (ahora - inicio) / 1800);
-          setNivel(Math.round(NIVEL * (1 - Math.pow(1 - p, 4))));
+          setNivel(Math.round(nivelFinal * (1 - Math.pow(1 - p, 4))));
           if (p < 1) requestAnimationFrame(paso);
         };
         requestAnimationFrame(paso);
@@ -133,7 +105,7 @@ export function Convergencia({ cazadores = [] }: { cazadores?: { id: string; nom
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, []);
+  }, [nivelFinal]);
 
   return (
     <section className="relative pt-10 sm:pt-12" aria-labelledby="convergencia-titulo">
@@ -143,7 +115,7 @@ export function Convergencia({ cazadores = [] }: { cazadores?: { id: string; nom
         </div>
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {PLATAFORMAS.map(({ id, nombre, color, Logo, juegos }, i) => (
+          {PLATAFORMAS.map(({ id, nombre, color, Logo }, i) => (
             <div
               key={id}
               className="landing-columna min-w-0 rounded-2xl border border-border bg-[var(--surface)] p-3 sm:p-4"
@@ -157,7 +129,7 @@ export function Convergencia({ cazadores = [] }: { cazadores?: { id: string; nom
                 <span className="truncate text-sm font-bold">{nombre}</span>
               </div>
               <ul className="mt-4 grid grid-cols-1 gap-3">
-                {juegos.map((j) => (
+                {juegos[id].map((j) => (
                   <li key={j.titulo} className="min-w-0">
                     <div className="flex min-w-0 items-baseline justify-between gap-2 text-[0.75rem] sm:text-[0.8125rem]">
                       <span className="min-w-0 truncate font-semibold">{j.titulo}</span>
@@ -199,7 +171,7 @@ export function Convergencia({ cazadores = [] }: { cazadores?: { id: string; nom
                   strokeWidth="7"
                   strokeLinecap="round"
                   strokeDasharray={ANILLO}
-                  style={{ ["--anillo-vacio" as string]: `${ANILLO}`, strokeDashoffset: ANILLO * (1 - XP) }}
+                  style={{ ["--anillo-vacio" as string]: `${ANILLO}`, strokeDashoffset: ANILLO * (1 - progreso) }}
                 />
               </svg>
               <span className="font-heading absolute inset-0 flex items-center justify-center text-[1.875rem] font-bold tabular-nums sm:text-[2.125rem]">{nivel}</span>

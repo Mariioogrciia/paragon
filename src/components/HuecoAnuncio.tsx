@@ -36,7 +36,7 @@ export function HuecoAnuncio({ className = "" }: { className?: string }) {
   if (!cliente || !slot) return null;
   return (
     <aside className={`my-8 ${className}`} aria-label={t("publicidad")}>
-      <p className="mb-1 text-center text-[0.625rem] font-bold uppercase tracking-[0.12em] text-muted">{t("publicidad")}</p>
+      <p className="mb-1 text-center text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-muted">{t("publicidad")}</p>
       <ins
         className="adsbygoogle block"
         style={{ display: "block" }}

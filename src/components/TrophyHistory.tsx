@@ -107,7 +107,7 @@ export function TrophyHistory({
         <div className="relative">
           {/* Una sola línea de rejilla, la del máximo, y su cifra. Más líneas
               compiten con las barras por la atención. */}
-          <span className="absolute left-0 top-0 text-[0.625rem] tabular-nums text-muted">
+          <span className="absolute left-0 top-0 text-[0.6875rem] tabular-nums text-muted">
             {maximo}
           </span>
           <div
@@ -180,7 +180,7 @@ export function TrophyHistory({
               return (
                 <span
                   key={m.mes}
-                  className="flex-1 text-center text-[0.625rem] text-muted"
+                  className="flex-1 text-center text-[0.6875rem] text-muted"
                   aria-hidden="true"
                 >
                   {mes}

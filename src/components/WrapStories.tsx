@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import Link from "@/components/Enlace";
 import { X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { nombreGenero } from "@/lib/generosPlataformas";
 import { CompartirImagenWrap } from "@/components/CompartirImagenWrap";
 import { TrophyIcon } from "@/components/TrophyIcon";
 import type { Rachas } from "@/lib/history";
@@ -413,11 +414,11 @@ function buildSlides(data: WrapStoriesData, t: TFunction, locale: string): Slide
       content: (
         <>
           <p className={ROTULO}>{t("WrapStories.generoMasJugado")}</p>
-          <h2 className="font-heading mt-3 text-4xl font-bold text-white">{anual.generos[0]?.nombre ?? topGenre.name}</h2>
+          <h2 className="font-heading mt-3 text-4xl font-bold text-white">{nombreGenero(anual.generos[0]?.nombre ?? topGenre.name, locale)}</h2>
           {anual.generos.length > 0 && (
             <div className="mt-8">
               <BarrasHorizontales
-                filas={anual.generos.map((g) => ({ clave: g.nombre, etiqueta: g.nombre, valor: g.juegos }))}
+                filas={anual.generos.map((g) => ({ clave: g.nombre, etiqueta: nombreGenero(g.nombre, locale), valor: g.juegos }))}
               />
               <p className="mt-3 text-xs text-white/50">{t("WrapStories.generosNota")}</p>
             </div>

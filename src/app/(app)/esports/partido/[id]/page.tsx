@@ -274,7 +274,7 @@ export default async function PartidoPage({ params }: { params: Promise<{ id: st
                               <span className="flex items-center gap-2.5">
                                 <Escudo logo={s.logo} name={s.name} size={22} />
                                 <span className={`truncate ${juega ? "font-bold" : ""} ${fav ? "text-[var(--gold)]" : ""}`}>{s.name}</span>
-                                {juega && <span className="shrink-0 rounded bg-[rgb(var(--accent-rgb)/0.18)] px-1.5 py-0.5 text-[0.625rem] font-bold uppercase text-[var(--accent-text)]">{t("juegaAqui")}</span>}
+                                {juega && <span className="shrink-0 rounded bg-[rgb(var(--accent-rgb)/0.18)] px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase text-[var(--accent-text)]">{t("juegaAqui")}</span>}
                               </span>
                             </td>
                             <td className="carreras-cifra px-2 py-2.5 text-right">{s.wins}</td>
@@ -401,8 +401,8 @@ export default async function PartidoPage({ params }: { params: Promise<{ id: st
                             <span className="block truncate font-semibold">{nombreIdioma(s.language)}</span>
                             <span className="block truncate text-xs text-muted">{plat?.nombre ?? new URL(s.url).hostname}</span>
                           </span>
-                          {s.main && <span className="shrink-0 rounded bg-[rgb(var(--accent-rgb)/0.16)] px-1.5 py-0.5 text-[0.625rem] font-bold uppercase text-[var(--accent-text)]">{t("principal")}</span>}
-                          {s.official && !s.main && <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-[0.625rem] font-bold uppercase text-muted">{t("oficial")}</span>}
+                          {s.main && <span className="shrink-0 rounded bg-[rgb(var(--accent-rgb)/0.16)] px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase text-[var(--accent-text)]">{t("principal")}</span>}
+                          {s.official && !s.main && <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase text-muted">{t("oficial")}</span>}
                           <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                             <path d="M7 17L17 7M8 7h9v9" />
                           </svg>

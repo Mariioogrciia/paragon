@@ -130,7 +130,7 @@
     "logros": "Obiettivi",
     "tooltipPlatino": "Platini reali di PSN/Epic, più il 100% degli obiettivi su Steam/Xbox: contano allo stesso modo.",
     "tooltipMetales": "Solo PSN ed Epic danno oro, argento e bronzo.",
-    "tooltipLogros": "Obiettivi singoli di Steam e Xbox: quelle piattaforme non li classificano per metallo, ma qui ognuno conta."
+    "tooltipLogros": "Obiettivi singoli di Steam e Xbox, e quelli di Epic che arrivano senza metallo: non sono classificati per metallo, ma qui ognuno conta."
   },
   "TrophyIcon": {
     "grade": {
@@ -267,8 +267,8 @@
     "save": "Salva"
   },
   "CostePorHora": {
-    "hoursPlayed": "{price}€ · {hours}h giocate",
-    "perHour": "{value}€/h",
+    "hoursPlayed": "{price} · {hours} h giocate",
+    "perHour": "{value}/h",
     "invested": "Investito",
     "hoursGained": "Ore ottenute",
     "averagePerHour": "€/ora in media",

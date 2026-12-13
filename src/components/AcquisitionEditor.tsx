@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { formatoEuros } from "@/lib/design";
 import { actualizarAdquisicionAction } from "@/app/actions";
 import { ToggleChip } from "@/components/ToggleChip";
 
@@ -32,6 +33,7 @@ export function AcquisitionEditor({
   playtimeMinutes: number | undefined;
 }) {
   const t = useTranslations("Biblioteca");
+  const locale = useLocale();
   const [editando, setEditando] = useState(false);
   const [formatoSel, setFormatoSel] = useState(format ?? "");
   const [precioSel, setPrecioSel] = useState(price != null ? String(price) : "");
@@ -68,8 +70,8 @@ export function AcquisitionEditor({
             <>
               {guardado.format && <span className="font-semibold text-foreground">{LABEL_FORMATO[guardado.format]}</span>}
               {guardado.format && guardado.price != null && " · "}
-              {guardado.price != null && <span className="font-semibold text-foreground">{guardado.price.toFixed(2)}€</span>}
-              {costeHora != null && <span> · {costeHora.toFixed(2)}€/h</span>}
+              {guardado.price != null && <span className="font-semibold text-foreground">{formatoEuros(guardado.price, locale)}</span>}
+              {costeHora != null && <span> · {formatoEuros(costeHora, locale)}/h</span>}
             </>
           ) : (
             t("AcquisitionEditor.prompt")

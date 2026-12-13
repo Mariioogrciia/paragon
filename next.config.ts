@@ -9,6 +9,9 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 const enVercel = Boolean(process.env.VERCEL);
 
 const nextConfig: NextConfig = {
+  // Sin `x-powered-by: Next.js` (auditoría 13 dic 2026): no aporta nada y
+  // le dice a cualquiera qué hay detrás.
+  poweredByHeader: false,
   // Cloud Run: carpeta `.next/standalone` con su propio server.js y solo los
   // node_modules que hacen falta (ver Dockerfile). En Vercel no se usa.
   ...(enVercel ? {} : { output: "standalone" as const }),

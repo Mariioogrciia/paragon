@@ -5,6 +5,7 @@ import Link from "@/components/Enlace";
 import { useTranslations } from "next-intl";
 import { addToWishlistAction } from "@/app/actions";
 import { coverGradient } from "@/lib/design";
+import { plataformasOrdenadas } from "@/lib/generosPlataformas";
 import { Pegi } from "@/components/Pegi";
 
 interface SearchResult {
@@ -115,7 +116,7 @@ export function DiscoverSearch({ estaLogueado }: { estaLogueado: boolean }) {
                   <p className="truncate text-sm font-semibold">{game.title}</p>
                   <p className="truncate text-xs text-muted">
                     {game.releaseDate ? new Date(game.releaseDate).getFullYear() : t("sinFecha")}
-                    {game.platforms.length > 0 && ` · ${game.platforms.slice(0, 3).join(", ")}`}
+                    {game.platforms.length > 0 && ` · ${plataformasOrdenadas(game.platforms).slice(0, 3).join(", ")}`}
                   </p>
                   {game.pegi && <span className="mt-1 block"><Pegi edad={game.pegi} /></span>}
                 </Link>

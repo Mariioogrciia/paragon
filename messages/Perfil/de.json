@@ -290,8 +290,8 @@
     "generoNinguno": "Keins",
     "sinGeneros": "Noch keine Genres in deinem Katalog",
     "titulosDeGenero": "Du hast {count} Titel dieses Genres",
-    "juegoMasExprimido": "Meistgespieltes Spiel",
-    "horasJugadas": "{horas} Stunden gespielt",
+    "juegoMasExprimido": "Meistgespieltes Spiel (insgesamt)",
+    "horasJugadas": "{horas} Stunden insgesamt",
     "trofeosConseguidos": "{trofeos} Trophäen erhalten",
     "resumenDelAnio": "Jahresrückblick",
     "trofeos": "Trophäen",
@@ -321,8 +321,8 @@
     "trofeosConseguidos": "Trophäen<br></br>erhalten",
     "generoMasJugado": "Meistgespieltes Genre",
     "titulosDeGenero": "{count, plural, one {1 Titel dieses Genres} other {# Titel dieses Genres}}",
-    "juegoMasExprimido": "Meistgespieltes Spiel",
-    "horasJugadas": "{horas} Stunden gespielt",
+    "juegoMasExprimido": "Meistgespieltes Spiel (insgesamt)",
+    "horasJugadas": "{horas} Stunden insgesamt",
     "trofeosConseguidosCount": "{n} Trophäen erhalten",
     "tuMejorMes": "Dein bester Monat",
     "trofeosEseMes": "Trophäen in diesem Monat",
@@ -383,7 +383,7 @@
     "title": "Paragon Score",
     "subtitle": "Einheitliche Wertung über alle Plattformen",
     "platformStats": "{puntos} Pkt. · {count, plural, one {# Trophäe} other {# Trophäen}}",
-    "explanation": "PSN gewichtet nach Metall (Bronze/Silber/Gold/Platin) und Xbox nach echtem Gamerscore — beides sind offizielle Daten der jeweiligen Plattform. Steam hat kein eigenes Gewicht pro Erfolg, deshalb wird es hier über die globale Seltenheit geschätzt (seltener = mehr Punkte): eine Näherung, kein überprüfbarer Wert wie bei den anderen beiden."
+    "explanation": "PSN gewichtet nach Metall (Bronze/Silber/Gold/Platin) und Xbox nach echtem Gamerscore — beides sind offizielle Daten der jeweiligen Plattform. Steam hat kein eigenes Gewicht pro Erfolg, deshalb wird es hier über die globale Seltenheit geschätzt (seltener = mehr Punkte): eine Näherung, kein überprüfbarer Wert wie bei den anderen beiden. Epic zählt nicht: Der Fortschritt kommt von der Browser-Erweiterung und Paragon kann ihn nicht prüfen."
   },
   "ParagonAchievements": {
     "heading": "Paragon-Erfolge",
@@ -401,43 +401,43 @@
     "items": {
       "first_blood": {
         "name": "Erstes Blut",
-        "description": "Du hast dein erstes Platin geholt"
+        "description": "Hol dir dein erstes Platin."
       },
       "cazador": {
         "name": "Jäger",
-        "description": "Du hast 10 Platin-Trophäen geholt"
+        "description": "Hol dir 10 Platin-Trophäen."
       },
       "experto": {
         "name": "Experte",
-        "description": "Du hast 50 Platin-Trophäen geholt"
+        "description": "Hol dir 50 Platin-Trophäen."
       },
       "leyenda": {
         "name": "Legende",
-        "description": "Du hast 100 Platin-Trophäen geholt"
+        "description": "Hol dir 100 Platin-Trophäen."
       },
       "coleccionista": {
         "name": "Sammler",
-        "description": "Du hast über 100 Spiele in deiner Bibliothek"
+        "description": "Hab über 100 Spiele in deiner Bibliothek."
       },
       "madrugador": {
         "name": "Frühaufsteher",
-        "description": "Paragon-Pionier"
+        "description": "Gehöre zu den ersten Paragon-Nutzern."
       },
       "critico": {
         "name": "Kritiker",
-        "description": "Du hast mindestens 3 Rezensionen geschrieben"
+        "description": "Schreib mindestens 3 Rezensionen."
       },
       "sociable": {
         "name": "Gesellig",
-        "description": "Du hast mindestens 3 Freunde"
+        "description": "Hab mindestens 3 Freunde."
       },
       "rolero": {
         "name": "Rollenspieler",
-        "description": "Du hast 5 RPGs gespielt"
+        "description": "Spiel 5 RPGs."
       },
       "multiplataforma": {
         "name": "Plattformübergreifend",
-        "description": "Du hast PlayStation, Steam und Xbox verknüpft und synchronisiert"
+        "description": "Verknüpfe PlayStation, Steam und Xbox und halte sie synchron."
       },
       "joya_rara": {
         "name": "Seltenes Juwel",

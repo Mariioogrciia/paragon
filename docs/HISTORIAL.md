@@ -4,6 +4,46 @@ Lo hecho en cada sesión, de lo más nuevo a lo más viejo. El estado actual,
 cómo funciona el proyecto y la operación están en [`HANDOFF.md`](HANDOFF.md).
 Partido del HANDOFF el 15 oct 2026, cuando pasaba de 2000 líneas.
 
+## Diciembre de 2026
+
+### Auditoría de la web en producción, con y sin sesión (13 dic)
+
+- **Panel en móvil**: la tarjeta de «A un paso del platino» medía 421 px
+  en 375 y cortaba el % y los botones. Las rejillas sin columnas crean una
+  pista `auto` que crece hasta el título sin cortar: `grid-cols-1` (y
+  `min-w-0`) ahí, en Platinables, Mis cazas, Comparar y Platinar juntos.
+- **Cifras**: «Tu eficiencia de caza» con la mediana y sin porcentajes
+  negativos («18 veces más»); los logros de Epic (sin metal) cuentan en la
+  fila de trofeos y se explica por qué Epic no puntúa; «Mejores
+  amortizados» sin juegos de 0 € y sumando las copias del mismo juego; el
+  primer trofeo ignora el falso 1 ene 00:00; empates en ligas (1, 2, 2, 4,
+  `lib/puestos.ts`); «Juego más exprimido (de siempre)» en el Wrap, porque
+  las horas son de toda la vida.
+- **Textos**: logros en imperativo (6 idiomas); números, porcentajes y
+  euros con el formato del idioma (`formatoPorcentaje`, `formatoEuros` en
+  `lib/design.ts`); «hace 2 meses» y no «hace 2 m»; géneros de IGDB
+  traducidos y plataformas en orden fijo (`lib/generosPlataformas.ts`);
+  nombres de PSN sin «Trophies» (`lib/psn/nombre.ts`: los guardados se
+  arreglan solos en la siguiente sincronización); título especial separado
+  del nombre; la consola al lado de un juego repetido.
+- **Seguridad**: `/admin` sin sesión da 307 a `/entrar` desde el proxy, y
+  noindex; sin `x-powered-by`; `/api/csp` limita antes de leer, rechaza
+  cuerpos grandes y tiene techo global. **En Cloud Run la IP buena es la
+  ÚLTIMA de `x-forwarded-for`** (`ipDe`): con la primera, cualquier límite
+  por IP se saltaba inventando la cabecera. La CSP solo lista dominios de
+  anuncios si hay AdSense.
+- **Móvil**: textos de 10 px a 11 px; reacciones, «Enviar», quitar caza y
+  puntos del carrusel de Descubrir con más área; «Entrar» en la cabecera;
+  banner de cookies más bajo; las copias del carrusel «Jugado
+  recientemente» ocultas al lector de pantalla; el perfil sin el bloque de
+  cifras repetido; estrellas de solo lectura en bibliotecas ajenas.
+- **Rendimiento**: JetBrains Mono sin precarga; la biblioteca manda menos
+  campos por juego.
+- **Portada y `/ejemplo`** con los mismos datos (`lib/demo.ts`).
+- Propuesto y no hecho: CSP obligatoria con nonces (antes, un par de
+  semanas de avisos en Admin → Registro), Brotli (CDN), paginar la
+  biblioteca en el servidor y aligerar el HTML del Panel (550 KB).
+
 ## Noviembre de 2026
 
 ### Auditoría de cierre, avisos nuevos, aviso legal y kits de tiendas (30 nov)

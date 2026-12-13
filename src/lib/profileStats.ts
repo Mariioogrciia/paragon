@@ -364,7 +364,18 @@ export async function hitosHistoricos(userId: string): Promise<HitosHistoricos> 
       .from(userTrophies)
       .innerJoin(gamesTable, eq(gamesTable.id, userTrophies.gameId))
       .innerJoin(gameTrophies, and(eq(gameTrophies.gameId, userTrophies.gameId), eq(gameTrophies.trophyId, userTrophies.trophyId)))
-      .where(and(eq(userTrophies.userId, userId), eq(userTrophies.earned, true), isNotNull(userTrophies.earnedAt)))
+      .where(
+        and(
+          eq(userTrophies.userId, userId),
+          eq(userTrophies.earned, true),
+          isNotNull(userTrophies.earnedAt),
+          // Sin las fechas de relleno (auditoría 13 dic 2026): el primer trofeo
+          // salía el «1 ene 2009» a las 00:00:00 en punto, que es lo que dan
+          // las plataformas a lo que se desbloqueó sin fecha guardada. Un 1 de
+          // enero a medianoche exacta, al segundo, no es una fecha real.
+          sql`to_char(${userTrophies.earnedAt}, 'MM-DD HH24:MI:SS') <> '01-01 00:00:00'`,
+        ),
+      )
       .orderBy(asc(userTrophies.earnedAt))
       .limit(1),
   ]);

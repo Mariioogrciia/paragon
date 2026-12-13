@@ -9,6 +9,7 @@ import type { Rachas } from "@/lib/history";
 import type { PercentilAnio } from "@/lib/wrapPercentile";
 import { TrophyIcon } from "./TrophyIcon";
 import type { WrapAnual } from "@/lib/wrapAnual";
+import { nombreGenero } from "@/lib/generosPlataformas";
 import { BarraMetales, BarrasHorizontales, BarrasMeses, Caratula } from "@/components/wrap/GraficasWrap";
 
 /**
@@ -215,7 +216,7 @@ export async function ParagonWrap({
                 <dl className="flex gap-5 pb-1">
                   {extras.map((e) => (
                     <div key={e.etiqueta} className="min-w-0">
-                      <dt className="text-[0.625rem] font-bold uppercase tracking-[0.14em] text-white/50">{e.etiqueta}</dt>
+                      <dt className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-white/50">{e.etiqueta}</dt>
                       <dd className="mt-0.5 font-heading text-lg font-bold leading-none tabular-nums text-white">{e.valor}</dd>
                     </div>
                   ))}
@@ -303,7 +304,7 @@ export async function ParagonWrap({
                 <p className={ROTULO}>{t("ParagonWrap.generoMasJugado")}</p>
                 <div className="mt-4">
                   {anual.generos.length > 0 ? (
-                    <BarrasHorizontales filas={anual.generos.map((g) => ({ clave: g.nombre, etiqueta: g.nombre, valor: g.juegos }))} />
+                    <BarrasHorizontales filas={anual.generos.map((g) => ({ clave: g.nombre, etiqueta: nombreGenero(g.nombre, locale), valor: g.juegos }))} />
                   ) : (
                     <p className="text-sm text-white/70">{t("ParagonWrap.sinGeneros")}</p>
                   )}

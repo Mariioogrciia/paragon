@@ -372,7 +372,7 @@ function IlustracionDonde({ plataforma }: { plataforma: PlataformaAsistente }) {
       <div className="flex items-center gap-3">
         <span className="h-11 w-11 shrink-0 rounded-full" style={{ background: PLATAFORMAS.find((p) => p.id === plataforma)!.fondo }} />
         <div className="min-w-0">
-          {plataforma === "psn" && <p className="text-[0.625rem] uppercase tracking-[0.08em] text-muted">{t("asistente.maqueta.idOnline")}</p>}
+          {plataforma === "psn" && <p className="text-[0.6875rem] uppercase tracking-[0.08em] text-muted">{t("asistente.maqueta.idOnline")}</p>}
           <p className="mt-0.5 inline-block truncate rounded px-1 text-[0.875rem] font-bold" style={RESALTE}>
             {nombre}
           </p>

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { formatoEuros } from "@/lib/design";
 import { Selector } from "@/components/ui/Selector";
 import type { PuntoPrecio } from "@/lib/itad";
 
@@ -188,7 +189,7 @@ export function PriceHistoryChart({ puntos, compact = false }: Props) {
             type="button"
             onClick={() => setRango(r.key)}
             aria-pressed={rango === r.key}
-            className={`rounded-md font-bold uppercase tracking-wide transition-all hover:opacity-70 ${compact ? "px-1.5 py-0.5 text-[0.625rem]" : "px-2.5 py-1 text-[0.6875rem]"}`}
+            className={`rounded-md font-bold uppercase tracking-wide transition-all hover:opacity-70 ${compact ? "px-1.5 py-0.5 text-[0.6875rem]" : "px-2.5 py-1 text-[0.6875rem]"}`}
             style={
               rango === r.key
                 ? { background: "rgb(var(--accent-rgb) / 0.16)", color: "var(--accent-text)" }
@@ -222,10 +223,10 @@ export function PriceHistoryChart({ puntos, compact = false }: Props) {
           <line x1={PAD_L} y1={y(min)} x2={WIDTH - PAD_R} y2={y(min)} stroke="var(--border)" strokeWidth={1} strokeDasharray="3 3" />
           <line x1={PAD_L} y1={y(max)} x2={WIDTH - PAD_R} y2={y(max)} stroke="var(--border)" strokeWidth={1} strokeDasharray="3 3" />
           <text x={PAD_L - 6} y={y(min) + 4} textAnchor="end" fontSize={FONT} fill="var(--muted)">
-            {min.toFixed(2)} €
+            {formatoEuros(min, locale)}
           </text>
           <text x={PAD_L - 6} y={y(max) + 4} textAnchor="end" fontSize={FONT} fill="var(--muted)">
-            {max.toFixed(2)} €
+            {formatoEuros(max, locale)}
           </text>
 
           <defs>
@@ -270,7 +271,7 @@ export function PriceHistoryChart({ puntos, compact = false }: Props) {
           >
             <div className="font-bold">{formatoTooltip(activo.fecha)}</div>
             <div className="text-muted">
-              {activo.precio.toFixed(2)} € · {activo.tienda}
+              {formatoEuros(activo.precio, locale)} · {activo.tienda}
             </div>
           </div>
         )}

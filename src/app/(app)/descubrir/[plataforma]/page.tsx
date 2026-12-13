@@ -233,7 +233,7 @@ export default async function PlataformaPage({ params }: { params: Promise<{ pla
                   ] as const
                 ).map((nivel) => (
                   <div key={nivel.label} className="rounded-xl p-3.5 text-center" style={{ border: "1px solid var(--border)", background: "var(--surface)" }}>
-                    <p className="text-[0.625rem] font-bold uppercase tracking-widest text-muted">{nivel.label}</p>
+                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted">{nivel.label}</p>
                     <p className="font-heading text-lg font-bold">{t("precioMes", { precio: nivel.precio.mes.toFixed(2) })}</p>
                     <p className="text-[0.6875rem] text-muted">{t("precioAnual", { precio: nivel.precio.anual.toFixed(2) })}</p>
                   </div>
@@ -268,7 +268,7 @@ export default async function PlataformaPage({ params }: { params: Promise<{ pla
                     <div className="relative aspect-video w-full overflow-hidden bg-surface-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img loading="lazy" decoding="async" src={oferta.caratula} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                      <span className="absolute right-2 top-2 rounded-full bg-good px-2 py-0.5 text-[0.625rem] font-bold text-black">
+                      <span className="absolute right-2 top-2 rounded-full bg-good px-2 py-0.5 text-[0.6875rem] font-bold text-black">
                         -{oferta.ahorro}%
                       </span>
                     </div>

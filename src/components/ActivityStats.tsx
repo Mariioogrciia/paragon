@@ -1,3 +1,4 @@
+import { NombreGenero } from "@/components/NombreGenero";
 import { useTranslations } from "next-intl";
 import type { Game } from "@/lib/types";
 
@@ -27,7 +28,7 @@ export function ActivityStats({ games, now }: { games: Game[]; now: number }) {
     <section className="rounded-[18px] border border-border bg-surface p-5">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
         <div><h2 className="font-heading text-xl font-bold uppercase tracking-wide">{t("titulo")}</h2><p className="mt-1 text-sm text-muted">{t("subtitulo")}</p></div>
-        {generoTop && <span className="text-xs text-muted">{t("generoPrincipal")} <strong className="text-foreground">{generoTop[0]}</strong></span>}
+        {generoTop && <span className="text-xs text-muted">{t("generoPrincipal")} <strong className="text-foreground"><NombreGenero genero={generoTop[0]} /></strong></span>}
       </div>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1fr]">
         <div>

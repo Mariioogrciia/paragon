@@ -5,7 +5,7 @@ import { Selector } from "@/components/ui/Selector";
 import { useTranslations, useLocale } from "next-intl";
 import { gradeLabel, TrophyTile, TrophyTypeIcon } from "@/components/TrophyIcon";
 // @textos Biblioteca.TrophyIcon — `gradeLabel(grado, t)` lee "TrophyIcon.*" (scripts/textos-por-ruta.mts).
-import { colorFor, rarity, relativeDate } from "@/lib/design";
+import { colorFor, formatoPorcentaje, rarity, relativeDate } from "@/lib/design";
 import { clasificarTrofeo, type TrophyType } from "@/lib/trophyType";
 import { trophyScore } from "@/lib/trophyScore";
 import type { Platform, Trophy, TrophyGrade } from "@/lib/types";
@@ -442,7 +442,7 @@ export function TarjetaCuadricula({ trophy, platform, juego, onClick }: { trophy
       )}
       {trophy.isMissable && (
         <span
-          className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.03em]"
+          className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase tracking-[0.03em]"
           style={{ background: "rgba(226, 181, 62, 0.14)", color: "#e2b53e", border: "1px solid rgba(226, 181, 62, 0.3)" }}
           title={t("TrophyList.missableHint")}
         >
@@ -460,20 +460,20 @@ export function TarjetaCuadricula({ trophy, platform, juego, onClick }: { trophy
       </p>
 
       <span
-        className="mt-1.5 text-[0.625rem] font-bold uppercase tracking-[0.1em]"
+        className="mt-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em]"
         style={{ color: colorFor(trophy.grade) }}
       >
         {gradeLabel(trophy.grade, t)}
       </span>
-      {puntos !== null && <span className="text-[0.625rem] text-muted">{t("TrophyList.points", { points: puntos })}</span>}
-      {juego && <span className="mt-1 w-full truncate text-[0.625rem] text-muted">{juego}</span>}
+      {puntos !== null && <span className="text-[0.6875rem] text-muted">{t("TrophyList.points", { points: puntos })}</span>}
+      {juego && <span className="mt-1 w-full truncate text-[0.6875rem] text-muted">{juego}</span>}
 
       {r && (
         <span
-          className="mt-2 rounded-full px-2 py-0.5 text-[0.625rem] font-bold"
+          className="mt-2 rounded-full px-2 py-0.5 text-[0.6875rem] font-bold"
           style={{ background: r.bg, color: r.fg }}
         >
-          {trophy.rarityPercent!.toFixed(1)}%
+          {formatoPorcentaje(trophy.rarityPercent!, idioma)}
         </span>
       )}
     </div>

@@ -185,7 +185,7 @@ export function MisCazas({
       {lista.length === 0 ? (
         <p className="rounded-[14px] border border-dashed border-border px-4 py-4 text-sm text-muted">{textos.vacio}</p>
       ) : (
-        <ul className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
           {lista.map((c) => (
             <li key={c.id} className="group/caza relative">
               <button
@@ -196,7 +196,7 @@ export function MisCazas({
                 }}
                 title={textos.quitar}
                 aria-label={`${textos.quitar}: ${c.titulo}`}
-                className="absolute right-1.5 top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full text-sm text-muted opacity-60 transition-opacity hover:bg-surface-2 hover:text-foreground hover:opacity-100 sm:opacity-0 sm:group-hover/caza:opacity-100"
+                className="absolute right-1 top-1 z-10 flex h-8 w-8 items-center justify-center rounded-full text-base text-muted opacity-60 transition-opacity hover:bg-surface-2 hover:text-foreground hover:opacity-100 sm:opacity-0 sm:group-hover/caza:opacity-100"
               >
                 ×
               </button>
@@ -219,7 +219,7 @@ export function MisCazas({
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate pr-5 text-sm font-bold group-hover:text-[var(--accent-text)]">{c.titulo}</span>
+                  <span className="block truncate pr-7 text-sm font-bold group-hover:text-[var(--accent-text)]">{c.titulo}</span>
                   <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
                     <span className="font-semibold text-platinum">{c.faltan}</span>
                     {c.extra.map((e) => (

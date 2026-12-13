@@ -14,6 +14,8 @@ import { FAQSection } from "@/components/FAQ";
 import { CardBuilder } from "@/components/CardBuilder";
 import { LandingThemeSwitcher } from "@/components/LandingThemeSwitcher";
 import { Convergencia } from "@/components/landing/Convergencia";
+import { DEMO_JUEGOS } from "@/lib/demo";
+import { paragonProgress } from "@/lib/level";
 import { ArrowRight, Eye, Gift, Route, ShieldCheck } from "lucide-react";
 
 
@@ -38,12 +40,24 @@ const SAMPLE_NEXT = [
   { name: "Ready for Commitment", rarity: 14.5, grade: "gold" as const, icon: `${PSN_GOWR}/eca08e73-0f8b-4975-90e6-61d01c28eee8.png` },
 ];
 
+// El ejemplo de las cuatro bibliotecas (landing/Convergencia) sale del mismo
+// perfil que /ejemplo (lib/demo.ts): mismos juegos, mismas cifras, mismo nivel.
+const DEMO_POR_PLATAFORMA = (() => {
+  const porPlataforma = { psn: [], steam: [], xbox: [], epic: [] } as Record<"psn" | "steam" | "xbox" | "epic", { titulo: string; tengo: number; total: number }[]>;
+  for (const g of DEMO_JUEGOS) {
+    if (g.isWishlist || !(g.platform in porPlataforma)) continue;
+    porPlataforma[g.platform as keyof typeof porPlataforma].push({ titulo: g.title, tengo: g.earnedTotal, total: g.definedTotal });
+  }
+  return porPlataforma;
+})();
+const NIVEL_DEMO = paragonProgress(DEMO_JUEGOS);
+
 const SAMPLE_SHELF = [
-  { title: "Elden Ring", pct: 74, ratio: "32/42", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg" },
+  { title: "Elden Ring", pct: 76, ratio: "32/42", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg" },
   { title: "Bloodborne", pct: 100, ratio: "40/40", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/cob99l.jpg" },
-  { title: "God of War Ragnarök", pct: 100, ratio: "36/36", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg" },
-  { title: "Returnal", pct: 41, ratio: "12/31", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wc1.jpg" },
-  { title: "Hollow Knight", pct: 63, ratio: "39/63", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/cobfzp.jpg" },
+  { title: "God of War Ragnarök", pct: 89, ratio: "32/36", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg" },
+  { title: "Returnal", pct: 39, ratio: "12/31", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wc1.jpg" },
+  { title: "Hollow Knight", pct: 62, ratio: "39/63", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/cobfzp.jpg" },
   { title: "Ghost of Tsushima", pct: 100, ratio: "55/55", cover: "https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg" },
 ];
 
@@ -121,7 +135,12 @@ export async function Landing() {
 
       </section>
 
-      <Convergencia cazadores={topHunters.slice(0, 5).map((h) => ({ id: h.userId, nombre: nombrePublico(h.name, h.handle), imagen: h.image }))} />
+      <Convergencia
+        cazadores={topHunters.slice(0, 5).map((h) => ({ id: h.userId, nombre: nombrePublico(h.name, h.handle), imagen: h.image }))}
+        juegos={DEMO_POR_PLATAFORMA}
+        nivel={NIVEL_DEMO.level}
+        progreso={NIVEL_DEMO.progreso / 100}
+      />
 
       {recentPlatinums.length >= 4 && (
         <div className="relative -mx-4 mt-20 overflow-hidden border-y border-border px-4 py-3 sm:mx-0 sm:px-0">
@@ -258,7 +277,7 @@ export async function Landing() {
                 <TrophyPhoto trophy={{ iconUrl: s.icon, grade: s.grade }} size={34} />
                 <span className="min-w-0 flex-1 truncate text-[0.8125rem] font-semibold">{s.name}</span>
                 {i === 0 && (
-                  <span className="hidden shrink-0 rounded-full bg-[rgb(var(--accent-rgb)/0.14)] px-2 py-0.5 text-[0.625rem] font-bold text-[var(--accent-text)] sm:inline">
+                  <span className="hidden shrink-0 rounded-full bg-[rgb(var(--accent-rgb)/0.14)] px-2 py-0.5 text-[0.6875rem] font-bold text-[var(--accent-text)] sm:inline">
                     {t("calloutRareza")}
                   </span>
                 )}
@@ -335,7 +354,7 @@ export async function Landing() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-baseline gap-2">
                     <span className="font-medium text-white">Paragon Bot</span>
-                    <span className="rounded bg-[#5865F2] px-1.5 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide text-white">BOT</span>
+                    <span className="rounded bg-[#5865F2] px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wide text-white">BOT</span>
                     <span className="text-xs text-[#a3a6aa]">{t("landing.discordHora")}</span>
                   </div>
                   <p className="mt-1 text-sm text-[#dcddde]">

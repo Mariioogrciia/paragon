@@ -51,9 +51,25 @@ export async function dentroDelLimite(clave: string, maximo: number, ventanaSegu
   }
 }
 
-/** IP del cliente según Vercel (`x-forwarded-for`, primera entrada). */
+/**
+ * IP del cliente.
+ *
+ * - Vercel reescribe `x-forwarded-for` entero: la primera entrada es la buena.
+ * - Cloud Run (K_SERVICE, desde el 10 nov 2026) AÑADE la IP que ve al final de
+ *   lo que mande el cliente. La primera entrada la escribe quien llama, así
+ *   que con una cabecera inventada en cada petición se saltaba cualquier
+ *   límite por IP (auditoría 13 dic 2026: 30 de 30 avisos aceptados en
+ *   /api/csp). Allí vale la última (con el dominio mapeado directo, como
+ *   ahora; si algún día se pone un balanceador delante, este añade su propia
+ *   IP detrás y la buena pasa a ser la penúltima).
+ */
 export function ipDe(cabeceras: Headers): string {
-  return cabeceras.get("x-forwarded-for")?.split(",")[0]?.trim() || cabeceras.get("x-real-ip") || "desconocida";
+  const cadena = (cabeceras.get("x-forwarded-for") ?? "")
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const ip = process.env.K_SERVICE ? cadena.at(-1) : cadena[0];
+  return ip || cabeceras.get("x-real-ip") || "desconocida";
 }
 
 /** Para Server Actions, que no reciben el `Request`. */

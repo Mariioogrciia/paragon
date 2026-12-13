@@ -139,7 +139,7 @@ export function CampanaAvisos() {
           <Bell size={16} aria-hidden="true" />
           {noLeidos > 0 && (
             <span
-              className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[0.625rem] font-bold text-white"
+              className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[0.6875rem] font-bold text-white"
               style={{ background: "var(--danger)" }}
               aria-hidden="true"
             >

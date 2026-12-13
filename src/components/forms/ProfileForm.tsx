@@ -520,7 +520,7 @@ export function ProfileForm({
               </p>
               {statusText && <p className="mt-0.5 truncate text-xs text-muted">{statusText}</p>}
             </div>
-            <span className="shrink-0 rounded-full px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-wide" style={{ border: "1px solid var(--border)", color: "var(--muted)" }}>
+            <span className="shrink-0 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wide" style={{ border: "1px solid var(--border)", color: "var(--muted)" }}>
               {t("profileForm.visual.previewLabel")}
             </span>
           </div>
@@ -722,7 +722,7 @@ function BackgroundGamePicker({
       <button
         type="button"
         onClick={() => onChange("")}
-        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg text-[0.625rem] font-semibold text-muted transition-colors hover:text-foreground"
+        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg text-[0.6875rem] font-semibold text-muted transition-colors hover:text-foreground"
         style={{ border: `2px solid ${value === "" ? "var(--accent)" : "var(--border)"}` }}
         title={t("profileForm.backgroundPicker.autoTitle")}
       >
@@ -748,7 +748,7 @@ function BackgroundGamePicker({
             }}
           />
           {favoritosSet.has(g.id) && (
-            <span className="absolute right-0.5 top-0.5 text-[0.625rem] drop-shadow">⭐</span>
+            <span className="absolute right-0.5 top-0.5 text-[0.6875rem] drop-shadow">⭐</span>
           )}
         </button>
       ))}
@@ -757,7 +757,7 @@ function BackgroundGamePicker({
           type="button"
           onClick={() => setVerTodos((v) => !v)}
           aria-expanded={verTodos}
-          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border-2 border-dashed border-[var(--border)] px-1 text-center text-[0.625rem] font-semibold text-muted transition-colors hover:border-accent hover:text-foreground"
+          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border-2 border-dashed border-[var(--border)] px-1 text-center text-[0.6875rem] font-semibold text-muted transition-colors hover:border-accent hover:text-foreground"
         >
           {verTodos ? t("profileForm.verMenos") : t("profileForm.backgroundPicker.verTodos", { n: ordenados.length })}
         </button>

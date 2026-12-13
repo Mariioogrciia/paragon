@@ -1,3 +1,4 @@
+import { NombreGenero } from "@/components/NombreGenero";
 import Link from "@/components/Enlace";
 import { coverGradient } from "@/lib/design";
 import { releaseLabelEs, type IgdbGameResult } from "@/lib/igdb/client";
@@ -37,7 +38,7 @@ export function ReleaseGrid({ items }: { items: IgdbGameResult[] }) {
             <div className="mt-1 flex h-[1.1rem] items-center gap-1 overflow-hidden">
               {g.genres.slice(0, 2).map((genre) => (
                 <span key={genre} className="shrink-0 rounded-md bg-surface-2 px-1.5 py-0.5 text-[0.5625rem] font-bold uppercase text-muted">
-                  {genre}
+                  <NombreGenero genero={genre} />
                 </span>
               ))}
             </div>

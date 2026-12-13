@@ -4,7 +4,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { nombreGenero } from "@/lib/generosPlataformas";
 import { GameCard } from "@/components/GameCard";
 import { Selector } from "@/components/ui/Selector";
 import { RatingStars } from "@/components/RatingStars";
@@ -117,6 +118,7 @@ export function LibraryGrid({
   initialSort?: SortKey;
 }) {
   const t = useTranslations("Biblioteca.LibraryGrid");
+  const idioma = useLocale();
 
   const STATUS = useMemo(
     () => STATUS_KEYS.map((s) => ({ label: t(s.key), value: s.value })),
@@ -319,9 +321,11 @@ export function LibraryGrid({
             href={game.isWishlist ? `/juego/${game.id}` : `/u/${handle}/${game.id}`}
             hidePinBadge={esMio}
           />
-          <div className="absolute top-2 left-2 z-10 bg-black/50 backdrop-blur-md rounded-full px-2 py-1">
-            <RatingStars gameId={game.id} initialRating={game.rating} />
-          </div>
+          {(esMio || Boolean(game.rating)) && (
+            <div className="absolute top-2 left-2 z-10 bg-black/50 backdrop-blur-md rounded-full px-1.5 py-0.5">
+              <RatingStars gameId={game.id} initialRating={game.rating} soloLectura={!esMio} />
+            </div>
+          )}
         </div>
       );
     }
@@ -346,7 +350,7 @@ export function LibraryGrid({
                <div className="text-white font-bold text-sm leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] mb-2">{game.title}</div>
                <div className="flex items-center justify-between">
                  <span className="text-xs font-bold text-accent-text drop-shadow-md">{game.progressPercent}%</span>
-                 <RatingStars gameId={game.id} initialRating={game.rating} />
+                 <RatingStars gameId={game.id} initialRating={game.rating} soloLectura={!esMio} />
                </div>
              </div>
           </div>
@@ -372,7 +376,7 @@ export function LibraryGrid({
           {game.pegi && <div className="mt-1"><Pegi edad={game.pegi} /></div>}
         </div>
         <div>
-          <RatingStars gameId={game.id} initialRating={game.rating} />
+          <RatingStars gameId={game.id} initialRating={game.rating} soloLectura={!esMio} />
         </div>
       </div>
     );
@@ -526,7 +530,7 @@ export function LibraryGrid({
             {t("moreFilters")}
             {filtrosSecundariosActivos > 0 && (
               <span
-                className="flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[0.625rem] font-bold"
+                className="flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[0.6875rem] font-bold"
                 style={{ background: "var(--accent)", color: "#061021" }}
               >
                 {filtrosSecundariosActivos}
@@ -613,7 +617,7 @@ export function LibraryGrid({
               placeholder={t("genrePlaceholder")}
               options={[
                 { value: "", label: t("genrePlaceholder") },
-                ...facets.genres.map(g => ({ value: g.value, label: g.value, count: g.count }))
+                ...facets.genres.map(g => ({ value: g.value, label: nombreGenero(g.value, idioma), count: g.count }))
               ]}
               className="w-full"
             />

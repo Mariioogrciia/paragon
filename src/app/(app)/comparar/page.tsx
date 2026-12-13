@@ -123,7 +123,7 @@ export default async function CompararGrupoPage({
               {totales.map((total, i) => (
                 <div key={participantes[i].userId} className="text-center">
                   <p className="font-heading text-lg font-bold text-platinum">{total.platinos}</p>
-                  <p className="text-[0.625rem] text-muted">{t("CompararGrupoPage.trofeos", { n: total.trofeos })}</p>
+                  <p className="text-[0.6875rem] text-muted">{t("CompararGrupoPage.trofeos", { n: total.trofeos })}</p>
                 </div>
               ))}
             </div>

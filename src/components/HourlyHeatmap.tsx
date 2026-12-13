@@ -70,7 +70,7 @@ export function HourlyHeatmap({ celdas }: { celdas: CeldaHoraria[] }) {
         </p>
       )}
       <div className="inline-flex min-w-full gap-2">
-        <div className="flex flex-col gap-[3px] pt-4 text-[0.625rem] font-semibold text-muted">
+        <div className="flex flex-col gap-[3px] pt-4 text-[0.6875rem] font-semibold text-muted">
           {DIAS.map((d) => (
             <span key={d} className="flex h-[18px] items-center">{d}</span>
           ))}
@@ -78,7 +78,7 @@ export function HourlyHeatmap({ celdas }: { celdas: CeldaHoraria[] }) {
         <div className="flex-1">
           <div className="mb-1 flex gap-[3px]">
             {FRANJAS.map((h) => (
-              <span key={h} className="flex-1 text-center text-[0.625rem] font-semibold text-muted">
+              <span key={h} className="flex-1 text-center text-[0.6875rem] font-semibold text-muted">
                 {String(h).padStart(2, "0")}h
               </span>
             ))}

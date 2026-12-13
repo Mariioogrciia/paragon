@@ -71,7 +71,7 @@ export async function PlatformTiles() {
           }
         >
           {a.icon}
-          <span className="w-full break-words text-[0.625rem] font-bold uppercase leading-tight tracking-wide sm:text-xs">{a.label}</span>
+          <span className="w-full break-words text-[0.6875rem] font-bold uppercase leading-tight tracking-wide sm:text-xs">{a.label}</span>
         </Link>
       ))}
     </nav>

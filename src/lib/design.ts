@@ -114,8 +114,11 @@ export function relativeDate(input?: string | Date | null, locale = "es"): strin
   });
   if (days <= 0) return rtf.format(0, "day");
   if (days < 30) return rtf.format(-days, "day");
-  if (days < 365) return rtf.format(-Math.floor(days / 30), "month");
-  return rtf.format(-Math.floor(days / 365), "year");
+  // Meses y años, con la palabra entera (auditoría 13 dic 2026): en estilo
+  // corto el español da «hace 2 m», que se lee como minutos.
+  const largo = new Intl.RelativeTimeFormat(locale, { numeric: "auto", style: "long" });
+  if (days < 365) return largo.format(-Math.floor(days / 30), "month");
+  return largo.format(-Math.floor(days / 365), "year");
 }
 
 /**
@@ -162,3 +165,21 @@ const ETIQUETAS_RAREZA: Record<string, [string, string, string, string]> = {
   it: ["Ultra raro", "Molto raro", "Raro", "Comune"],
   pt: ["Ultra raro", "Muito raro", "Raro", "Comum"],
 };
+
+/**
+ * Un porcentaje con el formato del idioma (auditoría 13 dic 2026): «12,2 %» en
+ * español, «12.2%» en inglés. Antes salía `toFixed(1)` + «%» a pelo, a la
+ * inglesa en todos los idiomas, junto a otros sitios que ya ponían «1,8 %».
+ */
+export function formatoPorcentaje(valor: number, locale: string, decimales = 1): string {
+  return (valor / 100).toLocaleString(locale, {
+    style: "percent",
+    minimumFractionDigits: decimales,
+    maximumFractionDigits: decimales,
+  });
+}
+
+/** Euros con el formato del idioma: «446,00 €» en español, no «446.00€». */
+export function formatoEuros(valor: number, locale: string): string {
+  return valor.toLocaleString(locale, { style: "currency", currency: "EUR" });
+}

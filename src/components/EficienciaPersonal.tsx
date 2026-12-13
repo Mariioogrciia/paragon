@@ -1,9 +1,23 @@
 /* eslint-disable @next/next/no-img-element -- imágenes de CDNs externos (PSN, Steam, Xbox, IGDB...), como en el resto de la web: next/image gastaría la cuota de optimización del plan Hobby */
 import Link from "@/components/Enlace";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { EficienciaJuego, ResumenEficiencia } from "@/lib/backlog";
 
-function Fila({ g, t }: { g: EficienciaJuego; t: ReturnType<typeof useTranslations> }) {
+/**
+ * La cifra de cada juego (auditoría 13 dic 2026). Antes salía el porcentaje
+ * tal cual, y quien tardaba más que HLTB veía «−1749 %» bajo «con más calma».
+ * Ahora: «+30 %» si fuiste más rápido; si tardaste más, «+47 %» de tiempo o,
+ * desde el doble, «18 veces más».
+ */
+function cifra(g: EficienciaJuego, t: ReturnType<typeof useTranslations>, locale: string): string {
+  const pct = (n: number) => (n / 100).toLocaleString(locale, { style: "percent", maximumFractionDigits: 0 });
+  if (g.diferenciaPct > 0) return `+${pct(g.diferenciaPct)}`;
+  const veces = g.horasReales / g.horasHltb;
+  if (veces >= 2) return t("vecesMas", { n: Math.round(veces) });
+  return `+${pct(-g.diferenciaPct)}`;
+}
+
+function Fila({ g, t, locale }: { g: EficienciaJuego; t: ReturnType<typeof useTranslations>; locale: string }) {
   const rapido = g.diferenciaPct > 0;
   return (
     <Link
@@ -19,7 +33,7 @@ function Fila({ g, t }: { g: EficienciaJuego; t: ReturnType<typeof useTranslatio
         </p>
       </div>
       <p className="shrink-0 text-right font-heading text-base font-bold" style={{ color: rapido ? "var(--gold)" : "var(--muted)" }}>
-        {rapido ? "+" : ""}{g.diferenciaPct}%
+        {cifra(g, t, locale)}
       </p>
     </Link>
   );
@@ -33,6 +47,7 @@ function Fila({ g, t }: { g: EficienciaJuego; t: ReturnType<typeof useTranslatio
  */
 export function EficienciaPersonal({ juegos, resumen }: { juegos: EficienciaJuego[]; resumen: ResumenEficiencia }) {
   const t = useTranslations("Analitica.eficienciaPersonal");
+  const locale = useLocale();
   if (juegos.length === 0) return null;
 
   // `juegos` ya viene ordenado descendente por `diferenciaPct` (lib/backlog.ts).
@@ -61,7 +76,7 @@ export function EficienciaPersonal({ juegos, resumen }: { juegos: EficienciaJueg
           <div>
             <h3 className="mb-2 text-xs font-bold uppercase tracking-widest text-muted">{t("masRapidoQueLaMedia")}</h3>
             <div className="flex flex-col gap-2">
-              {rapidos.map((g) => <Fila key={g.gameId} g={g} t={t} />)}
+              {rapidos.map((g) => <Fila key={g.gameId} g={g} t={t} locale={locale} />)}
             </div>
           </div>
         )}
@@ -69,7 +84,7 @@ export function EficienciaPersonal({ juegos, resumen }: { juegos: EficienciaJueg
           <div>
             <h3 className="mb-2 text-xs font-bold uppercase tracking-widest text-muted">{t("conMasCalmaExploracion")}</h3>
             <div className="flex flex-col gap-2">
-              {pausados.map((g) => <Fila key={g.gameId} g={g} t={t} />)}
+              {pausados.map((g) => <Fila key={g.gameId} g={g} t={t} locale={locale} />)}
             </div>
           </div>
         )}

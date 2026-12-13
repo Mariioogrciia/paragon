@@ -22,7 +22,9 @@ export const metadata = metaPublica(
   "Así se ve un perfil de Paragon: trofeos y logros de todas tus plataformas, platinos, rarezas y estadísticas en una sola página.",
 );
 
-const DEMO_INSIGNIAS = ["first_blood", "cazador", "multiplataforma", "rolero", "joya_rara"].map((badgeId) => ({ badgeId, earnedAt: new Date("2026-09-01") }));
+// Solo las que cuadran con los juegos de ejemplo (auditoría 13 dic 2026): «Cazador»
+// pide 10 platinos y «Rolero» 5 juegos de rol, y el ejemplo no los tiene.
+const DEMO_INSIGNIAS = ["first_blood", "multiplataforma", "joya_rara", "madrugador"].map((badgeId) => ({ badgeId, earnedAt: new Date("2026-09-01") }));
 
 /**
  * El perfil de ejemplo de la portada.
@@ -119,7 +121,7 @@ export default async function EjemploPage() {
                   ].map((s) => (
                     <span key={s.l} className="min-w-0">
                       <span className="carreras-cifra block text-lg leading-none" style={s.c ? { color: s.c } : undefined}>{s.v}</span>
-                      <span className="mt-1 block text-[0.625rem] font-semibold leading-tight text-muted">{s.l}</span>
+                      <span className="mt-1 block text-[0.6875rem] font-semibold leading-tight text-muted">{s.l}</span>
                     </span>
                   ))}
                 </span>

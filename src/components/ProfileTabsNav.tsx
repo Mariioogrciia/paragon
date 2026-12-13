@@ -85,7 +85,7 @@ export function ProfileTabsNav({
             {p.label}
             {p.badge != null && (
               <span
-                className="rounded-full px-1.5 py-0.5 text-[0.625rem] font-bold"
+                className="rounded-full px-1.5 py-0.5 text-[0.6875rem] font-bold"
                 style={{ background: "var(--surface-2)", color: "var(--muted)" }}
               >
                 {p.badge}

@@ -26,9 +26,18 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  if (request.method !== "GET" && request.method !== "HEAD") return;
   // Auth.js: `authjs.session-token` (o `__Secure-…` en https, a trozos `.0`, `.1` si crece).
   const conSesion = request.cookies.getAll().some((c) => /^(__Secure-)?authjs\.session-token/.test(c.name));
+
+  // /admin sin sesión (auditoría 13 dic 2026): la página ya redirige, pero con
+  // el loading.tsx del grupo la respuesta salía 200 con el marco vacío antes
+  // del salto. Aquí se corta antes de renderizar nada: 307 a /entrar.
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    if (conSesion) return;
+    return NextResponse.redirect(new URL("/entrar", origenPublico(request)), 307);
+  }
+
+  if (request.method !== "GET" && request.method !== "HEAD") return;
   if (conSesion) return;
 
   const elegido = request.cookies.get("NEXT_LOCALE")?.value;
@@ -39,5 +48,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/juego/:id", "/u/:handle", "/descubrir", "/noticias", "/esports", "/p/:path*"],
+  matcher: ["/", "/admin", "/admin/:path*", "/juego/:id", "/u/:handle", "/descubrir", "/noticias", "/esports", "/p/:path*"],
 };

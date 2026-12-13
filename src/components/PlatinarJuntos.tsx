@@ -115,7 +115,7 @@ export function PlatinarJuntos({ retos, comunes }: { retos: Reto[]; comunes: Com
       {comunes.length > 0 && (
         <>
           <h3 className="mb-2 mt-5 text-xs font-bold uppercase tracking-wider text-muted">{t("enComun")}</h3>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {comunes.map((c) => {
               const clave = `${c.amigo.userId}:${c.miGameId}`;
               return (

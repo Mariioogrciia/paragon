@@ -42,7 +42,7 @@ export function StatTile({
         >
           {value}
         </p>
-        <p className="mt-3 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-muted [overflow-wrap:anywhere] sm:text-[0.6875rem] sm:tracking-[0.12em]">{label}</p>
+        <p className="mt-3 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-muted [overflow-wrap:anywhere] sm:text-[0.6875rem] sm:tracking-[0.12em]">{label}</p>
         {hint && <p className="mt-2 text-xs text-muted">{hint}</p>}
       </div>
     </div>

@@ -9,6 +9,13 @@ describe("politicaCsp", () => {
     expect(p).toContain("img-src 'self' data: blob: https:");
     expect(p.endsWith("report-uri /api/csp")).toBe(true);
   });
+
+  it("solo deja los dominios de anuncios con AdSense encendido", () => {
+    expect(politicaCsp("/api/csp", false)).not.toContain("googlesyndication");
+    expect(politicaCsp("/api/csp", false)).not.toContain("fundingchoicesmessages");
+    expect(politicaCsp("/api/csp", false)).toContain("https://www.youtube.com");
+    expect(politicaCsp("/api/csp", true)).toContain("https://pagead2.googlesyndication.com");
+  });
 });
 
 describe("resumenInformeCsp", () => {

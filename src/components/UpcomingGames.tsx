@@ -6,6 +6,7 @@ import { useEffect, useState, useTransition } from "react";
 import Link from "@/components/Enlace";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { nombreGenero, plataformasOrdenadas } from "@/lib/generosPlataformas";
 import { addToWishlistAction } from "@/app/actions";
 import { Pegi } from "@/components/Pegi";
 
@@ -82,6 +83,7 @@ export function UpcomingGames({
   compacto?: boolean;
 }) {
   const t = useTranslations("Descubrir.UpcomingGames");
+  const idioma = useLocale();
   const router = useRouter();
   const [games, setGames] = useState<UpcomingGame[]>([]);
   const [loading, setLoading] = useState(true);
@@ -105,8 +107,17 @@ export function UpcomingGames({
     async function traer() {
       try {
         const res = await fetch(modo === "recientes" ? "/api/games/upcoming?modo=recientes" : "/api/games/upcoming");
-        const data = await res.json();
-        if (vivo) setGames(data);
+        const data: UpcomingGame[] = await res.json();
+        // Géneros en el idioma de la página y plataformas con nombre completo
+        // y en orden (llegan de IGDB en inglés y abreviadas; auditoría 13 dic 2026).
+        if (vivo)
+          setGames(
+            data.map((g) => ({
+              ...g,
+              genres: g.genres.map((x) => nombreGenero(x, idioma)),
+              platforms: plataformasOrdenadas(g.platforms),
+            })),
+          );
       } catch {
         // Sin conexion se queda la lista anterior, que es mejor que vaciarla.
       } finally {
@@ -126,7 +137,7 @@ export function UpcomingGames({
       clearInterval(cadaRato);
       document.removeEventListener("visibilitychange", alVolver);
     };
-  }, [modo]);
+  }, [modo, idioma]);
 
   if (loading && variante === "panel") {
     return (
@@ -346,7 +357,7 @@ export function UpcomingGames({
                   {modalGame.platforms.map((p) => (
                     <span
                       key={p}
-                      className="rounded-sm bg-white/10 px-2 py-1 text-[0.625rem] font-bold uppercase"
+                      className="rounded-sm bg-white/10 px-2 py-1 text-[0.6875rem] font-bold uppercase"
                     >
                       {p}
                     </span>
@@ -354,7 +365,7 @@ export function UpcomingGames({
                   {modalGame.genres.map((g) => (
                     <span
                       key={g}
-                      className="rounded-sm px-2 py-1 text-[0.625rem] font-bold uppercase text-muted"
+                      className="rounded-sm px-2 py-1 text-[0.6875rem] font-bold uppercase text-muted"
                       style={{ border: "1px solid var(--border)" }}
                     >
                       {g}

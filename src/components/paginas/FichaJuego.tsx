@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { datosJuego } from "@/lib/datosEstructurados";
 import { dominioPublico } from "@/lib/site";
 import { getTranslations, getLocale } from "next-intl/server";
+import { nombreGenero, plataformasOrdenadas } from "@/lib/generosPlataformas";
 import { auth } from "@/auth";
 import { Avatar } from "@/components/Avatar";
 import { PlatinosRapidos } from "@/components/PlatinosRapidos";
@@ -61,7 +62,7 @@ export async function metadatosFichaJuego({ params }: { params: Promise<{ id: st
   const titulo = game.hasPlatinum
     ? `Trofeos de ${game.title}: lista, platino y dificultad · Paragon`
     : `Logros de ${game.title}: lista completa y dificultad · Paragon`;
-  const partes = [game.developer ?? game.publisher, (game.genres ?? []).slice(0, 2).join(", ")].filter(Boolean);
+  const partes = [game.developer ?? game.publisher, (game.genres ?? []).slice(0, 2).map((g) => nombreGenero(g, "es")).join(", ")].filter(Boolean);
   const descripcion = game.hasPlatinum
     ? `Todos los trofeos de ${game.title} con su rareza, lo difícil que es el platino y cuánto tarda la comunidad en sacarlo${partes.length ? ` (${partes.join(" · ")})` : ""}.`
     : `Todos los logros de ${game.title} con su rareza, la dificultad del 100 % y el progreso de la comunidad${partes.length ? ` (${partes.join(" · ")})` : ""}.`;
@@ -177,7 +178,7 @@ export async function FichaJuego({
     desarrolladora: game.developer ?? null,
     editora: game.publisher ?? null,
     generos: game.genres ?? [],
-    plataformas: detalles?.platforms ?? [],
+    plataformas: plataformasOrdenadas(detalles?.platforms ?? []),
     fechaSalida: detalles?.releasePrecision === "day" && detalles.releaseDate ? detalles.releaseDate.slice(0, 10) : null,
     nota: rating ? { media: rating.average, votos: rating.votes } : null,
   });
@@ -259,7 +260,7 @@ export async function FichaJuego({
                         className="rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold text-muted"
                         style={{ border: "1px solid var(--border)" }}
                       >
-                        {g}
+                        {nombreGenero(g, locale)}
                       </span>
                     ))}
                   </div>
@@ -545,7 +546,7 @@ export async function FichaJuego({
                 );
               })}
             </div>
-            <p className="-mt-2 text-[0.625rem] text-muted">
+            <p className="-mt-2 text-[0.6875rem] text-muted">
               {t("preciosDisclaimer")}
               {precios.ofertas.some((o) => o.viaCheapShark)
                 ? t("preciosDisclaimerSufijoCheapShark")
@@ -557,7 +558,7 @@ export async function FichaJuego({
               <div>
                 <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-muted">{t("precioTiempo")}</h3>
                 <PriceHistoryChart puntos={historicoPrecios} compact />
-                <p className="mt-2 text-[0.625rem] text-muted">{t("historicoViaITAD")}</p>
+                <p className="mt-2 text-[0.6875rem] text-muted">{t("historicoViaITAD")}</p>
               </div>
             )}
           </div>

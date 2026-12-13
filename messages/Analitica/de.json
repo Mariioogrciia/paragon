@@ -407,7 +407,8 @@
     "justoEnLaMedia": "Genau im Durchschnitt",
     "comparadoCon": "als die HowLongToBeat-Schätzung, bei {count, plural, one {# verglichenen Platin} other {# verglichenen Platins}}",
     "masRapidoQueLaMedia": "Schneller als der Durchschnitt",
-    "conMasCalmaExploracion": "Gemütlicher / erkundend"
+    "conMasCalmaExploracion": "Gemütlicher / erkundend",
+    "vecesMas": "{n}× so lange"
   },
   "calculadoraNivel": {
     "titulo": "Wie weit bis Level ...?",

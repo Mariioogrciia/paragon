@@ -407,7 +407,8 @@
     "justoEnLaMedia": "Right on average",
     "comparadoCon": "than the HowLongToBeat estimate, across {count, plural, one {# platinum} other {# platinums}} compared",
     "masRapidoQueLaMedia": "Faster than average",
-    "conMasCalmaExploracion": "More relaxed / exploratory"
+    "conMasCalmaExploracion": "More relaxed / exploratory",
+    "vecesMas": "{n}× longer"
   },
   "calculadoraNivel": {
     "titulo": "How far am I from level...?",

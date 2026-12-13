@@ -68,6 +68,9 @@ const jetbrainsMono = localFont({
   ],
   variable: "--font-jetbrains-mono",
   display: "swap",
+  // Sin precarga (T-19, y otra vez en la auditoría del 13 dic 2026): casi nadie
+  // usa el estilo Terminal, y precargarla eran 3 archivos más en cada visita.
+  preload: false,
 });
 
 // Lo que enseña Google bajo el título (21 oct 2026): con las palabras que

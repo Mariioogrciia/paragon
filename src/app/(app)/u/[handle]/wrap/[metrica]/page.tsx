@@ -1,6 +1,7 @@
 import Link from "@/components/Enlace";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { nombreGenero } from "@/lib/generosPlataformas";
 import { BackButton } from "@/components/BackButton";
 import { coverGradient } from "@/lib/design";
 import { getLibrary, getProfileByHandle } from "@/lib/profiles";
@@ -96,7 +97,7 @@ export default async function WrapRankingPage({
     unidad = t("WrapRankingPage.unidadTrofeos");
   } else {
     const filas3 = await rankingGeneros(profile.userId, desde);
-    filas = filas3.map((f) => ({ clave: f.genero, etiqueta: f.genero, valor: f.valor }));
+    filas = filas3.map((f) => ({ clave: f.genero, etiqueta: nombreGenero(f.genero, locale), valor: f.valor }));
     unidad = t("WrapRankingPage.unidadTrofeos");
   }
 

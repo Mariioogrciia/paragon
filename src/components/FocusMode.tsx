@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { refrescarJuegoAction, saveGameNotesAction } from "@/app/actions";
 import { TrophyGuideModal } from "@/components/TrophyGuideModal";
 import { TrophyPhoto } from "@/components/TrophyList";
-import { rarity } from "@/lib/design";
+import { formatoPorcentaje, rarity } from "@/lib/design";
 import type { Trophy } from "@/lib/types";
 import type { Prevision } from "@/lib/history";
 import type { PlatinoNuevo } from "@/lib/sync";
@@ -281,7 +281,7 @@ export function FocusMode({
                             className="rounded-full px-2.5 py-1 text-[0.75rem] font-bold uppercase tracking-[0.06em]"
                             style={{ background: r.bg, color: r.fg }}
                           >
-                            {r.label} · {trofeo.rarityPercent!.toFixed(1)}%
+                            {r.label} · {formatoPorcentaje(trofeo.rarityPercent!, locale)}
                           </span>
                         )}
                         {trofeo.progress && trofeo.progress.current > 0 && (

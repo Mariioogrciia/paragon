@@ -1,5 +1,7 @@
 "use client";
 
+import { NombreGenero } from "@/components/NombreGenero";
+import { plataformasOrdenadas } from "@/lib/generosPlataformas";
 import { useEffect, useState, useTransition } from "react";
 import Link from "@/components/Enlace";
 import { useTranslations } from "next-intl";
@@ -127,13 +129,13 @@ export function HeroCarousel({
             {g.platforms.length === 1 ? (
               <span className="logo-blanco flex shrink-0 items-center gap-1.5 rounded-md bg-white/15 px-2 py-1 text-[0.6875rem] font-bold backdrop-blur-sm">
                 <IconoPlataforma platforms={[g.platforms[0]]} />
-                {g.platforms[0]}
+                {plataformasOrdenadas(g.platforms)[0]}
               </span>
             ) : (
               g.platforms.length > 0 && (
                 <span
                   className="logo-blanco flex shrink-0 items-center gap-1.5 rounded-md bg-white/15 px-2 py-1 backdrop-blur-sm"
-                  title={g.platforms.join(" · ")}
+                  title={plataformasOrdenadas(g.platforms).join(" · ")}
                 >
                   {/* Un icono por FAMILIA, sin repetir: "PS4" y "PS5" son dos
                       plataformas de IGDB pero un solo logo de PlayStation. */}
@@ -160,8 +162,8 @@ export function HeroCarousel({
           {(
             <div className="flex h-[1.35rem] items-center gap-1.5 overflow-hidden">
               {g.genres.slice(0, 2).map((genre) => (
-                <span key={genre} className="shrink-0 truncate rounded-full bg-white/10 px-2 py-0.5 text-[0.625rem] font-semibold text-white/85">
-                  {genre}
+                <span key={genre} className="shrink-0 truncate rounded-full bg-white/10 px-2 py-0.5 text-[0.6875rem] font-semibold text-white/85">
+                  <NombreGenero genero={genre} />
                 </span>
               ))}
             </div>
@@ -200,16 +202,23 @@ export function HeroCarousel({
               ›
             </button>
           </div>
-          <div className="absolute bottom-4 right-3 z-10 flex gap-1.5 sm:right-5">
+          {/* Cada punto pinta 6 px pero se pulsa en 24 (auditoría 13 dic 2026:
+              eran botones de 6×6, imposibles de acertar con el dedo). */}
+          <div className="absolute bottom-[0.4rem] right-1.5 z-10 flex sm:right-3.5">
             {items.map((item, idx) => (
               <button
                 key={item.igdbId}
                 type="button"
                 aria-label={t("irA", { titulo: item.title })}
+                aria-current={idx === i || undefined}
                 onClick={() => setI(idx)}
-                className="h-1.5 rounded-full transition-all"
-                style={{ width: idx === i ? 18 : 6, background: idx === i ? "#fff" : "rgba(255,255,255,.4)" }}
-              />
+                className="flex h-6 min-w-6 items-center justify-center px-[3px]"
+              >
+                <span
+                  className="block h-1.5 rounded-full transition-all"
+                  style={{ width: idx === i ? 18 : 6, background: idx === i ? "#fff" : "rgba(255,255,255,.4)" }}
+                />
+              </button>
             ))}
           </div>
         </>

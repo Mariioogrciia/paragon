@@ -51,7 +51,7 @@ export function CookieBanner() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-border px-4 py-2.5 backdrop-blur sm:py-4"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-border px-3 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur sm:px-4 sm:py-4"
       style={{ background: "color-mix(in srgb, var(--background) 92%, transparent)" }}
       role="region"
       aria-label={t("ariaLabel")}
@@ -59,7 +59,8 @@ export function CookieBanner() {
       {/* En móvil, texto corto y botón en la misma fila: el texto completo
           ocupaba seis líneas y tapaba una quinta parte de la pantalla. */}
       <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 sm:flex-wrap">
-        <p className="text-xs text-muted sm:hidden">
+        {/* Más compacto en móvil (auditoría 13 dic 2026: tapaba ~110 px). */}
+        <p className="text-[0.6875rem] leading-snug text-muted sm:hidden">
           {t.rich("textoCorto", { cookiesLink: enlaceCookies })}
         </p>
         <p className="hidden text-[0.8125rem] text-muted sm:block">
@@ -67,7 +68,7 @@ export function CookieBanner() {
         </p>
         <button
           onClick={aceptar}
-          className="shrink-0 rounded-lg px-4 py-2 text-[0.8125rem] font-bold text-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgb(var(--accent-rgb) / 0.5)]"
+          className="min-h-9 shrink-0 rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold text-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgb(var(--accent-rgb) / 0.5)] sm:px-4 sm:py-2"
           style={{ background: "var(--accent-grad)" }}
         >
           {t("entendido")}

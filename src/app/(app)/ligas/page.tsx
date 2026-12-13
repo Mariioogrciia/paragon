@@ -8,6 +8,7 @@ import { Avatar } from "@/components/Avatar";
 import Link from "@/components/Enlace";
 import { TrophyTile } from "@/components/TrophyIcon";
 import { LigaMensualFila } from "@/components/LigaMensualFila";
+import { puestoConEmpates } from "@/lib/puestos";
 import { BackButton } from "@/components/BackButton";
 import { NewLeagueForm } from "@/components/forms/Forms";
 import { acceptLeagueInviteAction, declineLeagueInviteAction } from "@/app/actions";
@@ -134,7 +135,7 @@ export default async function LigasPage({ searchParams }: { searchParams: Promis
             </thead>
             <tbody>
               {ranking.slice(0, cuantos).map((user, index) => (
-                <LigaMensualFila key={user.userId} user={user} index={index} puntosLider={ranking[0].points} />
+                <LigaMensualFila key={user.userId} user={user} puesto={puestoConEmpates(ranking, index, (u) => u.points)} puntosLider={ranking[0].points} />
               ))}
             </tbody>
           </table>

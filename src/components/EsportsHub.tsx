@@ -406,7 +406,7 @@ function BloqueCompeticion({
                       </span>
                     </>
                   )}
-                  <span className="carreras-cifra mt-0.5 text-[0.625rem] text-muted/70">{m.format}</span>
+                  <span className="carreras-cifra mt-0.5 text-[0.6875rem] text-muted/70">{m.format}</span>
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-1.5">

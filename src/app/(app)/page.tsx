@@ -212,7 +212,11 @@ async function Inicio() {
         </Link>
       </div>
 
-      <div className="grid gap-4">
+      {/* `grid-cols-1` (= minmax(0, 1fr)): sin él, la columna implícita medía
+          lo que el título más largo de la lista sin recortar, y en un móvil de
+          375 px la tarjeta salía de 421 y toda la página se iba de lado
+          (auditoría 13 dic 2026). */}
+      <div className="grid grid-cols-1 gap-4">
         {nearPlatinum.length > 0 && (<>
         {/* Widget Hero (El Próximo Objetivo Principal) */}
         <TiltCard
@@ -385,11 +389,15 @@ async function Inicio() {
       ) : (
         <div className="relative -mx-4 overflow-hidden px-4 sm:mx-0 sm:px-0">
           <div className={`flex w-max gap-4 ${recientes.length >= 3 ? "animate-marquee" : ""} hover:[animation-play-state:paused]`}>
-            {[...recientes, ...recientes, ...recientes].map((game, i) => {
+            {/* Tres vueltas solo si se mueve (con menos de 3 juegos no hay
+                carrusel y salían repetidos); las copias, ocultas a los
+                lectores de pantalla (auditoría 13 dic 2026). */}
+            {(recientes.length >= 3 ? [...recientes, ...recientes, ...recientes] : recientes).map((game, i) => {
               const progress = gameProgress(game);
               return (
                 <TiltCard
                   key={`${game.id}-${i}`}
+                  copia={i >= recientes.length}
                   href={`/u/${profile.handle}/${game.id}`}
                   className="group relative w-[160px] shrink-0 cursor-pointer overflow-hidden rounded-[20px] transition-all duration-300 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] sm:w-[220px]"
                   style={{ border: "1px solid var(--border)", background: "var(--surface)" }}
@@ -408,11 +416,11 @@ async function Inicio() {
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
                     {!!game.playtimeRecentMinutes && (
                       <span
-                        className="absolute right-2.5 top-2.5 z-10 flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.625rem] font-bold"
+                        className="absolute right-2.5 top-2.5 z-10 flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-bold"
                         style={{ background: "rgba(0, 0, 0, 0.55)", color: "#4ec98a", backdropFilter: "blur(4px)" }}
                       >
                         <span className="h-1.5 w-1.5 rounded-full bg-good" style={{ boxShadow: "0 0 6px #4ec98a" }} />
-                        {t("horasQuincena", { horas: (game.playtimeRecentMinutes / 60).toFixed(1) })}
+                        {t("horasQuincena", { horas: (game.playtimeRecentMinutes / 60).toLocaleString(idioma, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })}
                       </span>
                     )}
                     <p

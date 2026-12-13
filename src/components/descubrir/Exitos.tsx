@@ -2,6 +2,7 @@ import Link from "@/components/Enlace";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Star, TrendingUp } from "lucide-react";
 import { coverGradient } from "@/lib/design";
+import { nombreGenero } from "@/lib/generosPlataformas";
 
 /**
  * Descubrir como lista de éxitos (rediseño del 1 oct 2026): los mismos
@@ -40,7 +41,7 @@ export async function TopComunidad({
   titulo?: string;
   descripcion?: string;
 }) {
-  const t = await getTranslations("Descubrir.DescubrirPage");
+  const [t, locale] = await Promise.all([getTranslations("Descubrir.DescubrirPage"), getLocale()]);
   if (items.length === 0) return null;
   return (
     <section aria-labelledby="exitos-top">
@@ -60,7 +61,7 @@ export async function TopComunidad({
               <Caratula juego={g} ancho={52} alto={70} />
               <span className="min-w-0">
                 <span className="block truncate text-[0.9375rem] font-semibold transition-colors group-hover:text-[var(--accent-text)]">{g.title}</span>
-                {g.genres.length > 0 && <span className="mt-0.5 block truncate text-xs text-muted">{g.genres.slice(0, 2).join(" · ")}</span>}
+                {g.genres.length > 0 && <span className="mt-0.5 block truncate text-xs text-muted">{g.genres.slice(0, 2).map((genero) => nombreGenero(genero, locale)).join(" · ")}</span>}
                 <span className="mt-1.5 flex items-center gap-1 text-xs font-bold text-[var(--accent-text)]">
                   <TrendingUp size={13} aria-hidden="true" />
                   {t("cazadoresNuevos", { n: g.recientes })}

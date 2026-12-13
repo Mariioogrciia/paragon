@@ -78,7 +78,7 @@ export function ActivityHeatmap({ dias, grande = false }: { dias: DiaActividad[]
         </div>
       )}
       <div className={grande ? "flex min-w-[640px] gap-2" : "inline-flex gap-2"}>
-        <div className={`flex flex-col pt-4 text-[0.625rem] font-semibold text-muted ${grande ? "" : "gap-[3px]"}`}>
+        <div className={`flex flex-col pt-4 text-[0.6875rem] font-semibold text-muted ${grande ? "" : "gap-[3px]"}`}>
           {DIAS_SEMANA.map((d, i) => (
             <span key={i} className={grande ? "flex flex-1 items-center" : "flex h-[11px] items-center"}>{d}</span>
           ))}
@@ -86,7 +86,7 @@ export function ActivityHeatmap({ dias, grande = false }: { dias: DiaActividad[]
         <div className={grande ? "min-w-0 flex-1" : undefined}>
           <div className="relative mb-1 h-3" style={grande ? undefined : { width: semanas.length * 14 }}>
             {etiquetasMes.map((m) => (
-              <span key={m.semana} className="absolute text-[0.625rem] font-semibold text-muted" style={{ left: grande ? `${(m.semana / semanas.length) * 100}%` : m.semana * 14 }}>
+              <span key={m.semana} className="absolute text-[0.6875rem] font-semibold text-muted" style={{ left: grande ? `${(m.semana / semanas.length) * 100}%` : m.semana * 14 }}>
                 {m.texto}
               </span>
             ))}
@@ -126,7 +126,7 @@ export function ActivityHeatmap({ dias, grande = false }: { dias: DiaActividad[]
           </TooltipDelegado>
         </div>
       </div>
-      <div className="mt-3 flex items-center justify-end gap-1.5 text-[0.625rem] text-muted">
+      <div className="mt-3 flex items-center justify-end gap-1.5 text-[0.6875rem] text-muted">
         <span>{t("menos")}</span>
         {OPACIDAD_POR_NIVEL.map((op, i) => (
           <div

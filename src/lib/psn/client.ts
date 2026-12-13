@@ -11,6 +11,7 @@ import {
   type TrophyTitle,
   type TrophyCounts as PsnCounts,
 } from "psn-api";
+import { limpiarNombrePsn } from "@/lib/psn/nombre";
 import { progresoPsn } from "@/lib/psn/progreso";
 import { getAuthorization } from "./auth";
 import {
@@ -149,7 +150,7 @@ function toGame(title: TrophyTitle): Game {
   return {
     id: gameKey("psn", title.npCommunicationId),
     platform: "psn",
-    title: title.trophyTitleName,
+    title: limpiarNombrePsn(title.trophyTitleName),
     deviceLabel: title.trophyTitlePlatform,
     iconUrl: title.trophyTitleIconUrl,
     lastPlayedAt: title.lastUpdatedDateTime,

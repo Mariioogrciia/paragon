@@ -34,7 +34,7 @@ export function HltbCard({ hltb }: { hltb?: { main?: number; mainExtra?: number;
           </div>
         )}
       </div>
-      <p className="mt-3 text-[0.625rem] text-muted">
+      <p className="mt-3 text-[0.6875rem] text-muted">
         {t("HltbCard.note")}
       </p>
     </section>

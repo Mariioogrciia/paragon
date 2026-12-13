@@ -21,7 +21,7 @@ interface LigaUser {
  * al perfil; el resto de la fila, a `/ligas/mensual/[userId]` con el desglose
  * de puntos (página propia, no un modal: la lista puede ser larga de verdad).
  */
-export function LigaMensualFila({ user, index, puntosLider }: { user: LigaUser; index: number; puntosLider: number }) {
+export function LigaMensualFila({ user, puesto, puntosLider }: { user: LigaUser; puesto: number; puntosLider: number }) {
   const t = useTranslations("Perfil.LigasPage");
   const locale = useLocale();
   const router = useRouter();
@@ -34,7 +34,7 @@ export function LigaMensualFila({ user, index, puntosLider }: { user: LigaUser; 
       style={{ ["--librea" as string]: libreaDe(user.userId).fondo }}
     >
       <td className="py-3 pl-4 pr-2">
-        <Dorsal id={user.userId} texto={`P${index + 1}`} />
+        <Dorsal id={user.userId} texto={`P${puesto}`} />
       </td>
       <td className="px-2 py-3">
         <div className="flex min-w-0 items-center gap-3">
@@ -53,7 +53,7 @@ export function LigaMensualFila({ user, index, puntosLider }: { user: LigaUser; 
       </td>
       <td className="py-3 pl-2 pr-4 text-right">
         <span className="carreras-cifra text-sm text-muted">
-          {index === 0 ? t("lider") : `−${(puntosLider - user.points).toLocaleString(locale)}`}
+          {puesto === 1 ? t("lider") : `−${(puntosLider - user.points).toLocaleString(locale)}`}
         </span>
       </td>
     </tr>

@@ -8,8 +8,15 @@ export function TiltCard({
   className,
   innerClassName,
   style,
+  copia = false,
 }: {
   href: string;
+  /**
+   * Copia decorativa (el carrusel infinito repite las tarjetas para dar la
+   * vuelta sin corte): fuera del árbol de accesibilidad y del tabulador, para
+   * que un lector de pantalla no lea la lista tres veces (auditoría 13 dic 2026).
+   */
+  copia?: boolean;
   children: React.ReactNode;
   className?: string;
   /**
@@ -65,6 +72,8 @@ export function TiltCard({
       }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      aria-hidden={copia || undefined}
+      tabIndex={copia ? -1 : undefined}
     >
       {innerClassName ? <div className={`h-full w-full ${innerClassName}`}>{children}</div> : children}
     </Link>

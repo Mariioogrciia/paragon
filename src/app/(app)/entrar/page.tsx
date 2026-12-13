@@ -86,7 +86,7 @@ export default async function EntrarPage({
                 <p className="font-heading mt-2.5 text-xl font-bold leading-none" style={{ color: s.color }}>
                   {s.value}
                 </p>
-                <p className="mt-1 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-muted">{s.label}</p>
+                <p className="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-muted">{s.label}</p>
               </div>
             );
           })}

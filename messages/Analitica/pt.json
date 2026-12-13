@@ -407,7 +407,8 @@
     "justoEnLaMedia": "Mesmo na média",
     "comparadoCon": "do que a estimativa do HowLongToBeat, com {count, plural, one {# platina comparada} other {# platinas comparadas}}",
     "masRapidoQueLaMedia": "Mais rápido do que a média",
-    "conMasCalmaExploracion": "Com mais calma / exploração"
+    "conMasCalmaExploracion": "Com mais calma / exploração",
+    "vecesMas": "{n} vezes mais"
   },
   "calculadoraNivel": {
     "titulo": "Quanto me falta para o nível...?",

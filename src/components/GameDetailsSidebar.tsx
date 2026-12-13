@@ -8,7 +8,8 @@
  */
 import { enlaceAfiliado, relTienda } from "@/lib/afiliados";
 import { SiteIcon } from "@/components/SiteIcon";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { nombreGenero, plataformasOrdenadas } from "@/lib/generosPlataformas";
 
 interface Props {
   developer?: string;
@@ -25,7 +26,7 @@ interface Props {
 function Fila({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-[0.625rem] font-bold uppercase tracking-widest text-muted">{label}</p>
+      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted">{label}</p>
       <div className="mt-1 text-sm font-semibold">{children}</div>
     </div>
   );
@@ -52,7 +53,9 @@ export async function GameDetailsSidebar({ developer, publisher, releaseLabel, p
     developer || publisher || releaseLabel || platforms.length > 0 || genres.length > 0 || themes.length > 0 || gameModes.length > 0 || websites.length > 0 || (franchises && franchises.length > 0);
   if (!hayAlgo) return null;
 
-  const t = await getTranslations("Biblioteca.GameDetailsSidebar");
+  const [t, idioma] = await Promise.all([getTranslations("Biblioteca.GameDetailsSidebar"), getLocale()]);
+  // IGDB los da en inglés y con abreviaturas mezcladas (auditoría 13 dic 2026).
+  const traducir = (lista: string[]) => lista.map((x) => nombreGenero(x, idioma));
 
   return (
     <aside
@@ -66,22 +69,22 @@ export async function GameDetailsSidebar({ developer, publisher, releaseLabel, p
       {releaseLabel && <Fila label={t("releaseDate")}>{releaseLabel}</Fila>}
       {platforms.length > 0 && (
         <Fila label={t("platforms")}>
-          <Chips items={platforms} />
+          <Chips items={plataformasOrdenadas(platforms)} />
         </Fila>
       )}
       {genres.length > 0 && (
         <Fila label={t("genres")}>
-          <Chips items={genres} />
+          <Chips items={traducir(genres)} />
         </Fila>
       )}
       {themes.length > 0 && (
         <Fila label={t("themes")}>
-          <Chips items={themes} />
+          <Chips items={traducir(themes)} />
         </Fila>
       )}
       {gameModes.length > 0 && (
         <Fila label={t("gameModes")}>
-          <Chips items={gameModes} />
+          <Chips items={traducir(gameModes)} />
         </Fila>
       )}
       {franchises && franchises.length > 0 && (
