@@ -5,8 +5,7 @@ name: Build iOS IPA (KMP)
 on:
   workflow_dispatch:
   push:
-    # Temporal: mientras se prueba la rama. Quitar antes de unirla a master.
-    branches: [ "master", "app-nativa-vitrina" ]
+    branches: [ "master" ]
     paths:
       - "kmp/**"
       - ".github/workflows/build-ios-kmp.yml"
