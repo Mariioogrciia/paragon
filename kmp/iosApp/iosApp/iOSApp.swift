@@ -12,6 +12,8 @@ struct iOSApp: App {
         HapticosKt.configurarHapticos(implementacion: HapticosIOS())
         // Para que «Cuánto falta para <juego>» reconozca los juegos de la lista.
         ParagonAtajos.updateAppShortcutParameters()
+        // Quien recibe la sesión, el tema y las pantallas que hay que abrir (Nativo.kt).
+        Nativo.shared.escucha = Estado.comun
     }
 
     var body: some Scene {

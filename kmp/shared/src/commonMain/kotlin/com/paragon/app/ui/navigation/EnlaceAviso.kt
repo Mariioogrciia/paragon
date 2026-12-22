@@ -41,8 +41,10 @@ fun rutaAppDeAviso(rutaWeb: String, miHandle: String?): String? {
             }
         }
         "sesiones" -> partes.getOrNull(1)?.let { Screen.SessionDetail.routeFor(it) } ?: Screen.Sessions.route
-        // Amigos, ligas y clanes viven en la pestaña Ligas de la app.
-        "amigos", "ligas", "clanes" -> Screen.Social.route
+        // Lo de otros vive en la pestaña Club, cada cosa en su apartado.
+        "amigos" -> Screen.Club.routeFor(SeccionClub.AMIGOS)
+        "ligas" -> Screen.Club.routeFor(SeccionClub.LIGAS)
+        "clanes" -> Screen.Club.routeFor(SeccionClub.CLAN)
         "ritmo" -> Screen.Ritmo.route
         // "No podemos leer tu cuenta" (perfil puesto en privado): a las cuentas vinculadas.
         "vincular" -> Screen.LinkedAccounts.route
@@ -56,12 +58,16 @@ fun rutaAppDeAviso(rutaWeb: String, miHandle: String?): String? {
         }
         // App Links (5 nov 2026) y accesos directos del icono: un enlace de la
         // web a una de estas pantallas abre la app en ella.
-        "enfoque" -> Screen.Focus.route
-        "comparar" -> partes.getOrNull(1)?.removePrefix("@")?.let { Screen.Compare.routeFor(it) } ?: Screen.Social.route
-        "feed" -> Screen.Feed.route
+        "enfoque" -> Screen.Focus.routeFor()
+        "comparar" -> partes.getOrNull(1)?.removePrefix("@")?.let { Screen.Compare.routeFor(it) } ?: Screen.Club.routeFor(SeccionClub.AMIGOS)
+        "feed" -> Screen.Club.routeFor(SeccionClub.MURO)
+        "descubrir" -> Screen.Library.routeFor(SeccionJuegos.JUGAR)
+        "noticias" -> Screen.Library.routeFor(SeccionJuegos.NOTICIAS)
+        "esports" -> Screen.Library.routeFor(SeccionJuegos.ESPORTS)
         // Rutas propias de la app (no existen en la web): las usan los
         // accesos directos del icono, que no saben el @ de nadie.
-        "biblioteca" -> Screen.Library.route
+        "biblioteca" -> Screen.Library.routeFor()
+        "vitrina" -> Screen.Vitrina.routeFor()
         "estadisticas" -> Screen.Stats.route
         "avisos" -> Screen.Avisos.route
         // 8 nov 2026: el resto de pantallas, para los accesos directos y para

@@ -9110,5 +9110,421 @@
   "fr": "il y a {0} ans",
   "it": "{0} anni fa",
   "pt": "há {0} anos"
+ },
+ "nav_hoy": {
+  "de": "Heute",
+  "en": "Today",
+  "es": "Hoy",
+  "fr": "Aujourd'hui",
+  "it": "Oggi",
+  "pt": "Hoje"
+ },
+ "nav_juegos": {
+  "de": "Spiele",
+  "en": "Games",
+  "es": "Juegos",
+  "fr": "Jeux",
+  "it": "Giochi",
+  "pt": "Jogos"
+ },
+ "nav_club": {
+  "de": "Club",
+  "en": "Club",
+  "es": "Club",
+  "fr": "Club",
+  "it": "Club",
+  "pt": "Clube"
+ },
+ "nav_tu": {
+  "de": "Du",
+  "en": "You",
+  "es": "Tú",
+  "fr": "Toi",
+  "it": "Tu",
+  "pt": "Tu"
+ },
+ "hoy_caza_de": {
+  "de": "Jagd {0} von {1}",
+  "en": "Hunt {0} of {1}",
+  "es": "Caza {0} de {1}",
+  "fr": "Chasse {0} sur {1}",
+  "it": "Caccia {0} di {1}",
+  "pt": "Caçada {0} de {1}"
+ },
+ "hoy_mas_cerca": {
+  "de": "Am nächsten dran",
+  "en": "Closest to you",
+  "es": "Lo más cerca",
+  "fr": "Le plus proche",
+  "it": "Il più vicino",
+  "pt": "O mais perto"
+ },
+ "hoy_faltan_platino": {
+  "de": "Noch {0} bis zur Platin",
+  "en": "{0} left for the platinum",
+  "es": "Faltan {0} para el platino",
+  "fr": "Plus que {0} pour le platine",
+  "it": "Ne mancano {0} al platino",
+  "pt": "Faltam {0} para a platina"
+ },
+ "hoy_falta_1_platino": {
+  "de": "Noch 1 bis zur Platin",
+  "en": "1 left for the platinum",
+  "es": "Falta 1 para el platino",
+  "fr": "Plus que 1 pour le platine",
+  "it": "Ne manca 1 al platino",
+  "pt": "Falta 1 para a platina"
+ },
+ "hoy_faltan_cien": {
+  "de": "Noch {0} bis 100 %",
+  "en": "{0} left for 100%",
+  "es": "Faltan {0} para el 100 %",
+  "fr": "Plus que {0} pour les 100 %",
+  "it": "Ne mancano {0} al 100%",
+  "pt": "Faltam {0} para os 100%"
+ },
+ "hoy_ahora_toca": {
+  "de": "Jetzt dran",
+  "en": "Up next",
+  "es": "Ahora toca",
+  "fr": "À faire maintenant",
+  "it": "Adesso tocca a",
+  "pt": "Agora é a vez de"
+ },
+ "hoy_lo_tiene": {
+  "de": "{0} % haben sie",
+  "en": "{0}% have it",
+  "es": "Lo tiene el {0} %",
+  "fr": "{0} % l'ont",
+  "it": "Ce l'ha il {0}%",
+  "pt": "{0}% têm-no"
+ },
+ "hoy_cazar": {
+  "de": "Jagen",
+  "en": "Hunt",
+  "es": "Cazar",
+  "fr": "Chasser",
+  "it": "Caccia",
+  "pt": "Caçar"
+ },
+ "hoy_guia": {
+  "de": "Guide",
+  "en": "Guide",
+  "es": "Guía",
+  "fr": "Guide",
+  "it": "Guida",
+  "pt": "Guia"
+ },
+ "hoy_elegir_cazas": {
+  "de": "Jagden wählen",
+  "en": "Pick hunts",
+  "es": "Elegir cazas",
+  "fr": "Choisir mes chasses",
+  "it": "Scegli le cacce",
+  "pt": "Escolher caçadas"
+ },
+ "hoy_sin_caza": {
+  "de": "Wähle deine nächste Jagd",
+  "en": "Pick your next hunt",
+  "es": "Elige tu próxima caza",
+  "fr": "Choisis ta prochaine chasse",
+  "it": "Scegli la prossima caccia",
+  "pt": "Escolhe a tua próxima caçada"
+ },
+ "hoy_sin_caza_sub": {
+  "de": "Deine Spiele füllen diesen Bildschirm, jeweils mit der nächsten Trophäe.",
+  "en": "The games you pick will fill this screen, with the next trophy for each one.",
+  "es": "Los juegos que elijas llenarán esta pantalla, con el trofeo que toca en cada uno.",
+  "fr": "Les jeux choisis rempliront cet écran, avec le prochain trophée de chacun.",
+  "it": "I giochi scelti riempiranno questa schermata, con il prossimo trofeo di ciascuno.",
+  "pt": "Os jogos que escolheres vão encher este ecrã, com o próximo troféu de cada um."
+ },
+ "juegos_mios": {
+  "de": "Meine Spiele",
+  "en": "My games",
+  "es": "Mis juegos",
+  "fr": "Mes jeux",
+  "it": "I miei giochi",
+  "pt": "Os meus jogos"
+ },
+ "juegos_descubrir": {
+  "de": "Entdecken",
+  "en": "Discover",
+  "es": "Descubrir",
+  "fr": "Découvrir",
+  "it": "Scopri",
+  "pt": "Descobrir"
+ },
+ "desc_que_jugar": {
+  "de": "Was spielen",
+  "en": "What to play",
+  "es": "Qué jugar",
+  "fr": "À quoi jouer",
+  "it": "A cosa giocare",
+  "pt": "O que jogar"
+ },
+ "desc_noticias": {
+  "de": "News",
+  "en": "News",
+  "es": "Noticias",
+  "fr": "Actus",
+  "it": "Notizie",
+  "pt": "Notícias"
+ },
+ "desc_esports": {
+  "de": "E-Sport",
+  "en": "Esports",
+  "es": "eSports",
+  "fr": "Esport",
+  "it": "Esport",
+  "pt": "eSports"
+ },
+ "desc_tendencias": {
+  "de": "Gerade viel gespielt",
+  "en": "Most played now",
+  "es": "Lo que más se juega",
+  "fr": "Les plus joués",
+  "it": "I più giocati",
+  "pt": "Os mais jogados"
+ },
+ "desc_novedades": {
+  "de": "Neuerscheinungen",
+  "en": "Releases",
+  "es": "Lanzamientos",
+  "fr": "Sorties",
+  "it": "Uscite",
+  "pt": "Lançamentos"
+ },
+ "desc_joyas": {
+  "de": "Bestbewertete Perlen",
+  "en": "Top-rated gems",
+  "es": "Joyas con nota",
+  "fr": "Pépites bien notées",
+  "it": "Perle con voto alto",
+  "pt": "Joias com nota"
+ },
+ "desc_jugadores_n": {
+  "de": "{0} Jäger",
+  "en": "{0} hunters",
+  "es": "{0} cazadores",
+  "fr": "{0} chasseurs",
+  "it": "{0} cacciatori",
+  "pt": "{0} caçadores"
+ },
+ "desc_jugador_1": {
+  "de": "1 Jäger",
+  "en": "1 hunter",
+  "es": "1 cazador",
+  "fr": "1 chasseur",
+  "it": "1 cacciatore",
+  "pt": "1 caçador"
+ },
+ "desc_sin_fecha": {
+  "de": "Noch kein Datum",
+  "en": "No date yet",
+  "es": "Sin fecha",
+  "fr": "Sans date",
+  "it": "Senza data",
+  "pt": "Sem data"
+ },
+ "desc_trimestre": {
+  "de": "Q{0} {1}",
+  "en": "Q{0} {1}",
+  "es": "T{0} {1}",
+  "fr": "T{0} {1}",
+  "it": "T{0} {1}",
+  "pt": "T{0} {1}"
+ },
+ "desc_desear": {
+  "de": "Auf die Wunschliste",
+  "en": "Add to wishlist",
+  "es": "Añadir a deseados",
+  "fr": "Ajouter aux envies",
+  "it": "Aggiungi ai desideri",
+  "pt": "Adicionar aos desejos"
+ },
+ "desc_deseado": {
+  "de": "Auf deiner Wunschliste",
+  "en": "On your wishlist",
+  "es": "En tus deseados",
+  "fr": "Dans tes envies",
+  "it": "Nei tuoi desideri",
+  "pt": "Nos teus desejos"
+ },
+ "desc_vacio": {
+  "de": "Hier gibt es noch nichts zu sehen.",
+  "en": "Nothing to show here yet.",
+  "es": "Todavía no hay nada que enseñar aquí.",
+  "fr": "Rien à montrer ici pour l'instant.",
+  "it": "Ancora niente da mostrare qui.",
+  "pt": "Ainda não há nada para mostrar aqui."
+ },
+ "noti_tus_juegos": {
+  "de": "Zu deinen Spielen",
+  "en": "About your games",
+  "es": "De tus juegos",
+  "fr": "Sur tes jeux",
+  "it": "Dei tuoi giochi",
+  "pt": "Dos teus jogos"
+ },
+ "noti_ultimas": {
+  "de": "Neueste Meldungen",
+  "en": "Latest news",
+  "es": "Últimas noticias",
+  "fr": "Dernières actus",
+  "it": "Ultime notizie",
+  "pt": "Últimas notícias"
+ },
+ "noti_leer": {
+  "de": "Auf {0} lesen",
+  "en": "Read on {0}",
+  "es": "Leer en {0}",
+  "fr": "Lire sur {0}",
+  "it": "Leggi su {0}",
+  "pt": "Ler em {0}"
+ },
+ "esp_directo": {
+  "de": "Live",
+  "en": "Live",
+  "es": "En directo",
+  "fr": "En direct",
+  "it": "In diretta",
+  "pt": "Em direto"
+ },
+ "esp_proximos": {
+  "de": "Demnächst",
+  "en": "Upcoming",
+  "es": "Próximos",
+  "fr": "À venir",
+  "it": "In arrivo",
+  "pt": "Próximos"
+ },
+ "esp_resultados": {
+  "de": "Ergebnisse",
+  "en": "Results",
+  "es": "Resultados",
+  "fr": "Résultats",
+  "it": "Risultati",
+  "pt": "Resultados"
+ },
+ "esp_ver_directo": {
+  "de": "Live ansehen",
+  "en": "Watch live",
+  "es": "Ver el directo",
+  "fr": "Voir le direct",
+  "it": "Guarda la diretta",
+  "pt": "Ver em direto"
+ },
+ "cel_platino": {
+  "de": "Platin",
+  "en": "Platinum",
+  "es": "Platino",
+  "fr": "Platine",
+  "it": "Platino",
+  "pt": "Platina"
+ },
+ "cel_numero": {
+  "de": "Deine Platin Nummer {0}",
+  "en": "Your platinum number {0}",
+  "es": "Tu platino número {0}",
+  "fr": "Ton platine numéro {0}",
+  "it": "Il tuo platino numero {0}",
+  "pt": "A tua platina número {0}"
+ },
+ "cel_ver_vitrina": {
+  "de": "Meine Vitrine ansehen",
+  "en": "See my showcase",
+  "es": "Ver mi vitrina",
+  "fr": "Voir ma vitrine",
+  "it": "Vedi la mia vetrina",
+  "pt": "Ver a minha vitrina"
+ },
+ "cel_seguir": {
+  "de": "Weiterjagen",
+  "en": "Keep hunting",
+  "es": "Seguir cazando",
+  "fr": "Continuer la chasse",
+  "it": "Continua la caccia",
+  "pt": "Continuar a caçar"
+ },
+ "vit_titulo": {
+  "de": "Deine Vitrine",
+  "en": "Your showcase",
+  "es": "Tu vitrina",
+  "fr": "Ta vitrine",
+  "it": "La tua vetrina",
+  "pt": "A tua vitrina"
+ },
+ "vit_girar": {
+  "de": "Zum Drehen ziehen",
+  "en": "Drag to spin it",
+  "es": "Arrastra para girarlo",
+  "fr": "Glisse pour le faire tourner",
+  "it": "Trascina per girarlo",
+  "pt": "Arrasta para o rodar"
+ },
+ "vit_vacia": {
+  "de": "Deine Vitrine wartet",
+  "en": "Your showcase is waiting",
+  "es": "Tu vitrina está esperando",
+  "fr": "Ta vitrine t'attend",
+  "it": "La tua vetrina ti aspetta",
+  "pt": "A tua vitrina está à espera"
+ },
+ "vit_vacia_sub": {
+  "de": "Jede Platin erscheint hier in 3D, zum Drehen und Teilen.",
+  "en": "Every platinum you earn shows up here in 3D, ready to spin and share.",
+  "es": "Cada platino que consigas aparecerá aquí en 3D, para girarlo y compartirlo.",
+  "fr": "Chaque platine apparaîtra ici en 3D, à faire tourner et à partager.",
+  "it": "Ogni platino apparirà qui in 3D, da girare e condividere.",
+  "pt": "Cada platina vai aparecer aqui em 3D, para rodar e partilhar."
+ },
+ "vit_trofeo_de": {
+  "de": "Platin-Trophäe von {0}",
+  "en": "Platinum trophy for {0}",
+  "es": "Trofeo de platino de {0}",
+  "fr": "Trophée de platine de {0}",
+  "it": "Trofeo di platino di {0}",
+  "pt": "Troféu de platina de {0}"
+ },
+ "vit_n_de": {
+  "de": "{0} von {1}",
+  "en": "{0} of {1}",
+  "es": "{0} de {1}",
+  "fr": "{0} sur {1}",
+  "it": "{0} di {1}",
+  "pt": "{0} de {1}"
+ },
+ "vit_ver_juego": {
+  "de": "Spiel ansehen",
+  "en": "View game",
+  "es": "Ver juego",
+  "fr": "Voir le jeu",
+  "it": "Vedi gioco",
+  "pt": "Ver jogo"
+ },
+ "tu_progreso": {
+  "de": "Dein Fortschritt",
+  "en": "Your progress",
+  "es": "Tu progreso",
+  "fr": "Ta progression",
+  "it": "I tuoi progressi",
+  "pt": "O teu progresso"
+ },
+ "tu_herramientas": {
+  "de": "Für die Jagd",
+  "en": "Hunting tools",
+  "es": "Para cazar",
+  "fr": "Pour la chasse",
+  "it": "Per la caccia",
+  "pt": "Para caçar"
+ },
+ "biblio_orden_recientes": {
+  "de": "Zuletzt gespielt",
+  "en": "Recently played",
+  "es": "Jugados hace poco",
+  "fr": "Joués récemment",
+  "it": "Giocati di recente",
+  "pt": "Jogados há pouco"
  }
 }

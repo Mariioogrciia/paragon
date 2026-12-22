@@ -1204,3 +1204,28 @@ Los juegos que la persona ha elegido platinar (marca `caza` de `retirado`, como 
 - `GET /api/mobile/panel/highlights` trae `cazas` (en el orden elegido, sin platinados ni retirados), con los campos de las tarjetas más `faltan`, `tienePlatino`, `sinEmpezar`, `diasDesdeJugado`, `horasRestantes`; `maxCazas`; y cada fila de `platinables.*` lleva `caza: Boolean`.
 - `GET /api/mobile/games/{gameId}` → `marcas.caza`.
 - `PUT /api/mobile/retirados` con `{ "tipo": "caza", "valor": "<gameId>", "retirado": true|false }` la añade o la quita; responde `ok: false` si ya hay `maxCazas`.
+
+## Añadido el 22 dic 2026 — Descubrir, noticias y eSports
+
+Los datos de `/descubrir`, `/noticias` y `/esports` de la web (`lib/descubrirMovil.ts`).
+Las fechas van en ISO y las cifras sin texto: el idioma lo pone la app. Una lista
+vacía es que no hay nada o que la fuente no ha respondido.
+
+### `GET /api/mobile/descubrir`
+`{ destacados: Juego[], tendencias: Juego[], lanzamientos: Juego[], joyas: Juego[], deseados: number[] }`,
+con `Juego = { igdbId, title, coverUrl, genres, platforms, releaseDate, releasePrecision:
+"day"|"month"|"quarter"|"year"|"tbd", pegi, jugadores, nota }`. `jugadores` (este mes) solo
+en tendencias; `nota` (sobre 5) solo en joyas. `deseados`: los igdbId que ya están en tu lista.
+Para añadir uno: `POST /api/mobile/wishlist`.
+
+### `GET /api/mobile/descubrir/{igdbId}`
+`{ juego: (Juego & { resumen, developer, publisher }) | null }`. 400 si el id no es un entero positivo.
+
+### `GET /api/mobile/noticias`
+`{ propias: Noticia[], ultimas: Noticia[] }`, con `Noticia = { id, title, url, fecha, resumen,
+imagen, juego }`. `propias` son las que nombran un juego tuyo (`juego`). Solo hay noticias en español.
+
+### `GET /api/mobile/esports`
+`{ directo: Partido[], proximos: Partido[], resultados: Partido[] }`, con `Partido = { id, juego,
+liga, torneo, fecha, formato, directo: url|null, local: Equipo, visitante: Equipo }` y
+`Equipo = { nombre, siglas, escudo, puntos }`. `escudo` puede ser una ruta relativa a la web.

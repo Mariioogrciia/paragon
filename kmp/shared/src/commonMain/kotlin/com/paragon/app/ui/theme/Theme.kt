@@ -28,6 +28,23 @@ import com.paragon.app.data.theme.ThemeMode
 import com.paragon.app.data.theme.ThemeStore
 
 /**
+ * Pone en vigor la apariencia guardada: de aquí salen Background, Accent… Se
+ * llama ANTES de construir el esquema (no en un SideEffect) para que ya valgan
+ * lo correcto en ese mismo fotograma.
+ */
+internal fun aplicarApariencia(themeStore: ThemeStore, sistemaOscuro: Boolean) {
+    modoActivo = when (themeStore.mode) {
+        ThemeMode.SISTEMA -> if (sistemaOscuro) ThemeMode.OSCURO else ThemeMode.CLARO
+        else -> themeStore.mode
+    }
+    acentoActivo = acentoPorClave(themeStore.acento)
+    acentoLibreActivo = themeStore.acentoLibre.takeIf { it.isNotEmpty() }?.let { colorDeHex(it) }
+    fondoLibreActivo = themeStore.fondoLibre.takeIf { it.isNotEmpty() }?.let { colorDeHex(it) }
+    paletaJuegoActiva = themeStore.paletaJuego
+    estiloActivo = estiloPorClave(themeStore.estilo)
+}
+
+/**
  * Tema de la app a partir de la apariencia elegida (ThemeStore), con el
  * mismo modelo que la web: modo, acento/paleta/color libre/paleta de juego,
  * estilo y tamaño de texto. Material You (Android 12+) es un extra del
@@ -39,19 +56,7 @@ fun ParagonTheme(
     content: @Composable () -> Unit
 ) {
     val sistemaOscuro = isSystemInDarkTheme()
-    val modo = when (themeStore.mode) {
-        ThemeMode.SISTEMA -> if (sistemaOscuro) ThemeMode.OSCURO else ThemeMode.CLARO
-        else -> themeStore.mode
-    }
-
-    // Se escribe ANTES de construir el esquema (no en un SideEffect) para que
-    // Background/Accent/... ya valgan lo correcto en este mismo frame.
-    modoActivo = modo
-    acentoActivo = acentoPorClave(themeStore.acento)
-    acentoLibreActivo = themeStore.acentoLibre.takeIf { it.isNotEmpty() }?.let { colorDeHex(it) }
-    fondoLibreActivo = themeStore.fondoLibre.takeIf { it.isNotEmpty() }?.let { colorDeHex(it) }
-    paletaJuegoActiva = themeStore.paletaJuego
-    estiloActivo = estiloPorClave(themeStore.estilo)
+    aplicarApariencia(themeStore, sistemaOscuro)
     // Con fondo libre, oscuro o claro lo decide ese fondo (texto, esquema de Material).
     val oscuro = isDarkTheme
 

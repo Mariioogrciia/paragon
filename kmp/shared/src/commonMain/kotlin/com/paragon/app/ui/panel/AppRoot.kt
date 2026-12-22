@@ -100,6 +100,8 @@ fun AppRoot(
     onLoginRequested: (provider: String) -> Unit = {},
     /** Cerrar sesión: lo propio de cada plataforma (cachés, push, reiniciar la app). */
     onLogout: () -> Unit = {},
+    /** Lo que va con la sesión lista en vez de `MainScreen`: en iPhone, las pestañas de SwiftUI. */
+    dentro: (@Composable (PanelResult.Ok) -> Unit)? = null,
 ) {
     val panelDao = remember(database) { database.panelDao() }
     val repository = remember(tokenStore, panelDao) { PanelRepository(tokenStore, panelDao) }
@@ -140,6 +142,8 @@ fun AppRoot(
                         saltado = true
                     },
                 )
+            } else if (dentro != null) {
+                dentro(current)
             } else {
                 MainScreen(tokenStore, themeStore, current.profile, current.stats, current.racha, current.fromCache, database, onLogout)
             }

@@ -111,6 +111,19 @@ data class GameDetailData(
     val marcas: com.paragon.shared.red.MarcasJuegoDto? = null,
 )
 
+/**
+ * Los que faltan, en el orden en que conviene ir a por ellos: primero el
+ * juego base (es lo que da el platino), del que más gente tiene al más raro.
+ * El platino, el último: cae solo. Lo usan la Vitrina y el Modo Enfoque, para
+ * que «Ahora toca» sea el mismo trofeo en los dos sitios.
+ */
+fun GameDetailData.pendientesEnOrden(): List<TrophyItem> =
+    trophies.filter { !it.earned }.sortedWith(
+        compareBy<TrophyItem> { it.groupId != "default" }
+            .thenBy { it.grade == TrophyGrade.PLATINUM }
+            .thenByDescending { it.rarityPercent ?: 0.0 },
+    )
+
 sealed class GameDetailResult {
     // `fromCache = true` cuando viene de la guía de bolsillo offline
     // (CachedGameDetailEntity), no del servidor — FocusScreen lo usa para

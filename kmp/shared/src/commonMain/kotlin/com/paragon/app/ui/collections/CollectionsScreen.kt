@@ -88,7 +88,7 @@ fun CollectionsScreen(navController: NavController, tokenStore: TokenStore, onBa
     Column(modifier = Modifier.fillMaxSize().background(Background)) {
         com.paragon.app.ui.common.CabeceraNativa(
             titulo = selected?.name ?: Textos.t(T.carpetas_titulo),
-            atras = if (selected != null) Textos.t(T.carpetas_titulo) else Textos.t(T.nav_perfil),
+            atras = if (selected != null) Textos.t(T.carpetas_titulo) else null,
             onBack = { if (selected != null) selected = null else onBack() },
         ) {
             if (selected == null) {

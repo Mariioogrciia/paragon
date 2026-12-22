@@ -1,14 +1,11 @@
 package com.paragon.app.ui.main
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Groups
-import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -35,28 +32,16 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.CenterFocusStrong
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -70,8 +55,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Arrangement
-import com.paragon.shared.contextoPlataforma
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.graphics.Color
@@ -96,14 +79,16 @@ import com.paragon.app.data.auth.TokenStore
 import com.paragon.app.ui.collections.CollectionsScreen
 import com.paragon.app.ui.compare.CompareScreen
 import com.paragon.app.ui.stuck.StuckTrophiesScreen
-import com.paragon.app.ui.feed.FeedScreen
 import com.paragon.app.ui.focus.FocusScreen
 import com.paragon.app.ui.game.GameDetailScreen
-import com.paragon.app.ui.library.LibraryScreen
 import com.paragon.app.ui.navigation.Screen
+import com.paragon.app.ui.navigation.SeccionClub
+import com.paragon.app.ui.navigation.SeccionJuegos
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import com.paragon.app.ui.panel.PanelScreen
 import com.paragon.app.ui.panel.RachaSheet
-import com.paragon.app.ui.social.SocialScreen
 import com.paragon.app.ui.settings.SettingsScreen
 import com.paragon.app.ui.settings.LinkedAccountsScreen
 import com.paragon.app.ui.stats.StatsScreen
@@ -111,7 +96,6 @@ import com.paragon.app.ui.theme.Accent
 import com.paragon.app.ui.theme.Background
 import com.paragon.app.ui.theme.Border
 import com.paragon.app.ui.theme.Foreground
-import com.paragon.app.ui.theme.Gold
 import com.paragon.app.ui.theme.Muted
 import com.paragon.shared.i18n.T
 import com.paragon.shared.i18n.Textos
@@ -124,7 +108,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.asPaddingValues
 import com.paragon.app.ui.common.cristal
@@ -133,18 +116,55 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import com.paragon.app.ui.theme.radio
 
-// Definimos la estructura de items de navegación
-// `icon` relleno para la pestaña activa e `iconoInactivo` de contorno, como
-// la barra de Instagram (6 oct 2026).
-sealed class BottomNavItem(val screen: Screen, val icon: ImageVector, val iconoInactivo: ImageVector) {
-    object Dashboard : BottomNavItem(Screen.Dashboard, Icons.Filled.Home, Icons.Outlined.Home)
-    object Library : BottomNavItem(Screen.Library, Icons.Filled.GridView, Icons.Outlined.GridView)
-    object Feed : BottomNavItem(Screen.Feed, Icons.Filled.Groups, Icons.Outlined.Groups)
-    object Ligas : BottomNavItem(Screen.Social, Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents)
-    object Perfil : BottomNavItem(Screen.Perfil, Icons.Filled.Person, Icons.Outlined.Person)
+/**
+ * Las cuatro pestañas (22 dic 2026, docs/PLAN-VITRINA.md): Hoy, Juegos, Club
+ * y Tú. `ruta` es a dónde se navega; `screen.route`, el patrón que la reconoce.
+ * `icon` relleno para la pestaña activa e `iconoInactivo` de contorno.
+ */
+sealed class BottomNavItem(val screen: Screen, val ruta: String, val icon: ImageVector, val iconoInactivo: ImageVector) {
+    object Hoy : BottomNavItem(Screen.Dashboard, Screen.Dashboard.route, Icons.Filled.Home, Icons.Outlined.Home)
+    object Juegos : BottomNavItem(Screen.Library, Screen.Library.routeFor(), Icons.Filled.GridView, Icons.Outlined.GridView)
+    object Club : BottomNavItem(Screen.Club, Screen.Club.routeFor(), Icons.Filled.Groups, Icons.Outlined.Groups)
+    object Tu : BottomNavItem(Screen.Perfil, Screen.Perfil.route, Icons.Filled.Person, Icons.Outlined.Person)
 }
+
+/**
+ * Una pantalla con su hueco para la barra de estado. Las que pintan debajo de
+ * ella (la Vitrina, la ficha, el Modo Enfoque) usan `composable` a secas y se
+ * ocupan solas: antes el hueco lo ponía el Scaffold para todas y ninguna
+ * portada podía llegar arriba del todo.
+ */
+private fun androidx.navigation.NavGraphBuilder.pantalla(
+    nav: androidx.navigation.NavController,
+    ruta: String,
+    argumentos: List<androidx.navigation.NamedNavArgument> = emptyList(),
+    contenido: @Composable androidx.compose.animation.AnimatedContentScope.(androidx.navigation.NavBackStackEntry) -> Unit,
+) = composable(ruta, arguments = argumentos) { entrada ->
+    val ambito = this
+    // Una vez por visita: si se leyera siempre, cambiaría mientras la pantalla se va.
+    val nombreAtras = remember(entrada.id) { atras(nav) }
+    androidx.compose.runtime.CompositionLocalProvider(com.paragon.app.ui.common.LocalAtras provides nombreAtras) {
+        Box(Modifier.fillMaxSize().background(Background).windowInsetsPadding(WindowInsets.statusBars)) { ambito.contenido(entrada) }
+    }
+}
+
+/**
+ * Para abrir UNA pantalla de la app dentro de la navegación de otro (22 dic
+ * 2026): en iPhone las pestañas son de SwiftUI y las pantallas que siguen en
+ * Compose se empujan con su NavigationStack. Sin barra, sin escuchar avisos y,
+ * al volver desde la primera, se avisa a quien la abrió.
+ */
+class Incrustada(
+    val ruta: String,
+    /** Es la raíz de una pestaña (Club): no hay a dónde volver. */
+    val raiz: Boolean,
+    val alSalir: () -> Unit,
+    val alCelebrar: (com.paragon.app.ui.vitrina.PlatinoCelebrado) -> Unit,
+)
+
+/** Debajo de la pantalla incrustada: vacía, solo para que haya algo a lo que volver. */
+private const val RUTA_FONDO = "fondo"
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -156,22 +176,13 @@ fun MainScreen(
     racha: RachaGlobal,
     panelFromCache: Boolean = false,
     database: com.paragon.app.data.local.ParagonDatabase,
-    onLogout: () -> Unit
+    onLogout: () -> Unit,
+    incrustada: Incrustada? = null,
 ) {
     val navController = rememberNavController()
-    // La lupa de la barra superior solo busca en Biblioteca (`searchQuery`
-    // más abajo nunca se pasa a ninguna otra pantalla) — se muestra solo
-    // ahí para no dejar un botón que no hace nada en el resto de pestañas.
+    val enLaPrimera = { incrustada != null && !incrustada.raiz && navController.previousBackStackEntry?.destination?.route == RUTA_FONDO }
+    val volver: () -> Unit = { if (enLaPrimera()) incrustada?.alSalir?.invoke() else navController.popBackStack() }
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
-    val isOnLibrary = currentRoute == Screen.Library.route
-    var isSearchActive by remember { mutableStateOf(false) }
-    var searchQuery by remember { mutableStateOf("") }
-    androidx.compose.runtime.LaunchedEffect(isOnLibrary) {
-        if (!isOnLibrary) {
-            isSearchActive = false
-            searchQuery = ""
-        }
-    }
     val haptic = LocalHapticFeedback.current
     val coroutineScope = rememberCoroutineScope()
     var bottomBarVisible by rememberSaveable { mutableStateOf(true) }
@@ -190,23 +201,15 @@ fun MainScreen(
         }
     }
 
-    // "Ocultar funciones sociales": fuera Comunidad y Ligas (antes solo Ligas,
-    // y Comunidad seguía en la barra).
-    val items = if (themeStore.zenMode) {
-        listOf(
-            BottomNavItem.Dashboard,
-            BottomNavItem.Library,
-            BottomNavItem.Perfil
-        )
-    } else {
-        listOf(
-            BottomNavItem.Dashboard,
-            BottomNavItem.Library,
-            BottomNavItem.Feed,
-            BottomNavItem.Ligas,
-            BottomNavItem.Perfil
-        )
-    }
+    // "Ocultar funciones sociales": fuera el Club entero.
+    val items = listOfNotNull(
+        BottomNavItem.Hoy,
+        BottomNavItem.Juegos,
+        BottomNavItem.Club.takeIf { !themeStore.zenMode },
+        BottomNavItem.Tu,
+    )
+    // A pantalla completa de verdad: la barra de pestañas estorba.
+    val sinBarra = incrustada != null || currentRoute == Screen.Focus.route || currentRoute == Screen.Vitrina.route
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val anchoAmplio = maxWidth >= 600.dp
@@ -218,7 +221,7 @@ fun MainScreen(
         // hubiera quedado a medias ahí la última vez (p. ej. Ajustes, abierto
         // desde el menú de Inicio), en vez de llevar siempre a la raíz de esa
         // pestaña — que es lo que se pidió de verdad.
-        navController.navigate(item.screen.route) {
+        navController.navigate(item.ruta) {
             popUpTo(navController.graph.findStartDestination().id)
             launchSingleTop = true
         }
@@ -242,42 +245,45 @@ fun MainScreen(
     }
     val avisoPendiente = com.paragon.app.ui.navigation.EnlaceAviso.pendiente
     androidx.compose.runtime.LaunchedEffect(avisoPendiente) {
+        // Incrustada: los avisos los reparte la plataforma, que es quien tiene las pestañas.
+        if (incrustada != null) return@LaunchedEffect
         val web = avisoPendiente ?: return@LaunchedEffect
         com.paragon.app.ui.navigation.EnlaceAviso.pendiente = null
         abrirRutaDeAviso(web)
     }
 
-    // "¿Lo compartes?" tras un platino nuevo (16 oct 2026, ver
-    // src/lib/compartirPlatino.ts): al abrir la app, si hay uno de esta
-    // semana por el que no se ha preguntado, sale la tarjeta para Stories.
-    // Compartir o "Ahora no" lo dan por preguntado y no vuelve a salir.
-    var platinoPorCompartir by remember { mutableStateOf<com.paragon.shared.red.PlatinoPorCompartirDto?>(null) }
+    // La celebración de un platino (22 dic 2026, ui/vitrina): la abre el Modo
+    // Enfoque al descubrirlo en el momento o, al abrir la app, el platino de
+    // esta semana por el que no se ha preguntado (ver
+    // src/lib/compartirPlatino.ts). Cerrarla de cualquier forma lo da por
+    // preguntado y no vuelve a salir.
+    var celebrando by remember { mutableStateOf<com.paragon.app.ui.vitrina.PlatinoCelebrado?>(null) }
+    var compartiendo by remember { mutableStateOf<com.paragon.app.ui.vitrina.PlatinoCelebrado?>(null) }
     val alcanceCompartir = rememberCoroutineScope()
     androidx.compose.runtime.LaunchedEffect(Unit) {
-        platinoPorCompartir = try {
+        if (incrustada != null) return@LaunchedEffect
+        val p = try {
             com.paragon.app.data.network.ApiClient.milestoneApi(tokenStore).platinoPorCompartir().pendiente
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (_: Exception) {
             null
-        }
-    }
-    platinoPorCompartir?.let { p ->
-        com.paragon.app.ui.share.ShareTrophyDialog(
-            coverUrl = p.coverUrl ?: "",
-            gameTitle = p.titulo,
-            handle = profile.handle,
-            earnedTrophies = p.earnedTotal.takeIf { p.definedTotal > 0 },
-            totalTrophies = p.definedTotal.takeIf { it > 0 },
-            titulo = Textos.t(T.comparte_platino_nuevo, p.titulo),
-            textoCerrar = Textos.t(T.comparte_ahora_no),
-            onDismiss = {
-                platinoPorCompartir = null
-                alcanceCompartir.launch {
-                    runCatching { com.paragon.app.data.network.ApiClient.milestoneApi(tokenStore).platinoPreguntado(p.gameId) }
-                }
-            },
+        } ?: return@LaunchedEffect
+        celebrando = com.paragon.app.ui.vitrina.PlatinoCelebrado(
+            gameId = p.gameId,
+            titulo = p.titulo,
+            coverUrl = p.coverUrl,
+            numero = stats.platinums.takeIf { it > 0 && !panelFromCache },
+            conseguidos = p.earnedTotal.takeIf { p.definedTotal > 0 },
+            totales = p.definedTotal.takeIf { it > 0 },
         )
+    }
+    fun cerrarCelebracion() {
+        val p = celebrando ?: return
+        celebrando = null
+        alcanceCompartir.launch {
+            runCatching { com.paragon.app.data.network.ApiClient.milestoneApi(tokenStore).platinoPreguntado(p.gameId) }
+        }
     }
 
     // Barra de abajo como Instagram (7 oct 2026): cápsula flotante de cristal
@@ -285,15 +291,9 @@ fun MainScreen(
     // abajo del todo y cada lista deja `huecoBarra()` al final.
     val hazeState = dev.chrisbanes.haze.rememberHazeState()
     val gestos = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val hueco = if (anchoAmplio) gestos else ALTO_BARRA + 16.dp + gestos
+    val hueco = if (anchoAmplio || sinBarra) gestos else ALTO_BARRA + 16.dp + gestos
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = {
-            // Sin barra "PARAGON" encima (diseño v2, 5 oct 2026): cada pantalla
-            // lleva su propia cabecera nativa (CabeceraNativa), como una app de
-            // verdad. Aquí solo se reserva la barra de estado.
-            Spacer(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars))
-        },
     ) { innerPadding ->
         Box(Modifier.fillMaxSize()) {
         Row(
@@ -305,7 +305,7 @@ fun MainScreen(
                 // que se está escribiendo (comentarios, notas, búsqueda...).
                 .imePadding(),
         ) {
-        if (anchoAmplio) {
+        if (anchoAmplio && !sinBarra) {
             NavigationRail(
                 containerColor = Background,
                 contentColor = Foreground,
@@ -348,7 +348,11 @@ fun MainScreen(
         SharedTransitionLayout {
         NavHost(
             navController = navController,
-            startDestination = Screen.Dashboard.route,
+            startDestination = when {
+                incrustada == null -> Screen.Dashboard.route
+                incrustada.raiz -> incrustada.ruta
+                else -> RUTA_FONDO
+            },
             // Una columna de lectura cómoda en tablet: el diseño es de móvil y
             // estirado a 1200 dp las tarjetas y listas se vuelven ilegibles.
             modifier = Modifier.widthIn(max = 840.dp).fillMaxSize(),
@@ -356,7 +360,9 @@ fun MainScreen(
             // abrir una pantalla, entra desde la derecha y la de debajo se
             // desplaza un poco a la izquierda, como en iPhone; al volver, al revés.
             enterTransition = {
-                if (esPestana(targetState.destination.route)) fadeIn(tween(180))
+                // La primera incrustada ya entra con la animación de quien la abre.
+                if (initialState.destination.route == RUTA_FONDO) androidx.compose.animation.EnterTransition.None
+                else if (esPestana(targetState.destination.route)) fadeIn(tween(180))
                 else slideInHorizontally(tween(320)) { it } + fadeIn(tween(200))
             },
             exitTransition = {
@@ -372,108 +378,138 @@ fun MainScreen(
                 else slideOutHorizontally(tween(320)) { it }
             }
         ) {
-            composable(Screen.Dashboard.route) { 
+            if (incrustada != null) composable(RUTA_FONDO) {
+                var abierta by rememberSaveable { mutableStateOf(false) }
+                Box(Modifier.fillMaxSize().background(Background))
+                androidx.compose.runtime.LaunchedEffect(Unit) {
+                    // La segunda vez que se llega aquí es que se ha vuelto con el gesto.
+                    if (abierta) incrustada.alSalir() else navController.navigate(incrustada.ruta)
+                    abierta = true
+                }
+            }
+            composable(Screen.Dashboard.route) {
                 PanelScreen(
                     navController = navController, 
                     tokenStore = tokenStore, 
                     themeStore = themeStore, 
-                    userProfile = profile, 
                     globalStats = stats, 
                     fromCache = panelFromCache,
                     racha = racha,
                     onRacha = { showRachaSheet = true },
-                    onPerfil = { irA(BottomNavItem.Perfil) },
-                    onBiblioteca = { irA(BottomNavItem.Library) },
+                    onBiblioteca = { irA(BottomNavItem.Juegos) },
                     onAvisos = { navController.navigate(Screen.Avisos.route) },
                     sharedTransitionScope = this@SharedTransitionLayout,
                     animatedVisibilityScope = this,
                 ) 
             }
-            composable(Screen.Avisos.route) {
+            pantalla(navController, Screen.Avisos.route) {
                 com.paragon.app.ui.avisos.AvisosScreen(
                     tokenStore = tokenStore,
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                     onAbrirRutaWeb = { web -> abrirRutaDeAviso(web) },
                     onAjustes = { navController.navigate(Screen.PreferenciasAvisos.route) },
                 )
             }
-            composable(Screen.PreferenciasAvisos.route) {
+            pantalla(navController, Screen.PreferenciasAvisos.route) {
                 com.paragon.app.ui.avisos.PreferenciasAvisosScreen(
                     tokenStore = tokenStore,
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                 )
             }
-            composable(Screen.Library.route) {
-                LibraryScreen(
+            pantalla(
+                navController,
+                ruta = Screen.Library.route,
+                argumentos = listOf(navArgument("seccion") { nullable = true; defaultValue = null }),
+            ) { entrada ->
+                val seccion = entrada.arguments?.read { getStringOrNull("seccion") }
+                com.paragon.app.ui.juegos.JuegosScreen(
                     navController = navController,
                     tokenStore = tokenStore,
                     themeStore = themeStore,
-                    searchQuery = searchQuery,
+                    inicial = SeccionJuegos.entries.firstOrNull { it.name == seccion } ?: SeccionJuegos.MIOS,
                     sharedTransitionScope = this@SharedTransitionLayout,
                     animatedVisibilityScope = this,
                 )
             }
-            composable(Screen.Perfil.route) {
+            composable(
+                route = Screen.Vitrina.route,
+                arguments = listOf(navArgument("juego") { nullable = true; defaultValue = null }),
+            ) { entrada ->
+                com.paragon.app.ui.vitrina.VitrinaPlatinosScreen(
+                    tokenStore = tokenStore,
+                    handle = profile.handle,
+                    inicial = entrada.arguments?.read { getStringOrNull("juego") },
+                    onBack = volver,
+                    onAbrirJuego = { id -> navController.navigate(Screen.GameDetail.routeFor(id)) },
+                )
+            }
+            pantalla(navController, Screen.Perfil.route) {
                 com.paragon.app.ui.perfil.PerfilScreen(
                     profile = profile,
                     stats = stats,
                     racha = racha,
-                    modoZen = themeStore.zenMode,
                     onNavigate = { ruta -> navController.navigate(ruta) },
                 )
             }
-            composable(Screen.Stats.route) { StatsScreen(tokenStore, handle = profile.handle, database = database, onBack = { navController.popBackStack() }) }
-            composable(Screen.Feed.route) {
-                com.paragon.app.ui.feed.ComunidadScreen(
+            pantalla(navController, Screen.Stats.route) { StatsScreen(tokenStore, handle = profile.handle, database = database, onBack = volver) }
+            pantalla(
+                navController,
+                ruta = Screen.Club.route,
+                argumentos = listOf(navArgument("seccion") { nullable = true; defaultValue = null }),
+            ) { entrada ->
+                val seccion = entrada.arguments?.read { getStringOrNull("seccion") }
+                com.paragon.app.ui.club.ClubScreen(
                     tokenStore = tokenStore,
                     themeStore = themeStore,
-                    onCompareClick = { handle -> navController.navigate(Screen.Compare.routeFor(handle)) },
+                    miHandle = profile.handle,
+                    database = database,
+                    inicial = SeccionClub.entries.firstOrNull { it.name == seccion } ?: SeccionClub.MURO,
+                    onComparar = { handle -> navController.navigate(if (handle == null) "compare" else Screen.Compare.routeFor(handle)) },
                     onAbrirSesion = { id -> navController.navigate(Screen.SessionDetail.routeFor(id)) },
                     onAbrirPerfil = { handle -> navController.navigate(Screen.Usuario.routeFor(handle)) },
                 )
             }
-            composable(Screen.Social.route) {
-                SocialScreen(
-                    tokenStore, themeStore, myHandle = profile.handle, database = database,
-                    onCompareClick = { handle -> navController.navigate(Screen.Compare.routeFor(handle)) },
-                    onAbrirPerfil = { handle -> navController.navigate(Screen.Usuario.routeFor(handle)) },
-                )
-            }
 
-            composable(Screen.Focus.route) {
+            composable(
+                route = Screen.Focus.route,
+                arguments = listOf(navArgument("juego") { nullable = true; defaultValue = null }),
+            ) { entrada ->
                 FocusScreen(
                     tokenStore,
-                    onBack = { navController.popBackStack() },
+                    juego = entrada.arguments?.read { getStringOrNull("juego") },
+                    onBack = volver,
+                    onPlatino = { if (incrustada != null) incrustada.alCelebrar(it) else celebrando = it },
                     onAbrirTrofeo = { g, t -> navController.navigate(Screen.GameDetail.routeFor(g, t)) },
                 )
             }
-            composable(
-                route = Screen.Compare.route,
-                arguments = listOf(navArgument("handle") { nullable = true; defaultValue = null })
+            pantalla(
+                navController,
+                ruta = Screen.Compare.route,
+                argumentos = listOf(navArgument("handle") { nullable = true; defaultValue = null })
             ) { backStackEntry ->
                 val initialHandle = backStackEntry.arguments?.read { getStringOrNull("handle") }
-                CompareScreen(tokenStore, initialHandle = initialHandle, onBack = { navController.popBackStack() })
+                CompareScreen(tokenStore, initialHandle = initialHandle, onBack = volver)
             }
-            composable(Screen.Collections.route) {
-                CollectionsScreen(navController, tokenStore, onBack = { navController.popBackStack() })
+            pantalla(navController, Screen.Collections.route) {
+                CollectionsScreen(navController, tokenStore, onBack = volver)
             }
-            composable(Screen.StuckTrophies.route) {
+            pantalla(navController, Screen.StuckTrophies.route) {
                 StuckTrophiesScreen(
                     tokenStore = tokenStore,
                     dao = remember { database.stuckTrophyDao() },
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                     onAbrirTrofeo = { g, t -> navController.navigate(Screen.GameDetail.routeFor(g, t)) },
                     onOrganizarSesion = { g, t -> navController.navigate(Screen.OrganizarSesion.routeFor(g, t)) },
                 )
             }
             
             // Pantallas de Ajustes
-            composable(Screen.Settings.route) {
+            pantalla(navController, Screen.Settings.route) {
                 SettingsScreen(
                     profile = profile,
                     repository = remember { SettingsRepository(tokenStore) },
                     themeStore = themeStore,
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                     onNavigateToLinkedAccounts = { navController.navigate(Screen.LinkedAccounts.route) },
                     onNavigateToApariencia = { navController.navigate(Screen.Apariencia.route) },
                     onNavigateToAvisos = { navController.navigate(Screen.PreferenciasAvisos.route) },
@@ -490,101 +526,97 @@ fun MainScreen(
                     }
                 )
             }
-            composable(Screen.Apariencia.route) {
+            pantalla(navController, Screen.Apariencia.route) {
                 com.paragon.app.ui.settings.AparienciaScreen(
                     tokenStore = tokenStore,
                     themeStore = themeStore,
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                 )
             }
-            composable(Screen.LinkedAccounts.route) {
+            pantalla(navController, Screen.LinkedAccounts.route) {
                 LinkedAccountsScreen(
                     repository = remember { SettingsRepository(tokenStore) },
-                    onBack = { navController.popBackStack() }
+                    onBack = volver
                 )
             }
 
             // Desglose del mes (como /ritmo en la web) — ver ui/trofeos.
-            composable(Screen.PlatinosOferta.route) {
+            pantalla(navController, Screen.PlatinosOferta.route) {
                 com.paragon.app.ui.precios.PlatinosOfertaScreen(
                     tokenStore = tokenStore,
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                     onAbrirJuego = { g -> navController.navigate(Screen.GameDetail.routeFor(g)) },
                 )
             }
 
-            composable(Screen.Retirados.route) {
-                com.paragon.app.ui.settings.RetiradosScreen(tokenStore, onBack = { navController.popBackStack() })
+            pantalla(navController, Screen.Retirados.route) {
+                com.paragon.app.ui.settings.RetiradosScreen(tokenStore, onBack = volver)
             }
 
-            composable(Screen.Preguntar.route) {
-                com.paragon.app.ui.asistente.PreguntarScreen(tokenStore, atras = Screen.Perfil.title, onBack = { navController.popBackStack() })
+            pantalla(navController, Screen.Preguntar.route) {
+                com.paragon.app.ui.asistente.PreguntarScreen(tokenStore, atras = com.paragon.app.ui.common.LocalAtras.current ?: Screen.Perfil.title, onBack = volver)
             }
 
-            composable(Screen.Ritmo.route) {
+            pantalla(navController, Screen.Ritmo.route) {
                 com.paragon.app.ui.trofeos.RitmoScreen(
                     tokenStore = tokenStore,
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                     onAbrirTrofeo = { g, t -> navController.navigate(Screen.GameDetail.routeFor(g, t)) },
                 )
             }
 
             // Perfil completo de alguien (o el tuyo) — ver ui/perfil/PerfilUsuarioScreen.
-            composable(
-                route = Screen.Usuario.route,
-                arguments = listOf(navArgument("handle") { type = NavType.StringType }),
+            pantalla(
+                navController,
+                ruta = Screen.Usuario.route,
+                argumentos = listOf(navArgument("handle") { type = NavType.StringType }),
             ) { backStackEntry ->
-                val handle = backStackEntry.arguments?.read { getStringOrNull("handle") } ?: return@composable
-                // "‹ De dónde vienes": la pantalla de debajo en la pila.
-                val anterior = navController.previousBackStackEntry?.destination?.route
-                val atras = when (anterior) {
-                    Screen.Feed.route -> Screen.Feed.title
-                    Screen.Social.route -> Screen.Social.title
-                    else -> Screen.Perfil.title
-                }
+                val handle = backStackEntry.arguments?.read { getStringOrNull("handle") } ?: return@pantalla
                 com.paragon.app.ui.perfil.PerfilUsuarioScreen(
                     handle = handle,
                     tokenStore = tokenStore,
                     database = database,
                     themeStore = themeStore,
-                    atras = atras,
-                    onBack = { navController.popBackStack() },
+                    atras = com.paragon.app.ui.common.LocalAtras.current ?: Screen.Perfil.title,
+                    onBack = volver,
                     onComparar = { h -> navController.navigate(Screen.Compare.routeFor(h)) },
                 )
             }
 
             // Sesiones de trofeos online (lista y ficha) — ver ui/sesiones.
-            composable(Screen.Sessions.route) {
+            pantalla(navController, Screen.Sessions.route) {
                 com.paragon.app.ui.sesiones.SesionesScreen(
                     tokenStore = tokenStore,
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                     onAbrir = { id -> navController.navigate(Screen.SessionDetail.routeFor(id)) },
                 )
             }
-            composable(
-                route = Screen.OrganizarSesion.route,
-                arguments = listOf(
+            pantalla(
+                navController,
+                ruta = Screen.OrganizarSesion.route,
+                argumentos = listOf(
                     navArgument("juego") { nullable = true; defaultValue = null },
                     navArgument("trofeo") { nullable = true; defaultValue = null },
                 ),
             ) { entrada ->
                 com.paragon.app.ui.sesiones.SesionesScreen(
                     tokenStore = tokenStore,
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                     onAbrir = { id -> navController.navigate(Screen.SessionDetail.routeFor(id)) },
                     organizarJuego = entrada.arguments?.read { getStringOrNull("juego") },
                     organizarTrofeo = entrada.arguments?.read { getStringOrNull("trofeo") },
                 )
             }
-            composable(
-                route = Screen.SessionDetail.route,
-                arguments = listOf(navArgument("sesionId") { type = NavType.StringType }),
+            pantalla(
+                navController,
+                ruta = Screen.SessionDetail.route,
+                argumentos = listOf(navArgument("sesionId") { type = NavType.StringType }),
             ) { backStackEntry ->
-                val sesionId = backStackEntry.arguments?.read { getStringOrNull("sesionId") } ?: return@composable
+                val sesionId = backStackEntry.arguments?.read { getStringOrNull("sesionId") } ?: return@pantalla
                 com.paragon.app.ui.sesiones.SesionDetalleScreen(
                     tokenStore = tokenStore,
                     sesionId = sesionId,
-                    onBack = { navController.popBackStack() },
+                    onBack = volver,
                     onAbrirTrofeo = { g, t -> navController.navigate(Screen.GameDetail.routeFor(g, t)) },
                 )
             }
@@ -605,8 +637,8 @@ fun MainScreen(
                     de = backStackEntry.arguments?.read { getStringOrNull("de") },
                     tokenStore = tokenStore,
                     handle = profile.handle,
-                    onBack = { navController.popBackStack() },
-                    onModoEnfoque = { navController.navigate(Screen.Focus.route) },
+                    onBack = volver,
+                    onModoEnfoque = { navController.navigate(Screen.Focus.routeFor(gameId)) },
                     sharedTransitionScope = this@SharedTransitionLayout,
                     animatedVisibilityScope = this,
                 )
@@ -616,7 +648,12 @@ fun MainScreen(
         }
         }
         }
-        if (!anchoAmplio) {
+        androidx.compose.animation.AnimatedVisibility(
+            visible = !anchoAmplio && !sinBarra,
+            enter = fadeIn(tween(180)) + androidx.compose.animation.slideInVertically(tween(240)) { it / 2 },
+            exit = fadeOut(tween(120)),
+            modifier = Modifier.align(Alignment.BottomCenter),
+        ) {
             BarraInferior(
                 items = items,
                 estaEn = { estaEn(it) },
@@ -624,73 +661,40 @@ fun MainScreen(
                 inicial = profile.name.take(1),
                 hazeState = hazeState,
                 onClick = { irA(it) },
-                modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
         }
     }
 
+    // Volver con el gesto desde la primera: sin esto se vería el fondo vacío antes de salir.
+    if (navBackStackEntryActual != null && enLaPrimera()) com.paragon.app.ui.common.ManejadorAtras(volver)
+
+    // Encima de todo, también de la barra de pestañas.
+    celebrando?.let { p ->
+        com.paragon.app.ui.vitrina.CelebracionPlatino(
+            platino = p,
+            onCompartir = { compartiendo = p },
+            onVitrina = {
+                cerrarCelebracion()
+                navController.navigate(Screen.Vitrina.routeFor(p.gameId))
+            },
+            onCerrar = { cerrarCelebracion() },
+        )
+    }
+    compartiendo?.let { p ->
+        com.paragon.app.ui.share.ShareTrophyDialog(
+            coverUrl = p.coverUrl ?: "",
+            gameTitle = p.titulo,
+            handle = profile.handle,
+            earnedTrophies = p.conseguidos,
+            totalTrophies = p.totales,
+            onDismiss = { compartiendo = null },
+        )
+    }
+
     if (showRachaSheet) {
         RachaSheet(tokenStore = tokenStore, onDismiss = { showRachaSheet = false })
     }
-    }
-}
-
-/**
- * Marca de Paragon para la cabecera — antes era una `P` dentro de un
- * cuadrado (y antes de eso, solo texto plano), que no dice nada de la app
- * por sí sola. Reutiliza el MISMO símbolo (`ParagonMark`: gema facetada +
- * flecha ascendente) que la pantalla de login, en miniatura — marca
- * consistente en toda la app, un solo sitio donde vive el dibujo.
- */
-@Composable
-private fun ParagonWordmark() {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        com.paragon.app.ui.common.ParagonMark(modifier = Modifier.size(22.dp))
-        Text(
-            text = "PARAGON",
-            color = Foreground,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 2.sp,
-            modifier = Modifier.padding(start = 9.dp),
-        )
-    }
-}
-
-/**
- * Racha diaria estilo Duolingo (idea #7 del brainstorm de v1.0) — dato ya
- * existía en `GET /api/mobile/stats` (`RachasCard` en `StatsScreen.kt`),
- * pero enterrado en una pestaña que casi nadie abre a diario. Este chip la
- * saca a la cabecera, visible en las 5 pestañas de la barra inferior, para
- * que el usuario la vea cada vez que abre la app. Toca para ir a
- * Estadísticas, donde ya está el desglose completo (mejor racha, días
- * activos).
- */
-@Composable
-private fun StreakChip(racha: RachaGlobal, onClick: () -> Unit) {
-    val viva = racha.actual > 0
-    Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(radio(14)))
-            .clickable { onClick() }
-            .background(if (viva) Gold.copy(alpha = 0.14f) else Color.Transparent)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = Icons.Default.Whatshot,
-            contentDescription = if (viva) Textos.t(T.main_racha, racha.actual) else Textos.t(T.main_sin_racha),
-            tint = if (viva) Gold else Muted,
-            modifier = Modifier.size(20.dp),
-        )
-        Text(
-            text = racha.actual.toString(),
-            color = if (viva) Gold else Muted,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(start = 4.dp),
-        )
     }
 }
 
@@ -759,16 +763,18 @@ private fun BarraInferior(
                     Box(
                         Modifier.weight(1f).fillMaxHeight()
                             .clip(forma)
+                            .semantics { selected = esActiva; role = androidx.compose.ui.semantics.Role.Tab }
                             .clickable(
                                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                                 indication = null,
                             ) { onClick(item) },
                         contentAlignment = Alignment.Center,
                     ) {
-                        if (item is BottomNavItem.Perfil) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (item is BottomNavItem.Tu) {
                             // Tu foto, como en Instagram; con anillo del acento si es la pestaña activa.
                             Box(
-                                Modifier.size(30.dp).clip(CircleShape)
+                                Modifier.size(26.dp).clip(CircleShape)
                                     .border(if (esActiva) 2.dp else 1.dp, if (esActiva) Accent else Border, CircleShape)
                                     .padding(if (esActiva) 3.dp else 1.dp).clip(CircleShape).background(com.paragon.app.ui.theme.AccentSoft),
                                 contentAlignment = Alignment.Center,
@@ -777,7 +783,7 @@ private fun BarraInferior(
                                 com.paragon.app.ui.common.urlImagenSegura(foto)?.let { url ->
                                     coil3.compose.AsyncImage(
                                         model = url,
-                                        contentDescription = item.screen.title,
+                                        contentDescription = null,
                                         contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                                         modifier = Modifier.fillMaxSize(),
                                     )
@@ -786,10 +792,21 @@ private fun BarraInferior(
                         } else {
                             Icon(
                                 if (esActiva) item.icon else item.iconoInactivo,
-                                contentDescription = item.screen.title,
+                                contentDescription = null,
                                 tint = if (esActiva) Foreground else Foreground.copy(alpha = 0.72f),
-                                modifier = Modifier.size(28.dp),
+                                modifier = Modifier.size(26.dp),
                             )
+                        }
+                        // Con nombre (22 dic 2026): solo con el icono, «Club» y «Juegos» había que adivinarlos.
+                        Text(
+                            item.screen.title,
+                            color = if (esActiva) Foreground else Foreground.copy(alpha = 0.72f),
+                            fontSize = 12.sp,
+                            lineHeight = 14.sp,
+                            fontWeight = if (esActiva) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1,
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
                         }
                     }
                 }
@@ -799,6 +816,14 @@ private fun BarraInferior(
 }
 
 /** Las raíces de la barra de abajo: entre ellas se cambia con fundido, no empujando. */
-private fun esPestana(ruta: String?): Boolean = ruta in setOf(
-    Screen.Dashboard.route, Screen.Library.route, Screen.Feed.route, Screen.Social.route, Screen.Perfil.route,
-)
+private fun esPestana(ruta: String?): Boolean = pestana(ruta) != null
+
+/** La pestaña de una ruta, con o sin argumentos («club?seccion=LIGAS» también es Club). */
+private fun pestana(ruta: String?): Screen? {
+    val base = ruta?.substringBefore('?') ?: return null
+    return listOf(Screen.Dashboard, Screen.Library, Screen.Club, Screen.Perfil).firstOrNull { it.route.substringBefore('?') == base }
+}
+
+/** "‹ De dónde vienes": el nombre de la pestaña que hay debajo; «Volver» si es otra pantalla. */
+private fun atras(nav: androidx.navigation.NavController): String =
+    pestana(nav.previousBackStackEntry?.destination?.route)?.title ?: Textos.t(T.comun_volver)

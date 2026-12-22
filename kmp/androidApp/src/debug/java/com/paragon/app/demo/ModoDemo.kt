@@ -19,12 +19,14 @@ import java.io.File
  *
  * Se enciende creando un archivo vacío en los datos de la app:
  *   adb shell run-as com.paragon.app touch files/modo_demo
+ * (files/demo_celebracion además abre la celebración de un platino)
  * y se apaga borrándolo (y "Cerrar sesión" en Ajustes).
  */
 object ModoDemo {
     @JvmStatic
     fun instalar(context: Context) {
         if (!File(context.filesDir, "modo_demo").exists()) return
+        DatosDemo.celebrar = File(context.filesDir, "demo_celebracion").exists()
         val tokens = TokenStore(context)
         if (tokens.token == null) tokens.token = "demo"
         ApiAndroid.interceptorDemo = Interceptor { chain ->

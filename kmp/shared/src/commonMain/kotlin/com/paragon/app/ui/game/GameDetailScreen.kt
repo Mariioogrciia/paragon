@@ -21,6 +21,10 @@ import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -142,7 +146,7 @@ fun GameDetailScreen(
     }
 
     when (val current = result) {
-        null -> com.paragon.app.ui.common.EsqueletoFicha(Modifier.fillMaxSize().background(Background))
+        null -> com.paragon.app.ui.common.EsqueletoFicha(Modifier.fillMaxSize().background(Background).statusBarsPadding())
         is GameDetailResult.Error -> Box(
             modifier = Modifier.fillMaxSize().background(Background).padding(24.dp),
             contentAlignment = Alignment.Center,
@@ -600,6 +604,7 @@ private fun GameDetailContent(
         Spacer(Modifier.width(8.dp))
         Text(Textos.t(T.nav_enfoque), fontSize = 15.sp, fontWeight = FontWeight.Bold)
     }
+    if (cabeceraCompacta) Box(Modifier.fillMaxWidth().background(Background.copy(alpha = 0.92f)).statusBarsPadding())
     // Volver siempre a mano (diseño v2): fijo arriba aunque se baje por la ficha.
     CabeceraFicha(
         titulo = game.title,
@@ -607,7 +612,7 @@ private fun GameDetailContent(
         estado = hazeFicha,
         onBack = onBack,
         onTitulo = { coroutineScope.launch { listState.animateScrollToItem(0) } },
-        modifier = Modifier.align(Alignment.TopStart),
+        modifier = Modifier.align(Alignment.TopStart).statusBarsPadding(),
     )
     }
 
@@ -687,7 +692,7 @@ private fun GameDetailHero(
     Column {
         // clipToBounds: con el efecto parallax la carátula bajaba por debajo
         // de la cabecera y se veía detrás de las cifras (captura del 6 oct).
-        Box(modifier = Modifier.fillMaxWidth().height(ALTO_PORTADA).clipToBounds()) {
+        Box(modifier = Modifier.fillMaxWidth().height(ALTO_PORTADA + altoBarraEstado()).clipToBounds()) {
             val coverModifier = Modifier.fillMaxSize().graphicsLayer { translationY = scrollOffset * 0.4f }.let { base ->
                 if (sharedTransitionScope != null && animatedVisibilityScope != null) {
                     with(sharedTransitionScope) {
@@ -1518,6 +1523,10 @@ private fun CabeceraGrupoTrofeos(nombre: String, conseguidos: Int, total: Int, e
 
 /** Alto de la portada de la ficha; la cabecera fina sale al pasarla. */
 private val ALTO_PORTADA = 300.dp
+
+/** La portada llega hasta arriba del todo (22 dic 2026): crece lo que ocupa la barra de estado. */
+@Composable
+private fun altoBarraEstado() = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
 /**
  * Botón de volver de cristal sobre la portada que, al bajar por la ficha,

@@ -142,7 +142,7 @@ fun RitmoScreen(tokenStore: TokenStore, onBack: () -> Unit, onAbrirTrofeo: (game
     }
 
     Column(Modifier.fillMaxSize().background(Background)) {
-        com.paragon.app.ui.common.CabeceraNativa(titulo = Textos.t(T.ritmo_titulo), atras = Textos.t(T.nav_perfil), onBack = onBack)
+        com.paragon.app.ui.common.CabeceraNativa(titulo = Textos.t(T.ritmo_titulo), onBack = onBack)
         val actual = mes
         if (actual != null) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {

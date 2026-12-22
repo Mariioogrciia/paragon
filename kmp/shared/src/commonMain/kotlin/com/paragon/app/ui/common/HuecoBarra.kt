@@ -16,3 +16,6 @@ val LocalHuecoBarra = compositionLocalOf { 0.dp }
 
 @Composable
 fun huecoBarra(): Dp = LocalHuecoBarra.current
+
+/** El nombre de la pantalla de debajo, para el «‹ Volver» de `CabeceraNativa`. Lo da MainScreen. */
+val LocalAtras = compositionLocalOf<String?> { null }

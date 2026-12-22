@@ -73,7 +73,6 @@ fun StatsScreen(tokenStore: TokenStore, handle: String = "", database: com.parag
     Column(modifier = Modifier.fillMaxSize().background(Background)) {
         com.paragon.app.ui.common.CabeceraNativa(
             titulo = Textos.t(T.stats_titulo),
-            atras = Textos.t(T.nav_perfil),
             onBack = onBack,
             compacta = lista.recogida(),
         ) {

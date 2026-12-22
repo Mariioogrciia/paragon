@@ -50,12 +50,15 @@ adb shell am start -n "$ACT" >/dev/null; sleep 15
 pantalla 01-panel /panel 2
 
 pantalla 02-biblioteca /biblioteca 2
-pantalla 03-comunidad /feed 1
-pantalla 04-ligas /ligas 1
-tocar "Mes de|Month of|Evento del mes"; foto 04-ligas-evento; atras
-tocar "Mis ligas|My leagues"; foto 04-ligas-mis-ligas
-tocar "Amigos|Friends"; foto 04-ligas-amigos
-tocar "Clan"; foto 04-ligas-clan
+pantalla 02-juegos-descubrir /descubrir 2
+pantalla 02-juegos-noticias /noticias 1
+pantalla 02-juegos-esports /esports
+pantalla 03-club-muro /feed 1
+pantalla 04-club-ligas /ligas 1
+tocar "Mes de|Month of|Evento del mes"; foto 04-club-ligas-evento; atras
+tocar "Mis ligas|My leagues"; foto 04-club-mis-ligas
+pantalla 04-club-amigos /amigos
+pantalla 04-club-clan /clanes
 pantalla 05-perfil /perfil 1
 pantalla 06-perfil-otra-persona /u/nerea 3
 pantalla 07-perfil-propio /u/lagrena 1
@@ -65,6 +68,7 @@ pantalla 09-ficha-platinada /juego/steam-1145360 2
 pantalla 10-estadisticas /estadisticas 4
 pantalla 11-ritmo /ritmo 2
 pantalla 12-enfoque /enfoque 1
+pantalla 12-vitrina /vitrina
 pantalla 13-atascados /atascados
 pantalla 14-carpetas /carpetas
 pantalla 15-ofertas /ofertas 1
@@ -86,8 +90,14 @@ pantalla 30-oscuro-panel /panel 1
 pantalla 31-oscuro-ficha /juego/psn-elden 2
 pantalla 32-oscuro-perfil /u/nerea 1
 pantalla 33-oscuro-ligas /ligas
+pantalla 33-oscuro-descubrir /descubrir
 pantalla 34-oscuro-estadisticas /estadisticas 2
 pantalla 35-oscuro-avisos /avisos
 pantalla 36-oscuro-ajustes /ajustes 1
 pantalla 37-oscuro-biblioteca /biblioteca
+
+# La celebración de un platino sale al abrir la app.
+adb shell run-as $PAQ touch files/demo_celebracion
+adb shell am force-stop $PAQ; adb shell am start -n "$ACT" >/dev/null; foto 40-celebracion 12
+adb shell run-as $PAQ rm files/demo_celebracion
 ls -1 "$SALIDA" | wc -l

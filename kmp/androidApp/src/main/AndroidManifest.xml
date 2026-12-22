@@ -235,4 +235,7 @@
          poder mostrar CUALQUIER notificación, incluidas las push — ver la
          petición en ComposeMainActivity.kt. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- La vibración de la celebración de un platino (util/HapticosAndroid.kt).
+         Sin diálogo: es un permiso normal. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 </manifest>

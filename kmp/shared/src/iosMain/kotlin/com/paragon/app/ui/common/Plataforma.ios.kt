@@ -18,3 +18,7 @@ actual fun ImageRequest.Builder.conPixelesLegibles(): ImageRequest.Builder = thi
 @Suppress("DEPRECATION")
 @Composable
 actual fun ManejadorAtras(onBack: () -> Unit) = BackHandler(onBack = onBack)
+
+/** En iPhone el color de la barra de estado lo pone Swift con `preferredColorScheme`. */
+@Composable
+actual fun IconosDeSistemaClaros() {}

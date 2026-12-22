@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
@@ -27,7 +25,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.rememberPagerState
+import com.paragon.app.data.GameDetailRepository
+import com.paragon.app.data.GameDetailResult
+import com.paragon.app.data.pendientesEnOrden
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -35,9 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,27 +53,22 @@ import com.paragon.app.data.CompareSide
 import com.paragon.app.data.MilestoneRepository
 import com.paragon.app.data.MilestoneResult
 import com.paragon.app.data.PanelRepository
-import com.paragon.app.data.TrophyCounts
-import com.paragon.app.data.UserProfile
 import com.paragon.app.data.auth.TokenStore
 import com.paragon.app.ui.navigation.Screen
 import com.paragon.app.ui.theme.*
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import coil3.compose.AsyncImage
 import com.paragon.app.data.theme.ThemeStore
 import com.paragon.shared.i18n.T
 import com.paragon.shared.i18n.Textos
 
-import com.paragon.app.ui.theme.Surface2
 import com.paragon.app.ui.theme.Surface
 import com.paragon.app.ui.theme.Foreground
 
 /**
- * `userProfile`/`globalStats` ya son reales (bajan desde AppRoot vía
- * MainScreen — /api/mobile/panel, incluido el desglose por metal
- * oro/plata/bronce). "A un paso del platino"/"recientes" ya son reales
- * también (/api/mobile/panel/highlights, mismo cálculo que la portada web).
+ * Pestaña Hoy (22 dic 2026, docs/PLAN-VITRINA.md): la Vitrina de tus cazas a
+ * pantalla completa y, debajo, lo demás del día. Las cifras del perfil, que
+ * antes iban aquí arriba, están en la pestaña Tú.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
@@ -81,12 +76,10 @@ fun PanelScreen(
     navController: NavController,
     tokenStore: TokenStore,
     themeStore: ThemeStore,
-    userProfile: UserProfile,
     globalStats: GlobalStats,
     fromCache: Boolean = false,
     racha: com.paragon.app.data.RachaGlobal = com.paragon.app.data.RachaGlobal(0, 0),
     onRacha: () -> Unit = {},
-    onPerfil: () -> Unit = {},
     onBiblioteca: () -> Unit = {},
     onAvisos: () -> Unit = {},
     sharedTransitionScope: androidx.compose.animation.SharedTransitionScope? = null,
@@ -137,16 +130,10 @@ fun PanelScreen(
     // lo posee quien llama, y `PullToRefreshBox` maneja el nestedScroll
     // solo, sin `Modifier.nestedScroll(state.nestedScrollConnection)`.
     var isRefreshing by remember { mutableStateOf(false) }
-    var showConfetti by remember { mutableStateOf(false) }
-
-    LaunchedEffect(showConfetti) {
-        if (showConfetti) {
-            // En iPhone, la vibración de platino de Core Haptics (HapticosIOS.swift).
-            com.paragon.shared.hapticos.trofeo("platino")
-            kotlinx.coroutines.delay(2300)
-            showConfetti = false
-        }
-    }
+    var eligiendo by remember { mutableStateOf(false) }
+    val fichas = remember(tokenStore, db) { GameDetailRepository(tokenStore, db.gameDetailDao(), db.libraryDao()) }
+    // El trofeo que toca en cada caza; se pide al llegar a ella y se guarda.
+    val trofeosAhora = remember { mutableStateMapOf<String, TrofeoAhora?>() }
 
     LaunchedEffect(retryCounter.value) {
         if (highlights == null) isInitialLoading = true
@@ -168,7 +155,37 @@ fun PanelScreen(
         isRefreshing = false
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    val ok = highlights as? HighlightsResult.Ok
+    val idsCazas = ok?.cazas.orEmpty().map { it.id }.toSet()
+    // Un juego anclado ya platinado (solo le faltan DLC) o al 100 % sin
+    // platino (30 nov 2026, como la web) no es "siguiente platino".
+    val cercano = ok?.nearPlatinum.orEmpty().firstOrNull { !it.terminado && it.id !in idsCazas }
+    val objetivo = pinnedGame?.toGameProgress()?.takeIf { !it.terminado } ?: cercano
+    // La Vitrina: tus cazas, o el juego que tienes más cerca si no has elegido ninguna.
+    val enVitrina = when {
+        ok == null -> emptyList()
+        ok.cazas.isNotEmpty() -> ok.cazas.map { CazaVitrina(it.id, it.title, it.coverUrl, it.percent, it.faltan, it.tienePlatino) }
+        else -> listOfNotNull(objetivo?.let {
+            CazaVitrina(it.id, it.title, it.coverUrl, it.percent, (it.totalTrophies - it.earnedTrophies).coerceAtLeast(0), tienePlatino = true)
+        })
+    }
+    val pagina = rememberPagerState { enVitrina.size }
+    val cazaALaVista = enVitrina.getOrNull(pagina.settledPage)?.id
+    LaunchedEffect(cazaALaVista, highlights) {
+        val id = cazaALaVista ?: return@LaunchedEffect
+        val ficha = (fichas.getGameDetail(id) as? GameDetailResult.Ok)?.detail
+        trofeosAhora[id] = ficha?.pendientesEnOrden()?.firstOrNull()?.let { TrofeoAhora(it.id, it.name, it.detail, it.iconUrl, it.rarityPercent) }
+            // Sin ficha (sin red y sin copia): lo que ya traía la portada.
+            ?: ok?.nextTrophies?.firstOrNull { it.gameId == id }?.let { TrofeoAhora(it.trophyId, it.trophyName, it.detail, it.iconUrl, it.rarityPercent) }
+    }
+    val lista = rememberLazyListState()
+
+    // Al bajar, el texto no puede quedar debajo de la hora: franja del color de fondo.
+    val bajado by remember { androidx.compose.runtime.derivedStateOf { lista.firstVisibleItemIndex > 0 || lista.firstVisibleItemScrollOffset > 240 } }
+
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+    // Portada y «Ahora toca» caben enteros encima de la barra de pestañas.
+    val altoPortada = (maxHeight * 0.58f).coerceIn(340.dp, 620.dp)
     PullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = {
@@ -179,62 +196,70 @@ fun PanelScreen(
         modifier = Modifier.fillMaxSize(),
     ) {
         LazyColumn(
+            state = lista,
             modifier = Modifier
                 .fillMaxSize()
                 .background(Background),
             contentPadding = PaddingValues(bottom = 32.dp + com.paragon.app.ui.common.huecoBarra())
         ) {
+            item(key = "vitrina") {
+                Box {
+                    when {
+                        enVitrina.isNotEmpty() -> VitrinaCazas(
+                            cazas = enVitrina,
+                            elegidas = ok?.cazas.orEmpty().isNotEmpty(),
+                            pagina = pagina,
+                            trofeos = trofeosAhora,
+                            altoPortada = altoPortada,
+                            desplazado = { if (lista.firstVisibleItemIndex == 0) lista.firstVisibleItemScrollOffset.toFloat() else 0f },
+                            onAbrir = { id -> navController.navigate(Screen.GameDetail.routeFor(id)) },
+                            onCazar = { id -> navController.navigate(Screen.Focus.routeFor(id)) },
+                            onGuia = { id, trofeo -> navController.navigate(Screen.GameDetail.routeFor(id, trofeo)) },
+                            sharedTransitionScope = sharedTransitionScope,
+                            animatedVisibilityScope = animatedVisibilityScope,
+                        )
+                        ok == null && isInitialLoading -> com.paragon.app.ui.common.EsqueletoTarjetas(
+                            tarjetas = 1,
+                            alto = altoPortada,
+                            modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(top = 48.dp),
+                        )
+                        ok != null -> VitrinaVacia(altoPortada, onElegir = { eligiendo = true })
+                        else -> Spacer(Modifier.statusBarsPadding().height(72.dp))
+                    }
+                    BotonesVitrina(
+                        racha = racha.actual,
+                        noLeidos = avisosSinLeer,
+                        onRacha = onRacha,
+                        onElegir = { eligiendo = true },
+                        onAvisos = onAvisos,
+                    )
+                }
+            }
             item { Column {
-                // Rediseño del 5 oct 2026 (maqueta "1 · Inicio"): cabecera propia
-                // (la barra de arriba de la app no sale aquí), "Tu objetivo" con
-                // el siguiente trofeo, tres cifras y tu próxima sesión.
-                CabeceraInicio(userProfile, racha, onRacha = onRacha, onPerfil = onPerfil, noLeidos = avisosSinLeer, onAvisos = onAvisos)
                 if (fromCache) {
                     Text(
                         text = Textos.t(T.comun_sin_conexion_copia),
                         color = Muted,
-                        fontSize = 11.sp,
-                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
                     )
                 }
-                Spacer(modifier = Modifier.height(12.dp))
-                // Diseño v2 (5 oct 2026, maqueta "01 · Inicio"): tres cifras, "Sigue
-                // jugando" con carátulas grandes y "Para hoy" como lista agrupada.
-                CifrasInicio(
-                    nivel = userProfile.level,
-                    platinos = globalStats.platinums,
-                    trofeos = globalStats.trophies,
-                    onPlatinos = { showConfetti = true },
-                )
-                val ok = highlights as? HighlightsResult.Ok
-                // «Reanuda tus cazas» (12 nov 2026): lo que has elegido platinar, lo primero.
-                if (ok != null) {
-                    SeccionCazas(
-                        cazas = ok.cazas,
-                        onAbrir = { id -> navController.navigate(Screen.GameDetail.routeFor(id)) },
-                        onQuitar = { id -> ambitoPanel.launch { cambiarCaza(tokenStore, id, false) } },
-                        max = ok.maxCazas,
-                        cargarBiblioteca = {
-                            (libraryRepository.getLibrary() as? com.paragon.app.data.LibraryResult.Ok)?.games.orEmpty()
-                        },
-                        onCaza = { id, activa -> cambiarCaza(tokenStore, id, activa) },
-                        onCambiado = { ambitoPanel.launch { highlights = repository.getHighlights() } },
-                    )
+                (highlights as? HighlightsResult.Error)?.let { e ->
+                    Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(text = e.message, color = Muted, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { retryCounter.value += 1 }) {
+                            Text(Textos.t(T.comun_reintentar), color = Accent, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                        }
+                    }
                 }
-                // «Para hoy» va antes que «Sigue jugando» (auditoría del 13 dic
-                // 2026): era lo primero que se quedaba debajo de la barra de abajo.
-                val idsCazas = ok?.cazas.orEmpty().map { it.id }.toSet()
-                // El más cercano que no esté ya en «Reanuda tus cazas».
-                val cercano = ok?.nearPlatinum.orEmpty().firstOrNull { !it.terminado && it.id !in idsCazas }
-                // Un juego anclado ya platinado (solo le faltan DLC) o al 100 % sin
-                // platino (30 nov 2026, como la web) no es "siguiente platino".
-                val objetivo = pinnedGame?.toGameProgress()?.takeIf { !it.terminado } ?: cercano
-                val siguientes = ok?.nextTrophies.orEmpty()
+                // Lo que ya se ve en la Vitrina no se repite aquí debajo.
+                val idsVitrina = enVitrina.map { it.id }.toSet()
+                val siguientes = ok?.nextTrophies.orEmpty().filter { it.gameId !in idsVitrina }
                 val siguienteDelObjetivo = objetivo?.let { o -> siguientes.firstOrNull { it.gameId == o.id } }
                 val otrosSiguientes = siguientes.filter { it !== siguienteDelObjetivo }.take(2)
                 TituloSeccion(Textos.t(T.inicio_para_hoy))
                 val filas = mutableListOf<@Composable () -> Unit>()
-                objetivo?.let { o ->
+                objetivo?.takeIf { it.id !in idsVitrina }?.let { o ->
                     filas += {
                         val faltan = (o.totalTrophies - o.earnedTrophies).coerceAtLeast(0)
                         com.paragon.app.ui.common.FilaNativa(
@@ -291,7 +316,7 @@ fun PanelScreen(
                 // juego salía en «Reanuda tus cazas», «Sigue jugando» y «Siguiente
                 // platino», y en «Sigue jugando» aparecían juegos ya terminados.
                 val recientes = ok?.recent.orEmpty().filter {
-                    !it.terminado && it.percent < 100 && it.id !in idsCazas && it.id != objetivo?.id
+                    !it.terminado && it.percent < 100 && it.id !in idsVitrina && it.id != objetivo?.id
                 }
                 if (recientes.isNotEmpty()) {
                     TituloSeccion(Textos.t(T.inicio_sigue_jugando), Textos.t(T.inicio_ver_todo)) { onBiblioteca() }
@@ -308,8 +333,6 @@ fun PanelScreen(
                             )
                         }
                     }
-                } else if (highlights == null && isInitialLoading) {
-                    com.paragon.app.ui.common.EsqueletoTarjetas(tarjetas = 1, alto = 280.dp, modifier = Modifier.padding(top = 24.dp).fillMaxWidth().height(300.dp))
                 }
 
                 // Qué te puedes platinar: lo más cerca y lo que juegas ahora (8 nov 2026).
@@ -349,15 +372,6 @@ fun PanelScreen(
                         },
                     )
                 }
-                (highlights as? HighlightsResult.Error)?.let { e ->
-                    Row(Modifier.padding(horizontal = 24.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(text = e.message, color = Muted, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                        TextButton(onClick = { retryCounter.value += 1 }) {
-                            Text(Textos.t(T.comun_reintentar), color = Accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                        }
-                    }
-                }
-
                 // Últimos trofeos — los más recientes de toda la biblioteca,
                 // como en el perfil web (RecentTrophies.tsx).
                 val ultimos = ok?.latestTrophies.orEmpty()
@@ -396,9 +410,21 @@ fun PanelScreen(
             } }
         }
     }
+    if (bajado) Box(Modifier.fillMaxWidth().background(Background.copy(alpha = 0.92f)).statusBarsPadding())
 
-        if (showConfetti) {
-            ConfettiOverlay(modifier = Modifier.fillMaxSize())
+        if (eligiendo) {
+            ElegirCazasSheet(
+                elegidasIniciales = idsCazas,
+                max = ok?.maxCazas ?: 8,
+                cargarBiblioteca = {
+                    (libraryRepository.getLibrary() as? com.paragon.app.data.LibraryResult.Ok)?.games.orEmpty()
+                },
+                onCaza = { id, activa -> cambiarCaza(tokenStore, id, activa) },
+                onCerrar = {
+                    eligiendo = false
+                    ambitoPanel.launch { highlights = repository.getHighlights() }
+                },
+            )
         }
     }
 }
@@ -548,7 +574,7 @@ fun RivalBanner(rival: CompareSide, me: CompareSide, onClick: () -> Unit) {
 }
 
 /** Añadir o quitar un juego de «Mis cazas» (12 nov 2026). `false` si no se pudo (sin red, o ya hay el máximo). */
-private suspend fun cambiarCaza(tokenStore: com.paragon.app.data.auth.TokenStore, id: String, activa: Boolean): Boolean =
+internal suspend fun cambiarCaza(tokenStore: com.paragon.app.data.auth.TokenStore, id: String, activa: Boolean): Boolean =
     try {
         com.paragon.app.data.network.ApiClient.retiradosApi(tokenStore)
             .cambiar(com.paragon.shared.red.CambiarRetiradoRequest("caza", id, activa)).ok

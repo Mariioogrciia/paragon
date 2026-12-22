@@ -109,7 +109,7 @@ fun SettingsScreen(
     Scaffold(
         containerColor = Background,
         topBar = {
-            com.paragon.app.ui.common.CabeceraNativa(titulo = Textos.t(T.nav_ajustes), atras = Textos.t(T.nav_perfil), onBack = onBack, modifier = Modifier.padding(bottom = 8.dp), compacta = desplazamiento.recogida())
+            com.paragon.app.ui.common.CabeceraNativa(titulo = Textos.t(T.nav_ajustes), onBack = onBack, modifier = Modifier.padding(bottom = 8.dp), compacta = desplazamiento.recogida())
         }
     ) { paddingValues ->
         Column(

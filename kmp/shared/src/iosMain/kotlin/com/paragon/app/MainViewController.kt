@@ -2,6 +2,8 @@ package com.paragon.app
 
 import kotlinx.coroutines.CancellationException
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -35,6 +37,20 @@ import io.ktor.http.Url
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import platform.UIKit.UIViewController
+
+/** Coil en iOS: descarga por Ktor (Darwin) y fundido al aparecer, como en Android. */
+@androidx.compose.runtime.Composable
+internal fun CargadorDeImagenes() {
+    setSingletonImageLoaderFactory { contexto ->
+        ImageLoader.Builder(contexto)
+            .components {
+                add(com.paragon.app.ui.common.UrlImagenesMapper)
+                add(KtorNetworkFetcherFactory())
+            }
+            .crossfade(true)
+            .build()
+    }
+}
 
 /** El estado de la app de iOS que vive fuera de Compose (lo usa también Swift). */
 object AppIOS {
@@ -70,7 +86,7 @@ object AppIOS {
 
     /** Tocar una notificación (AppDelegate.swift): `url` es la ruta de la web del aviso. */
     fun abrirAviso(url: String) {
-        if (url.isNotBlank()) com.paragon.app.ui.navigation.EnlaceAviso.pendiente = url
+        if (url.isNotBlank()) Nativo.abrirRutaWeb(url)
     }
 
     private fun enviarTokenPush() {
@@ -113,7 +129,7 @@ object AppIOS {
         // Universal Links (5 nov 2026): un enlace de la web abre su pantalla,
         // igual que tocar un aviso (EnlaceAviso → rutaAppDeAviso).
         if (enlace.protocol.name == "https" && (enlace.host == "www.paragontrophies.com" || enlace.host == "paragontrophies.com")) {
-            com.paragon.app.ui.navigation.EnlaceAviso.pendiente = url
+            Nativo.abrirRutaWeb(url)
             return
         }
         if (enlace.protocol.name != "paragon" || enlace.host != "auth") return
@@ -127,7 +143,11 @@ object AppIOS {
     }
 }
 
-/** La app entera; la monta ContentView.swift (`MainViewControllerKt.MainViewController()`). */
+/**
+ * La puerta de la app: entrar, elegir nombre y vincular la primera cuenta. Con
+ * la sesión lista avisa a Swift (`Nativo.escucha`), que pone las pestañas.
+ * La monta ContentView.swift (`MainViewControllerKt.MainViewController()`).
+ */
 @Suppress("FunctionName", "unused")
 fun MainViewController(): UIViewController {
     AppIOS.configurar()
@@ -139,16 +159,7 @@ fun MainViewController(): UIViewController {
     lateinit var controller: UIViewController
 
     controller = ComposeUIViewController {
-        // Coil en iOS: descarga por Ktor (Darwin) y fundido al aparecer, como en Android.
-        setSingletonImageLoaderFactory { contexto ->
-            ImageLoader.Builder(contexto)
-                .components {
-                    add(com.paragon.app.ui.common.UrlImagenesMapper)
-                    add(KtorNetworkFetcherFactory())
-                }
-                .crossfade(true)
-                .build()
-        }
+        CargadorDeImagenes()
         val refresco = AppIOS.refresco
         ParagonTheme(themeStore = AppIOS.themeStore) {
             // Apariencia de la cuenta (la misma que en la web): al abrir y tras cada login.
@@ -183,7 +194,13 @@ fun MainViewController(): UIViewController {
                     
                     authSession?.start()
                 },
-                onLogout = { AppIOS.refresco++ },
+                onLogout = { Nativo.cerrarSesion() },
+                dentro = { sesion ->
+                    LaunchedEffect(sesion) { Nativo.entrar(sesion) }
+                    androidx.compose.foundation.layout.Box(
+                        androidx.compose.ui.Modifier.fillMaxSize().background(com.paragon.app.ui.theme.Background),
+                    )
+                },
             )
         }
     }

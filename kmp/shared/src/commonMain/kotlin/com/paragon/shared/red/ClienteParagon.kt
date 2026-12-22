@@ -113,6 +113,7 @@ class ClienteParagon(
     val clans by lazy { ClansApi(this) }
     val collections by lazy { CollectionsApi(this) }
     val compare by lazy { CompareApi(this) }
+    val descubrir by lazy { DescubrirApi(this) }
     val diet by lazy { DietApi(this) }
     val feed by lazy { FeedApi(this) }
     val games by lazy { GamesApi(this) }

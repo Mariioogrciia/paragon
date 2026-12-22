@@ -6,6 +6,9 @@ package com.paragon.app.demo
  * Steam para que las tarjetas se vean como en uso de verdad.
  */
 object DatosDemo {
+    /** Ver la celebración de un platino al abrir (ModoDemo.kt lo enciende). */
+    var celebrar = false
+
     private fun portada(appId: Int) = "https://cdn.cloudflare.steamstatic.com/steam/apps/$appId/library_600x900.jpg"
 
     private data class J(val id: String, val plat: String, val titulo: String, val app: Int, val pct: Int, val def: Int, val gan: Int, val horas: Int?)
@@ -91,10 +94,30 @@ object DatosDemo {
 
     private const val RETIRADOS = """{"consolas":[{"dispositivo":"PS5","juegos":64,"retirado":false},{"dispositivo":"PS4","juegos":118,"retirado":false},{"dispositivo":"PC","juegos":40,"retirado":false},{"dispositivo":"PS3","juegos":22,"retirado":true},{"dispositivo":"PSVITA","juegos":9,"retirado":false}],"juegos":[{"id":"epic-cyber","titulo":"Cyberpunk 2077","iconUrl":null}]}"""
 
+    /** Juegos de Descubrir: `extra` son los campos propios de cada lista. */
+    private fun descubrir(id: Int, titulo: String, app: Int, fecha: String? = null, precision: String = "tbd", extra: String = "") =
+        """{"igdbId":$id,"title":"$titulo","coverUrl":"${portada(app)}","genres":["Aventura","RPG"],"platforms":["PS5","PC","Xbox Series X|S"],"releaseDate":${fecha?.let { "\"$it\"" } ?: "null"},"releasePrecision":"$precision"$extra}"""
+
+    private fun descubrirTodo(): String {
+        val destacados = listOf(descubrir(1, "Clair Obscur: Expedition 33", 1903340, "2026-12-04T00:00:00.000Z", "day"), descubrir(2, "Hollow Knight: Silksong", 1030300, "2026-11-20T00:00:00.000Z", "day"), descubrir(3, "Kingdom Come: Deliverance II", 1771300, "2026-12-11T00:00:00.000Z", "day"))
+        val tendencias = juegos.take(6).mapIndexed { i, j -> descubrir(10 + i, j.titulo, j.app, extra = ""","jugadores":${14 - i * 2 - i / 5 * 3}""") }
+        val lanzamientos = listOf(descubrir(20, "Death Stranding 2", 1850570, "2027-01-15T00:00:00.000Z", "day"), descubrir(21, "Hades II", 1145350, "2027-02-01T00:00:00.000Z", "month"), descubrir(22, "Black Myth: Wukong", 2358720, "2027-04-01T00:00:00.000Z", "quarter"), descubrir(23, "Palworld", 1623730, "2027-01-01T00:00:00.000Z", "year"), descubrir(24, "Lies of P", 1627720))
+        val joyas = juegos.drop(3).take(5).mapIndexed { i, j -> descubrir(30 + i, j.titulo, j.app, extra = ""","nota":${4.9 - i * 0.1}""") }
+        return """{"destacados":[${destacados.joinToString(",")}],"tendencias":[${tendencias.joinToString(",")}],"lanzamientos":[${lanzamientos.joinToString(",")}],"joyas":[${joyas.joinToString(",")}],"deseados":[21]}"""
+    }
+
+    private fun noticia(id: Int, titulo: String, app: Int?, dia: Int, juego: String? = null) =
+        """{"id":"n$id","title":"$titulo","url":"https://www.eurogamer.es/ejemplo-$id","fecha":"2026-12-${dia.toString().padStart(2, '0')}T10:30:00.000Z","resumen":"Texto de ejemplo: aquí va la entradilla de la noticia, con lo justo para saber si te interesa abrirla.","imagen":${app?.let { "\"https://cdn.cloudflare.steamstatic.com/steam/apps/$it/header.jpg\"" } ?: "null"},"juego":${juego?.let { "\"$it\"" } ?: "null"}}"""
+
+    private fun partido(id: Int, juego: String, liga: String, a: String, b: String, pa: Int, pb: Int, fecha: String, directo: Boolean = false) =
+        """{"id":"$id","juego":"$juego","liga":"$liga","torneo":null,"fecha":"$fecha","formato":"BO3","directo":${if (directo) "\"https://www.twitch.tv/valorant\"" else "null"},"local":{"nombre":"$a","siglas":null,"escudo":null,"puntos":$pa},"visitante":{"nombre":"$b","siglas":null,"escudo":null,"puntos":$pb}}"""
+
     fun respuesta(metodo: String, ruta: String): String? {
         if (metodo != "GET") return when {
             ruta.endsWith("/react") -> """{"reacted":true}"""
             ruta.endsWith("/view") -> """{"isNew":false}"""
+            ruta == "api/mobile/platino-por-compartir" -> """{"success":true}"""
+            ruta == "api/mobile/wishlist" -> """{"success":true}"""
             ruta.endsWith("/pin") -> """{"pinned":true}"""
             ruta.endsWith("/reserve") -> """{"reservado":true}"""
             ruta.endsWith("/resync") -> """{"nuevos":0}"""
@@ -136,6 +159,15 @@ object DatosDemo {
                     "\"platinables\":" + platinablesDemo() + "," +
                     "\"cazas\":" + cazasDemo() + ",\"maxCazas\":8," +
                     "\"latestTrophies\":[" + trofeos.take(5).mapIndexed { i, (n, g, r) -> """{"gameId":"${juegos[i].id}","gameTitle":"${juegos[i].titulo}","gameIconUrl":"${portada(juegos[i].app)}","trophyId":"t$i","trophyName":"$n","iconUrl":null,"grade":"$g","earnedAt":"2026-10-0${5 - i}T20:00:00.000Z","rarityPercent":$r}""" }.joinToString(",") + "]}"
+            ruta == "api/mobile/descubrir" -> descubrirTodo()
+            ruta.startsWith("api/mobile/descubrir/") ->
+                """{"juego":${descubrir(1, "Clair Obscur: Expedition 33", 1903340, "2026-12-04T00:00:00.000Z", "day", ""","pegi":"18","resumen":"Texto de ejemplo: guía a los miembros de la Expedición 33 en su misión para destruir a la Peintresse y que no vuelva a pintar la muerte.","developer":"Sandfall Interactive","publisher":"Kepler Interactive"""")}}"""
+            ruta == "api/mobile/noticias" -> """{"propias":[${noticia(1, "Elden Ring recibe un parche con cambios en los jefes finales", 1245620, 21, "Elden Ring")},${noticia(2, "Baldur's Gate 3 suma dos subclases nuevas", 1086940, 19, "Baldur's Gate 3")}],"ultimas":[${noticia(3, "Los juegos más esperados del primer trimestre", 1903340, 22)},${noticia(4, "Hades II sale de acceso anticipado", 1145350, 21)},${noticia(5, "Una noticia sin imagen para ver cómo queda", null, 20)},${noticia(6, "Palworld anuncia su mayor actualización", 1623730, 18)}]}"""
+            ruta == "api/mobile/esports" -> """{"directo":[${partido(1, "VALORANT", "VCT EMEA", "KOI", "Fnatic", 1, 0, "2026-12-22T18:00:00.000Z", true)}],"proximos":[${partido(2, "League of Legends", "LEC", "G2 Esports", "Movistar KOI", 0, 0, "2026-12-23T17:00:00.000Z")},${partido(3, "Counter-Strike", "ESL Pro League", "Natus Vincere", "FaZe Clan", 0, 0, "2026-12-23T20:30:00.000Z")}],"resultados":[${partido(4, "VALORANT", "VCT EMEA", "Team Heretics", "Team Liquid", 2, 1, "2026-12-21T18:00:00.000Z")}]}"""
+            // El platino de esta semana: enciende la celebración al abrir la app
+            // si existe files/demo_celebracion (si no, taparía cada captura).
+            ruta == "api/mobile/platino-por-compartir" ->
+                if (celebrar) """{"pendiente":{"gameId":"steam-504230","titulo":"Celeste","coverUrl":"${portada(504230)}","earnedTotal":32,"definedTotal":32}}""" else """{"pendiente":null}"""
             ruta == "api/mobile/library" -> """{"games":[${juegos.mapIndexed { i, j -> biblioteca(j, i) }.joinToString(",")}]}"""
             ruta.startsWith("api/mobile/games/") && ruta.count { it == '/' } == 3 -> {
                 val j = juegos.firstOrNull { ruta.endsWith(it.id) } ?: juegos[0]

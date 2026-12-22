@@ -41,7 +41,8 @@ import com.paragon.shared.i18n.Textos
  * a la barra "PARAGON" de la web que salía encima de cada subpantalla y a las
  * flechas sueltas con títulos de distinto tamaño en cada sitio.
  *
- * `atras` es el nombre de la pantalla anterior ("Perfil", "Ajustes"...); sin
+ * `atras` es el nombre de la pantalla anterior ("Ajustes"...); si no se da,
+ * el de la pestaña desde la que se abrió (`LocalAtras`). Sin
  * `onBack` no hay fila de volver (pestañas principales).
  *
  * `compacta` (9 nov 2026, como el título grande de iOS): al bajar, el título
@@ -89,7 +90,7 @@ fun CabeceraNativa(
                         modifier = Modifier.size(32.dp),
                     )
                     Text(
-                        atras ?: Textos.t(T.comun_volver),
+                        atras ?: LocalAtras.current ?: Textos.t(T.comun_volver),
                         color = Accent,
                         fontSize = 17.sp,
                         maxLines = 1,

@@ -28,16 +28,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.CompareArrows
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.LocalOffer
 import androidx.compose.material.icons.filled.CenterFocusStrong
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.HorizontalDivider
@@ -74,20 +69,16 @@ import com.paragon.shared.i18n.T
 import com.paragon.shared.i18n.Textos
 
 /**
- * Pestaña "Perfil" (5 oct 2026, rediseño de la app): sustituye a "Más" y al
- * menú del avatar, que repetían lo mismo. Arriba tu tarjeta con las cifras;
- * debajo, en grupos al estilo iPhone, todo lo que es tuyo (Tu caza) y lo que
- * es con otros. Ajustes, arriba a la derecha. Solo colores del tema
- * (acento, superficie, bordes y radios de Apariencia), nada fijo.
- *
- * `modoZen` ("Ocultar funciones sociales"): sin el grupo "Con otros".
+ * Pestaña Tú (22 dic 2026, docs/PLAN-VITRINA.md): tu tarjeta con las cifras,
+ * la vitrina de platinos en 3D y, en grupos, tu progreso y lo que ayuda a
+ * cazar. Lo que es con otros está en Club; carpetas y ofertas, en Juegos.
+ * Ajustes, arriba a la derecha. Solo colores del tema, nada fijo.
  */
 @Composable
 fun PerfilScreen(
     profile: UserProfile,
     stats: GlobalStats,
     racha: RachaGlobal,
-    modoZen: Boolean,
     onNavigate: (String) -> Unit,
 ) {
     var verQr by remember { mutableStateOf(false) }
@@ -96,7 +87,7 @@ fun PerfilScreen(
         Modifier.fillMaxSize().background(Background).verticalScroll(rememberScrollState()).padding(bottom = 32.dp + com.paragon.app.ui.common.huecoBarra()),
     ) {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(Textos.t(T.nav_perfil), color = Foreground, fontSize = 32.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text(Textos.t(T.nav_tu), color = Foreground, fontSize = 32.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             // Tu código QR (diseño v2): quien lo escanee te envía la solicitud de amistad.
             IconButton(
                 onClick = { verQr = true },
@@ -144,19 +135,34 @@ fun PerfilScreen(
             }
         }
 
-        Grupo(Textos.t(T.perfil_tu_caza)) {
-            Fila(Icons.Default.AutoAwesome, Textos.t(T.asistente_titulo)) { onNavigate(Screen.Preguntar.route) }
+        EntradaVitrina(stats.platinums) { onNavigate(Screen.Vitrina.routeFor()) }
+
+        Grupo(Textos.t(T.tu_progreso)) {
             Fila(Icons.Default.BarChart, Textos.t(T.nav_estadisticas)) { onNavigate(Screen.Stats.route) }
-            Fila(Icons.Default.CalendarMonth, Textos.t(T.ritmo_titulo)) { onNavigate(Screen.Ritmo.route) }
-            Fila(Icons.Default.CenterFocusStrong, Textos.t(T.nav_enfoque)) { onNavigate(Screen.Focus.route) }
-            Fila(Icons.Default.Star, Textos.t(T.nav_atascados_menu)) { onNavigate(Screen.StuckTrophies.route) }
-            Fila(Icons.Default.Folder, Textos.t(T.nav_carpetas)) { onNavigate(Screen.Collections.route) }
-            Fila(Icons.Default.LocalOffer, Textos.t(T.ofertas_titulo), ultima = true) { onNavigate(Screen.PlatinosOferta.route) }
+            Fila(Icons.Default.CalendarMonth, Textos.t(T.ritmo_titulo), ultima = true) { onNavigate(Screen.Ritmo.route) }
         }
-        if (!modoZen) Grupo(Textos.t(T.perfil_con_otros)) {
-            Fila(Icons.Default.Groups, Textos.t(T.nav_sesiones)) { onNavigate(Screen.Sessions.route) }
-            Fila(Icons.AutoMirrored.Filled.CompareArrows, Textos.t(T.nav_comparar), ultima = true) { onNavigate("compare") }
+        Grupo(Textos.t(T.tu_herramientas)) {
+            Fila(Icons.Default.CenterFocusStrong, Textos.t(T.nav_enfoque)) { onNavigate(Screen.Focus.routeFor()) }
+            Fila(Icons.Default.AutoAwesome, Textos.t(T.asistente_titulo)) { onNavigate(Screen.Preguntar.route) }
+            Fila(Icons.Default.Star, Textos.t(T.nav_atascados_menu), ultima = true) { onNavigate(Screen.StuckTrophies.route) }
         }
+    }
+}
+
+/** La puerta a la vitrina 3D: el trofeo girando, no un icono más de la lista. */
+@Composable
+private fun EntradaVitrina(platinos: Int, onClick: () -> Unit) {
+    val forma = RoundedCornerShape(radio(24))
+    Row(
+        Modifier.padding(horizontal = 24.dp).fillMaxWidth().premiumClickable(onClick = onClick).clip(forma)
+            .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(AccentSoft, Surface))).padding(start = 20.dp, end = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).padding(vertical = 20.dp)) {
+            Text(Textos.t(T.vit_titulo), color = Foreground, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text("${cifra(platinos)} ${Textos.t(T.comun_platinos).lowercase()}", color = Muted, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp))
+        }
+        com.paragon.app.ui.vitrina.Trofeo3D(modifier = Modifier.size(104.dp), interactivo = false)
     }
 }
 

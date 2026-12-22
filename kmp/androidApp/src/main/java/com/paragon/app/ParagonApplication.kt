@@ -20,6 +20,7 @@ class ParagonApplication : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         Textos.init(this)
         com.paragon.app.data.network.ApiAndroid.init(this)
+        com.paragon.shared.configurarHapticos(com.paragon.app.util.HapticosAndroid(this))
         // Notificación fija de la sesión de Modo Enfoque (enfoque/NotificacionEnfoqueAndroid.kt).
         com.paragon.app.enfoque.NotificacionEnfoqueAndroid.instalar(this)
         // Modo demo (solo existe en la compilación de depuración, ver

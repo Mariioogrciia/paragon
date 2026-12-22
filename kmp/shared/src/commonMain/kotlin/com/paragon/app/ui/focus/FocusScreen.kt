@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -32,8 +31,8 @@ import com.paragon.app.data.GameSession
 import com.paragon.app.data.GameSessionRepository
 import com.paragon.app.data.LibraryRepository
 import com.paragon.app.data.NoteSaveResult
-import com.paragon.app.data.PlatinoNuevo
-import com.paragon.app.data.TrophyGrade
+import androidx.compose.foundation.layout.statusBarsPadding
+import com.paragon.app.data.pendientesEnOrden
 import com.paragon.app.data.TrophyItem
 import com.paragon.app.data.auth.TokenStore
 import com.paragon.app.data.local.GameSessionEntity
@@ -76,6 +75,10 @@ private val FocoTenue = Color(0xFFA7B0C0)
 fun FocusScreen(
     tokenStore: TokenStore,
     onBack: () -> Unit = {},
+    /** Acaba de caer el platino: MainScreen lo celebra a pantalla completa. */
+    onPlatino: (com.paragon.app.ui.vitrina.PlatinoCelebrado) -> Unit = {},
+    /** Desde «Cazar» en la Vitrina: ese juego, aunque no sea el anclado. */
+    juego: String? = null,
     /** "Ver guía": la ficha del juego, bajando hasta ese trofeo (ahí están las guías). */
     onAbrirTrofeo: (gameId: String, trophyId: String) -> Unit = { _, _ -> },
 ) {
@@ -97,7 +100,7 @@ fun FocusScreen(
         pinnedGameId = null
         detailResult = null
 
-        val pinnedId = libraryRepository.findPinnedGameId()
+        val pinnedId = juego ?: libraryRepository.findPinnedGameId()
         pinnedGameId = pinnedId
         if (pinnedId != null) {
             detailResult = gameRepository.getGameDetail(pinnedId)
@@ -121,7 +124,8 @@ fun FocusScreen(
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(FocoNegro)) {
+    com.paragon.app.ui.common.IconosDeSistemaClaros()
+    Box(modifier = Modifier.fillMaxSize().background(FocoNegro).statusBarsPadding()) {
         when {
             loadingLibrary -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = Color.White)
@@ -150,6 +154,7 @@ fun FocusScreen(
                     activeSession = activeSession,
                     onActiveSessionChanged = { activeSession = it },
                     onAbrirTrofeo = onAbrirTrofeo,
+                    onPlatino = onPlatino,
                 )
             }
         }
@@ -210,13 +215,13 @@ private fun FocusContent(
     activeSession: GameSessionEntity?,
     onActiveSessionChanged: (GameSessionEntity?) -> Unit,
     onAbrirTrofeo: (gameId: String, trophyId: String) -> Unit,
+    onPlatino: (com.paragon.app.ui.vitrina.PlatinoCelebrado) -> Unit,
 ) {
     var nota by remember(gameId) { mutableStateOf(game.notes) }
     var guardando by remember { mutableStateOf(false) }
     var notaEncolada by remember { mutableStateOf(false) }
     var comprobando by remember { mutableStateOf(false) }
     var aviso by remember { mutableStateOf<String?>(null) }
-    var celebracion by remember { mutableStateOf<PlatinoNuevo?>(null) }
     var mostrarDiario by remember { mutableStateOf(false) }
     var ultimaSesion by remember { mutableStateOf<GameSession?>(null) }
 
@@ -260,7 +265,7 @@ private fun FocusContent(
     // Los que faltan, del más fácil (más gente lo tiene) al más difícil.
     // "Saltar" pasa al siguiente sin perder el orden.
     val pendientes = remember(game.trophies) {
-        game.trophies.filter { !it.earned }.sortedByDescending { it.rarityPercent ?: 0.0 }
+        game.pendientesEnOrden()
     }
     var saltados by remember(gameId) { mutableIntStateOf(0) }
     val ahora = pendientes.getOrNull(if (pendientes.isEmpty()) 0 else saltados % pendientes.size)
@@ -449,7 +454,8 @@ private fun FocusContent(
                     // solo cuando de verdad se acaba de descubrir un platino
                     // nuevo (nunca en la primera sincronización de un juego).
                     if (outcome.platinoNuevo != null) {
-                        celebracion = outcome.platinoNuevo
+                        // Sin número: la cuenta de platinos que hay cargada es de antes de este.
+                        onPlatino(com.paragon.app.ui.vitrina.PlatinoCelebrado(gameId, game.title, game.coverUrl, numero = null))
                     }
                 }
             },
@@ -466,76 +472,6 @@ private fun FocusContent(
 
     if (mostrarDiario) {
         DiarioDialog(sessionRepository = sessionRepository, onDismiss = { mostrarDiario = false })
-    }
-
-    // Se cierra sola a los 2.2s — mismo criterio que la versión web
-    // (comprobar() en FocusMode.tsx).
-    LaunchedEffect(celebracion) {
-        if (celebracion != null) {
-            delay(2200)
-            celebracion = null
-        }
-    }
-
-    celebracion?.let { PlatinoCelebracion(it) }
-}
-
-/**
- * Celebración EN EL MOMENTO de un platino nuevo — colores de metal (mismo
- * Platinum de siempre), nada de acento ni tema, igual que el resto del
- * Modo Enfoque. Breve a propósito (2.2s, ver `FocusContent`): si cada
- * trofeo montara esta fiesta se volvería cansino, esto solo pasa con un
- * platino real.
- */
-@Composable
-private fun PlatinoCelebracion(platino: PlatinoNuevo) {
-    val escala by androidx.compose.animation.core.animateFloatAsState(
-        targetValue = 1f,
-        animationSpec = androidx.compose.animation.core.tween(400, easing = androidx.compose.animation.core.LinearOutSlowInEasing),
-        label = "escalaPlatino",
-    )
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.7f)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
-                modifier = Modifier
-                    .size(96.dp)
-                    .clip(CircleShape)
-                    .border(3.dp, Platinum, CircleShape)
-                    .background(Color.White.copy(alpha = 0.06f))
-                    .graphicsLayer { scaleX = escala; scaleY = escala },
-                contentAlignment = Alignment.Center,
-            ) {
-                if (platino.iconUrl != null) {
-                    AsyncImage(
-                        model = platino.iconUrl,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize().clip(CircleShape),
-                    )
-                } else {
-                    Text("🏆", fontSize = 36.sp)
-                }
-            }
-            Spacer(Modifier.height(16.dp))
-            Text(
-                text = Textos.t(T.enfoque_platino),
-                color = Platinum,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
-            )
-            Text(
-                text = platino.nombre,
-                color = Color.White.copy(alpha = 0.7f),
-                fontSize = 13.sp,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
     }
 }
 

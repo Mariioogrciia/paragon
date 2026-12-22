@@ -1,5 +1,7 @@
 package com.paragon.app.ui.social
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.paragon.app.ui.navigation.SeccionClub
 import kotlinx.coroutines.CancellationException
 
 import androidx.compose.foundation.verticalScroll
@@ -55,9 +57,9 @@ import com.paragon.app.data.theme.ThemeStore
 import com.paragon.shared.i18n.Textos
 import com.paragon.shared.i18n.T
 
-/** Amigos y Liga reales contra GET /api/mobile/social (SocialRepository) — dos listas distintas, no la misma con otro orden. */
+/** Ligas, amigos y clan: tres apartados de la pestaña Club (ui/club), que pone el título y el selector. */
 @Composable
-fun SocialScreen(tokenStore: TokenStore, themeStore: ThemeStore, myHandle: String? = null, database: com.paragon.app.data.local.ParagonDatabase, onCompareClick: (String) -> Unit, onAbrirPerfil: (String) -> Unit) {
+fun SocialScreen(tokenStore: TokenStore, themeStore: ThemeStore, seccion: SeccionClub, myHandle: String? = null, database: com.paragon.app.data.local.ParagonDatabase, onCompareClick: (String) -> Unit, onAbrirPerfil: (String) -> Unit) {
     val cacheDao = remember(database) { database.simpleCacheDao() }
     val repository = remember(tokenStore, cacheDao) { SocialRepository(tokenStore, cacheDao) }
     val leaguesRepository = remember(tokenStore, cacheDao) { LeaguesRepository(tokenStore, cacheDao) }
@@ -67,7 +69,13 @@ fun SocialScreen(tokenStore: TokenStore, themeStore: ThemeStore, myHandle: Strin
     var invites by remember { mutableStateOf<List<LeagueInvite>>(emptyList()) }
     var clansResult by remember { mutableStateOf<ClansResult?>(null) }
     var clanInvites by remember { mutableStateOf<List<ClanInvite>>(emptyList()) }
-    var selectedTab by remember { mutableIntStateOf(0) }
+    // Dentro de Ligas: 0 la clasificación de todos, 1 las tuyas.
+    var subLigas by rememberSaveable { mutableIntStateOf(0) }
+    val selectedTab = when (seccion) {
+        SeccionClub.AMIGOS -> 2
+        SeccionClub.CLAN -> 3
+        else -> subLigas
+    }
     // Dentro de Amigos: 0 la lista, 1 solicitudes, 2 añadir (QR y @usuario).
     var subAmigos by remember { mutableIntStateOf(0) }
     var nSolicitudes by remember { mutableIntStateOf(0) }
@@ -85,12 +93,6 @@ fun SocialScreen(tokenStore: TokenStore, themeStore: ThemeStore, myHandle: Strin
     var showNewClanDialog by remember { mutableStateOf(false) }
     var clanCreateError by remember { mutableStateOf<String?>(null) }
     val coroutineScope = rememberCoroutineScope()
-    val tabs = listOf(
-        Textos.t(T.social_tab_ligas),
-        Textos.t(T.social_tab_mis_ligas),
-        Textos.t(T.social_tab_amigos),
-        Textos.t(T.social_tab_clan),
-    )
 
     LaunchedEffect(retryCounter.value) {
         result = null
@@ -112,14 +114,14 @@ fun SocialScreen(tokenStore: TokenStore, themeStore: ThemeStore, myHandle: Strin
             .fillMaxSize()
             .background(Background)
     ) {
-        // Diseño v2: título grande y selector segmentado, como el resto de pestañas.
-        com.paragon.app.ui.common.CabeceraNativa(titulo = Textos.t(T.nav_ligas))
-        com.paragon.app.ui.common.ControlSegmentado(
-            opciones = tabs,
-            seleccion = selectedTab,
-            onCambio = { selectedTab = it },
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
-        )
+        if (seccion == SeccionClub.LIGAS) {
+            com.paragon.app.ui.common.ControlSegmentado(
+                opciones = listOf(Textos.t(T.nav_comunidad), Textos.t(T.social_tab_mis_ligas)),
+                seleccion = subLigas,
+                onCambio = { subLigas = it },
+                modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 4.dp),
+            )
+        }
 
         // Amigos: la lista, las solicitudes y añadir, cada una en su apartado
         // (antes todo iba encima de la lista y no se veía casi ningún amigo).

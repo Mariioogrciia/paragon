@@ -50,6 +50,7 @@ object ApiClient {
     fun clansApi(tokenStore: TokenStore) = cliente(tokenStore).clans
     fun sesionesApi(tokenStore: TokenStore) = cliente(tokenStore).sesiones
     fun amigosApi(tokenStore: TokenStore) = cliente(tokenStore).amigos
+    fun descubrirApi(tokenStore: TokenStore) = cliente(tokenStore).descubrir
     fun dietApi(tokenStore: TokenStore) = cliente(tokenStore).diet
     fun wrapApi(tokenStore: TokenStore) = cliente(tokenStore).wrap
     fun trophyGuidesApi(tokenStore: TokenStore) = cliente(tokenStore).trophyGuides

@@ -20,10 +20,10 @@ class EnlaceAvisoTest {
     }
 
     @Test
-    fun loSocialVaALaPestanaLigas() {
-        assertEquals(Screen.Social.route, rutaAppDeAviso("/amigos", null))
-        assertEquals(Screen.Social.route, rutaAppDeAviso("/ligas/abc", null))
-        assertEquals(Screen.Social.route, rutaAppDeAviso("https://www.paragontrophies.com/clanes/pgn?x=1", null))
+    fun loSocialVaASuApartadoDelClub() {
+        assertEquals("club?seccion=AMIGOS", rutaAppDeAviso("/amigos", null))
+        assertEquals("club?seccion=LIGAS", rutaAppDeAviso("/ligas/abc", null))
+        assertEquals("club?seccion=CLAN", rutaAppDeAviso("https://www.paragontrophies.com/clanes/pgn?x=1", null))
     }
 
     @Test
@@ -37,11 +37,19 @@ class EnlaceAvisoTest {
 
     @Test
     fun enlacesDeLaWebYAccesosDirectos() {
-        assertEquals(Screen.Focus.route, rutaAppDeAviso("https://www.paragontrophies.com/enfoque", "yo"))
+        assertEquals("focus", rutaAppDeAviso("https://www.paragontrophies.com/enfoque", "yo"))
         assertEquals("compare?handle=ana", rutaAppDeAviso("/comparar/@ana", "yo"))
-        assertEquals(Screen.Library.route, rutaAppDeAviso("/biblioteca", "yo"))
+        assertEquals(Screen.Library.routeFor(), rutaAppDeAviso("/biblioteca", "yo"))
         assertEquals(Screen.Stats.route, rutaAppDeAviso("/estadisticas", "yo"))
         assertEquals(Screen.PreferenciasAvisos.route, rutaAppDeAviso("/ajustes/avisos", "yo"))
+    }
+
+    @Test
+    fun loDeDescubrirVaALaPestanaJuegos() {
+        assertEquals("library?seccion=JUGAR", rutaAppDeAviso("/descubrir", "yo"))
+        assertEquals("library?seccion=NOTICIAS", rutaAppDeAviso("https://www.paragontrophies.com/noticias", "yo"))
+        assertEquals("library?seccion=ESPORTS", rutaAppDeAviso("/esports", "yo"))
+        assertEquals("vitrina", rutaAppDeAviso("/vitrina", "yo"))
     }
 
     @Test

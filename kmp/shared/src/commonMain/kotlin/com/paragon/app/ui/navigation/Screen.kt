@@ -6,14 +6,25 @@ import com.paragon.shared.i18n.Textos
 import com.paragon.shared.i18n.Texto
 import com.paragon.shared.i18n.T
 
+/**
+ * Apartados de las pestañas Juegos y Club (22 dic 2026, docs/PLAN-VITRINA.md).
+ * Van en la ruta para poder llegar a uno concreto desde un aviso o un enlace.
+ */
+enum class SeccionJuegos { MIOS, JUGAR, NOTICIAS, ESPORTS }
+enum class SeccionClub { MURO, SESIONES, LIGAS, AMIGOS, CLAN }
+
 /** `titleRes`: el título traducido (es/en/de/fr, ver android/i18n/textos.json). */
 sealed class Screen(val route: String, val titleTexto: Texto) {
     val title: String get() = Textos.t(titleTexto)
 
-    object Dashboard : Screen("dashboard", T.nav_panel)
-    object Library : Screen("library", T.nav_biblioteca)
-    object Feed : Screen("feed", T.nav_comunidad)
-    object Social : Screen("social", T.nav_ligas)
+    // Las cuatro pestañas: Hoy, Juegos, Club y Tú (22 dic 2026).
+    object Dashboard : Screen("dashboard", T.nav_hoy)
+    object Library : Screen("library?seccion={seccion}", T.nav_juegos) {
+        fun routeFor(seccion: SeccionJuegos = SeccionJuegos.MIOS) = "library?seccion=${seccion.name}"
+    }
+    object Club : Screen("club?seccion={seccion}", T.nav_club) {
+        fun routeFor(seccion: SeccionClub = SeccionClub.MURO) = "club?seccion=${seccion.name}"
+    }
     // No es un item de la barra inferior — se llega desde una tarjeta de
     // juego (ver GameDetailScreen.kt), de ahí el argumento en la ruta.
     // `trofeo` (opcional): al abrirla desde un trofeo, la ficha baja hasta él.
@@ -31,12 +42,19 @@ sealed class Screen(val route: String, val titleTexto: Texto) {
     object LinkedAccounts : Screen("linked_accounts", T.cuentas_titulo)
     object Apariencia : Screen("apariencia", T.apariencia_titulo)
     object Stats : Screen("stats", T.nav_estadisticas)
-    object Focus : Screen("focus", T.nav_enfoque)
+    /** `juego` (opcional): el que se caza; sin él, el anclado. */
+    object Focus : Screen("focus?juego={juego}", T.nav_enfoque) {
+        fun routeFor(gameId: String? = null) = if (gameId == null) "focus" else "focus?juego=${gameId.encodeURLParameter()}"
+    }
     object Compare : Screen("compare?handle={handle}", T.nav_comparar) {
         fun routeFor(handle: String) = "compare?handle=$handle"
     }
     object Collections : Screen("collections", T.nav_carpetas)
-    object Perfil : Screen("perfil", T.nav_perfil)
+    object Perfil : Screen("perfil", T.nav_tu)
+    /** Todos tus platinos en 3D (22 dic 2026, ui/vitrina). `juego` (opcional): el que sale delante. */
+    object Vitrina : Screen("vitrina?juego={juego}", T.vit_titulo) {
+        fun routeFor(gameId: String? = null) = if (gameId == null) "vitrina" else "vitrina?juego=${gameId.encodeURLParameter()}"
+    }
     object StuckTrophies : Screen("stuck_trophies", T.nav_atascados)
     object Sessions : Screen("sessions", T.nav_sesiones)
     object Ritmo : Screen("ritmo", T.ritmo_titulo)

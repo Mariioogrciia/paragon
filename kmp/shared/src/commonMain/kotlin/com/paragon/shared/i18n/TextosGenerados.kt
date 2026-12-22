@@ -160,992 +160,1044 @@ object T {
     val biblio_nada_filtros_sub = Texto(150)
     val biblio_orden_az = Texto(151)
     val biblio_orden_progreso = Texto(152)
-    val biblio_orden_za = Texto(153)
-    val biblio_pct_restantes = Texto(154)
-    val biblio_pila = Texto(155)
-    val biblio_platinados = Texto(156)
-    val biblio_resumen = Texto(157)
-    val biblio_ruleta = Texto(158)
-    val biblio_titulo = Texto(159)
-    val biblio_todos = Texto(160)
-    val biblio_vacia = Texto(161)
-    val biblio_vacia_sub = Texto(162)
-    val biblio_vista_cuadricula = Texto(163)
-    val biblio_vista_enfoque = Texto(164)
-    val carpeta_abrir = Texto(165)
-    val carpeta_anadir = Texto(166)
-    val carpeta_anadir_juegos = Texto(167)
-    val carpeta_anadir_sub = Texto(168)
-    val carpeta_borrar_texto = Texto(169)
-    val carpeta_borrar_titulo = Texto(170)
-    val carpeta_buscar = Texto(171)
-    val carpeta_cambiar_foto = Texto(172)
-    val carpeta_err_borrar = Texto(173)
-    val carpeta_err_cambiar = Texto(174)
-    val carpeta_err_crear = Texto(175)
-    val carpeta_err_quitar = Texto(176)
-    val carpeta_err_renombrar = Texto(177)
-    val carpeta_nueva = Texto(178)
-    val carpeta_opciones = Texto(179)
-    val carpeta_poner_foto = Texto(180)
-    val carpeta_quitar = Texto(181)
-    val carpeta_quitar_foto = Texto(182)
-    val carpeta_renombrar = Texto(183)
-    val carpeta_sin_juegos = Texto(184)
-    val carpeta_sin_juegos_sub = Texto(185)
-    val carpeta_vacio = Texto(186)
-    val carpeta_vacio_crear = Texto(187)
-    val carpeta_vacio_sheet = Texto(188)
-    val carpeta_vacio_sub = Texto(189)
-    val carpetas_titulo = Texto(190)
-    val caza_llena = Texto(191)
-    val cazas_anadir = Texto(192)
-    val cazas_elegida = Texto(193)
-    val cazas_elegir = Texto(194)
-    val cazas_hecho = Texto(195)
-    val cazas_sin_resultados = Texto(196)
-    val cazas_titulo = Texto(197)
-    val cazas_vacio = Texto(198)
-    val clan_abandonar = Texto(199)
-    val clan_abandonar_borra = Texto(200)
-    val clan_abandonar_propio = Texto(201)
-    val clan_abandonar_propio_texto = Texto(202)
-    val clan_act_favorito = Texto(203)
-    val clan_act_nota = Texto(204)
-    val clan_act_nuevo = Texto(205)
-    val clan_act_otro = Texto(206)
-    val clan_act_platino = Texto(207)
-    val clan_act_resena = Texto(208)
-    val clan_act_valoro = Texto(209)
-    val clan_actividad = Texto(210)
-    val clan_actividad_vacia = Texto(211)
-    val clan_ascender_a = Texto(212)
-    val clan_borrar_si = Texto(213)
-    val clan_campo_descripcion = Texto(214)
-    val clan_campo_nombre = Texto(215)
-    val clan_confirmar_expulsar = Texto(216)
-    val clan_confirmar_lider = Texto(217)
-    val clan_contribucion = Texto(218)
-    val clan_contribucion_fila = Texto(219)
-    val clan_contribucion_texto = Texto(220)
-    val clan_degradar_a = Texto(221)
-    val clan_editar_info = Texto(222)
-    val clan_err_crear = Texto(223)
-    val clan_err_invitar = Texto(224)
-    val clan_err_no_existe = Texto(225)
-    val clan_err_unir = Texto(226)
-    val clan_escudo_color = Texto(227)
-    val clan_escudo_editar = Texto(228)
-    val clan_escudo_fondo = Texto(229)
-    val clan_escudo_forma = Texto(230)
-    val clan_escudo_guardar = Texto(231)
-    val clan_escudo_simbolo = Texto(232)
-    val clan_escudo_texto = Texto(233)
-    val clan_escudo_titulo = Texto(234)
-    val clan_expulsar = Texto(235)
-    val clan_gestion_error = Texto(236)
-    val clan_gestionar = Texto(237)
-    val clan_guardar = Texto(238)
-    val clan_hacer_lider = Texto(239)
-    val clan_invitar_error = Texto(240)
-    val clan_lider = Texto(241)
-    val clan_miembro = Texto(242)
-    val clan_miembros = Texto(243)
-    val clan_parte = Texto(244)
-    val clan_posicion = Texto(245)
-    val clan_puntos_clan = Texto(246)
-    val clan_rango_colider = Texto(247)
-    val clan_rango_veterano = Texto(248)
-    val clan_ranking = Texto(249)
-    val clan_rol_trofeos = Texto(250)
-    val clan_salir_lider_sucesor = Texto(251)
-    val clan_salir_texto = Texto(252)
-    val clan_salir_titulo = Texto(253)
-    val clan_sin_amigos = Texto(254)
-    val clan_trofeos_clan = Texto(255)
-    val clan_unirme = Texto(256)
-    val clan_xp_total = Texto(257)
-    val colec_ayuda_pegar = Texto(258)
-    val colec_boton = Texto(259)
-    val colec_cambiar_lista = Texto(260)
-    val colec_cargando = Texto(261)
-    val colec_guardar_lista = Texto(262)
-    val colec_numero = Texto(263)
-    val colec_pegar_lista = Texto(264)
-    val colec_quitar = Texto(265)
-    val colec_solo_pendientes = Texto(266)
-    val colec_todos_hechos = Texto(267)
-    val colec_usar_comunidad = Texto(268)
-    val color_amarillo = Texto(269)
-    val color_auto = Texto(270)
-    val color_azul = Texto(271)
-    val color_celeste = Texto(272)
-    val color_naranja = Texto(273)
-    val color_rojo = Texto(274)
-    val color_rosa = Texto(275)
-    val color_verde = Texto(276)
-    val color_violeta = Texto(277)
-    val comparar_amigos = Texto(278)
-    val comparar_ellos = Texto(279)
-    val comparar_ellos_pct = Texto(280)
-    val comparar_empate = Texto(281)
-    val comparar_en_comun = Texto(282)
-    val comparar_err_no_existe = Texto(283)
-    val comparar_err_sin_cuentas = Texto(284)
-    val comparar_ganando = Texto(285)
-    val comparar_handle_nivel = Texto(286)
-    val comparar_perdiendo = Texto(287)
-    val comparar_ph = Texto(288)
-    val comparar_sin_amigos = Texto(289)
-    val comparar_sin_comun = Texto(290)
-    val comparar_titulo = Texto(291)
-    val comparar_trofeos_juegos = Texto(292)
-    val comparar_tu = Texto(293)
-    val comparar_tu_pct = Texto(294)
-    val comparte_ahora_no = Texto(295)
-    val comparte_badge_platino = Texto(296)
-    val comparte_handle = Texto(297)
-    val comparte_platino_nuevo = Texto(298)
-    val comparte_platino_texto = Texto(299)
-    val comparte_trofeos = Texto(300)
-    val compartir_anadido = Texto(301)
-    val compartir_elige = Texto(302)
-    val compartir_escribe = Texto(303)
-    val compartir_login = Texto(304)
-    val compartir_login_sub = Texto(305)
-    val compartir_ph = Texto(306)
-    val compartir_titulo = Texto(307)
-    val comun_a_b = Texto(308)
-    val comun_aceptar = Texto(309)
-    val comun_alguien = Texto(310)
-    val comun_atras = Texto(311)
-    val comun_borrar = Texto(312)
-    val comun_buscar = Texto(313)
-    val comun_buscar_accion = Texto(314)
-    val comun_cambiar = Texto(315)
-    val comun_cancelar = Texto(316)
-    val comun_cargando = Texto(317)
-    val comun_cerrar = Texto(318)
-    val comun_compartir = Texto(319)
-    val comun_completado = Texto(320)
-    val comun_continuar = Texto(321)
-    val comun_crear = Texto(322)
-    val comun_deseados = Texto(323)
-    val comun_editar = Texto(324)
-    val comun_eliminar = Texto(325)
-    val comun_enviar = Texto(326)
-    val comun_guardar = Texto(327)
-    val comun_guardar_cambios = Texto(328)
-    val comun_invitar = Texto(329)
-    val comun_juegos = Texto(330)
-    val comun_jugador = Texto(331)
-    val comun_miembros_1 = Texto(332)
-    val comun_miembros_n = Texto(333)
-    val comun_n_juegos = Texto(334)
-    val comun_n_platinos = Texto(335)
-    val comun_nivel = Texto(336)
-    val comun_nivel_n = Texto(337)
-    val comun_platinos = Texto(338)
-    val comun_pts = Texto(339)
-    val comun_publicar = Texto(340)
-    val comun_puntos = Texto(341)
-    val comun_rechazar = Texto(342)
-    val comun_reintentar = Texto(343)
-    val comun_renombrar = Texto(344)
-    val comun_si_borrar = Texto(345)
-    val comun_si_continuar = Texto(346)
-    val comun_sin_conexion_copia = Texto(347)
-    val comun_sin_resultados = Texto(348)
-    val comun_termina_en_1 = Texto(349)
-    val comun_termina_en_n = Texto(350)
-    val comun_termina_hoy = Texto(351)
-    val comun_trofeos = Texto(352)
-    val comun_vale = Texto(353)
-    val comun_volver = Texto(354)
-    val comunidad_muro = Texto(355)
-    val correo_descripcion = Texto(356)
-    val correo_titulo = Texto(357)
-    val cuentas_al_dia = Texto(358)
-    val cuentas_cambiar = Texto(359)
-    val cuentas_comprobar = Texto(360)
-    val cuentas_conectar = Texto(361)
-    val cuentas_declarado = Texto(362)
-    val cuentas_desvincular = Texto(363)
-    val cuentas_desvincular_si = Texto(364)
-    val cuentas_desvincular_texto = Texto(365)
-    val cuentas_desvincular_titulo = Texto(366)
-    val cuentas_donde_psn = Texto(367)
-    val cuentas_donde_steam = Texto(368)
-    val cuentas_donde_xbox = Texto(369)
-    val cuentas_epic_extension = Texto(370)
-    val cuentas_eres_tu = Texto(371)
-    val cuentas_fila_detalles_mal = Texto(372)
-    val cuentas_fila_detalles_ok = Texto(373)
-    val cuentas_fila_encontrada = Texto(374)
-    val cuentas_fila_libre = Texto(375)
-    val cuentas_fila_logros_mal = Texto(376)
-    val cuentas_fila_logros_ok = Texto(377)
-    val cuentas_fila_perfil_mal = Texto(378)
-    val cuentas_fila_perfil_ok = Texto(379)
-    val cuentas_fila_trofeos_mal = Texto(380)
-    val cuentas_fila_trofeos_ok = Texto(381)
-    val cuentas_libre_ayuda = Texto(382)
-    val cuentas_listo = Texto(383)
-    val cuentas_nivel = Texto(384)
-    val cuentas_no_listo = Texto(385)
-    val cuentas_ph_otro = Texto(386)
-    val cuentas_ph_psn = Texto(387)
-    val cuentas_ph_steam = Texto(388)
-    val cuentas_ph_xbox = Texto(389)
-    val cuentas_plataformas_sub = Texto(390)
-    val cuentas_priv_otro = Texto(391)
-    val cuentas_priv_psn = Texto(392)
-    val cuentas_priv_steam = Texto(393)
-    val cuentas_priv_xbox = Texto(394)
-    val cuentas_privada = Texto(395)
-    val cuentas_psn_1 = Texto(396)
-    val cuentas_psn_2 = Texto(397)
-    val cuentas_psn_3 = Texto(398)
-    val cuentas_psn_4 = Texto(399)
-    val cuentas_seccion_login = Texto(400)
-    val cuentas_seccion_plataformas = Texto(401)
-    val cuentas_sincronizada_hace = Texto(402)
-    val cuentas_sincronizando = Texto(403)
-    val cuentas_sincronizar = Texto(404)
-    val cuentas_steam_1 = Texto(405)
-    val cuentas_steam_2 = Texto(406)
-    val cuentas_steam_3 = Texto(407)
-    val cuentas_steam_4 = Texto(408)
-    val cuentas_steam_extra_anadida = Texto(409)
-    val cuentas_steam_extra_anadir = Texto(410)
-    val cuentas_steam_extra_privada = Texto(411)
-    val cuentas_steam_extra_quitar = Texto(412)
-    val cuentas_steam_extra_quitar_si = Texto(413)
-    val cuentas_steam_extra_quitar_texto = Texto(414)
-    val cuentas_steam_extra_quitar_titulo = Texto(415)
-    val cuentas_steam_extra_sub = Texto(416)
-    val cuentas_steam_extra_titulo = Texto(417)
-    val cuentas_steam_extra_vacio = Texto(418)
-    val cuentas_steam_sync = Texto(419)
-    val cuentas_steam_sync_sub = Texto(420)
-    val cuentas_titulo = Texto(421)
-    val cuentas_trofeos_nuevos = Texto(422)
-    val cuentas_vinculada = Texto(423)
-    val cuentas_vinculado = Texto(424)
-    val cuentas_vincular = Texto(425)
-    val cuentas_vincular_igual = Texto(426)
-    val cuentas_xbox_1 = Texto(427)
-    val cuentas_xbox_2 = Texto(428)
-    val cuentas_xbox_3 = Texto(429)
-    val diario_final_1 = Texto(430)
-    val diario_final_n = Texto(431)
-    val diario_hazana = Texto(432)
-    val diario_inicio = Texto(433)
-    val diario_muro = Texto(434)
-    val diario_titulo = Texto(435)
-    val dif_dificil = Texto(436)
-    val dif_facil = Texto(437)
-    val dif_media = Texto(438)
-    val dif_muy_facil = Texto(439)
-    val duracion_anios = Texto(440)
-    val duracion_anios_1 = Texto(441)
-    val duracion_anios_n = Texto(442)
-    val duracion_dias = Texto(443)
-    val duracion_dias_1 = Texto(444)
-    val duracion_dias_n = Texto(445)
-    val duracion_meses = Texto(446)
-    val duracion_meses_1 = Texto(447)
-    val duracion_meses_n = Texto(448)
-    val duracion_semanas = Texto(449)
-    val duracion_semanas_1 = Texto(450)
-    val duracion_semanas_n = Texto(451)
-    val enfoque_ahora = Texto(452)
-    val enfoque_al_platino = Texto(453)
-    val enfoque_aviso_1 = Texto(454)
-    val enfoque_aviso_n = Texto(455)
-    val enfoque_canal = Texto(456)
-    val enfoque_comprobando = Texto(457)
-    val enfoque_despues = Texto(458)
-    val enfoque_detener = Texto(459)
-    val enfoque_detener_esa = Texto(460)
-    val enfoque_diario = Texto(461)
-    val enfoque_diario_conseguidos_1 = Texto(462)
-    val enfoque_diario_conseguidos_n = Texto(463)
-    val enfoque_diario_linea = Texto(464)
-    val enfoque_diario_sub = Texto(465)
-    val enfoque_diario_vacio = Texto(466)
-    val enfoque_hecho = Texto(467)
-    val enfoque_iniciar = Texto(468)
-    val enfoque_nada_nuevo = Texto(469)
-    val enfoque_nota_offline = Texto(470)
-    val enfoque_nota_ph = Texto(471)
-    val enfoque_notificacion = Texto(472)
-    val enfoque_nuevos_1 = Texto(473)
-    val enfoque_nuevos_n = Texto(474)
-    val enfoque_otra_sesion = Texto(475)
-    val enfoque_platino = Texto(476)
-    val enfoque_por_hacer = Texto(477)
-    val enfoque_rareza = Texto(478)
-    val enfoque_salir = Texto(479)
-    val enfoque_saltar = Texto(480)
-    val enfoque_sesion_guardada = Texto(481)
-    val enfoque_titulo = Texto(482)
-    val enfoque_tu_diario = Texto(483)
-    val enfoque_vacio = Texto(484)
-    val enfoque_vacio_sub = Texto(485)
-    val enfoque_ver_diario = Texto(486)
-    val enfoque_ver_guia = Texto(487)
-    val enfoque_ya_lo_tengo = Texto(488)
-    val error_conexion = Texto(489)
-    val error_guardar_guia = Texto(490)
-    val error_red = Texto(491)
-    val error_servidor = Texto(492)
-    val error_servidor_corto = Texto(493)
-    val error_sin_sesion = Texto(494)
-    val estad_fuente = Texto(495)
-    val estad_titulo = Texto(496)
-    val estad_ver_mas = Texto(497)
-    val estad_ver_menos = Texto(498)
-    val estilo_brutalista = Texto(499)
-    val estilo_brutalista_desc = Texto(500)
-    val estilo_clasico = Texto(501)
-    val estilo_clasico_desc = Texto(502)
-    val estilo_ps5 = Texto(503)
-    val estilo_ps5_desc = Texto(504)
-    val estilo_steam = Texto(505)
-    val estilo_steam_desc = Texto(506)
-    val estilo_switch = Texto(507)
-    val estilo_switch_desc = Texto(508)
-    val estilo_terminal = Texto(509)
-    val estilo_terminal_desc = Texto(510)
-    val estilo_vidrio = Texto(511)
-    val estilo_vidrio_desc = Texto(512)
-    val estilo_xbox = Texto(513)
-    val estilo_xbox_desc = Texto(514)
-    val evento_anterior = Texto(515)
-    val evento_descripcion = Texto(516)
-    val evento_detalle = Texto(517)
-    val evento_genero_accion = Texto(518)
-    val evento_genero_aventura = Texto(519)
-    val evento_genero_deportes = Texto(520)
-    val evento_genero_estrategia = Texto(521)
-    val evento_genero_plataformas = Texto(522)
-    val evento_genero_puzles = Texto(523)
-    val evento_genero_rpg = Texto(524)
-    val evento_puntos = Texto(525)
-    val evento_quedan = Texto(526)
-    val evento_reglas = Texto(527)
-    val evento_tarjeta = Texto(528)
-    val evento_termina_hoy = Texto(529)
-    val evento_titulo = Texto(530)
-    val evento_tu = Texto(531)
-    val evento_vacio = Texto(532)
-    val feed_a11y_comentarios = Texto(533)
-    val feed_a11y_reaccionado = Texto(534)
-    val feed_a11y_reaccionar = Texto(535)
-    val feed_a11y_vistas = Texto(536)
-    val feed_comentar_ph = Texto(537)
-    val feed_favorito = Texto(538)
-    val feed_nota = Texto(539)
-    val feed_nuevo = Texto(540)
-    val feed_otro = Texto(541)
-    val feed_otro_sin = Texto(542)
-    val feed_platino = Texto(543)
-    val feed_resena = Texto(544)
-    val feed_titulo = Texto(545)
-    val feed_vacio = Texto(546)
-    val feed_vacio_sub = Texto(547)
-    val feed_valoro = Texto(548)
-    val feed_ver_comentarios = Texto(549)
-    val ficha_anclar = Texto(550)
-    val ficha_atascar = Texto(551)
-    val ficha_buscar_guia = Texto(552)
-    val ficha_cifra_horas = Texto(553)
-    val ficha_cifra_platino = Texto(554)
-    val ficha_cifra_progreso = Texto(555)
-    val ficha_compartir_platino = Texto(556)
-    val ficha_cronologia = Texto(557)
-    val ficha_declarado = Texto(558)
-    val ficha_err_no_existe = Texto(559)
-    val ficha_expansion = Texto(560)
-    val ficha_fecha_rareza = Texto(561)
-    val ficha_fecha_trofeos = Texto(562)
-    val ficha_filtro_conseguidos = Texto(563)
-    val ficha_filtro_faltan = Texto(564)
-    val ficha_filtro_todo_dlc = Texto(565)
-    val ficha_filtro_todos = Texto(566)
-    val ficha_grado_rareza = Texto(567)
-    val ficha_grafica_vacia = Texto(568)
-    val ficha_guias_escritas = Texto(569)
-    val ficha_horas = Texto(570)
-    val ficha_juego_base = Texto(571)
-    val ficha_lista = Texto(572)
-    val ficha_notas = Texto(573)
-    val ficha_notas_anadir = Texto(574)
-    val ficha_notas_ph = Texto(575)
-    val ficha_objetivo_actual = Texto(576)
-    val ficha_prediccion = Texto(577)
-    val ficha_progreso = Texto(578)
-    val ficha_reservado = Texto(579)
-    val ficha_reservado_n = Texto(580)
-    val ficha_reservar = Texto(581)
-    val ficha_reservar_faltan_1 = Texto(582)
-    val ficha_reservar_faltan_n = Texto(583)
-    val ficha_reservar_n = Texto(584)
-    val ficha_sin_trofeos_filtro = Texto(585)
-    val ficha_solo_faltan = Texto(586)
-    val fuente_casual = Texto(587)
-    val fuente_elegante = Texto(588)
-    val fuente_moderna = Texto(589)
-    val fuente_retro = Texto(590)
-    val grado_bronce = Texto(591)
-    val grado_oro = Texto(592)
-    val grado_plata = Texto(593)
-    val grado_platino = Texto(594)
-    val guerra_aceptar = Texto(595)
-    val guerra_contra = Texto(596)
-    val guerra_dias = Texto(597)
-    val guerra_elige_rival = Texto(598)
-    val guerra_empate = Texto(599)
-    val guerra_esperando = Texto(600)
-    val guerra_ganada = Texto(601)
-    val guerra_historial = Texto(602)
-    val guerra_ninguna = Texto(603)
-    val guerra_os_retan = Texto(604)
-    val guerra_perdida = Texto(605)
-    val guerra_rechazar = Texto(606)
-    val guerra_reglas = Texto(607)
-    val guerra_responde_lider = Texto(608)
-    val guerra_retar = Texto(609)
-    val guerra_sin_rivales = Texto(610)
-    val guerra_titulo = Texto(611)
-    val guerra_ultimo_dia = Texto(612)
-    val guia_busqueda_video = Texto(613)
-    val guias_borrar_texto = Texto(614)
-    val guias_borrar_titulo = Texto(615)
-    val guias_ph = Texto(616)
-    val guias_tu_guia = Texto(617)
-    val guias_vacio = Texto(618)
-    val icono_claro = Texto(619)
-    val icono_esmeralda = Texto(620)
-    val icono_neon = Texto(621)
-    val icono_oro = Texto(622)
-    val icono_paragon = Texto(623)
-    val inicio_faltan = Texto(624)
-    val inicio_faltan_n = Texto(625)
-    val inicio_hola = Texto(626)
-    val inicio_ir = Texto(627)
-    val inicio_objetivo_anclado = Texto(628)
-    val inicio_para_hoy = Texto(629)
-    val inicio_platinado_dlc = Texto(630)
-    val inicio_proxima_sesion = Texto(631)
-    val inicio_sigue_jugando = Texto(632)
-    val inicio_siguiente_platino_de = Texto(633)
-    val inicio_ver_todas = Texto(634)
-    val inicio_ver_todo = Texto(635)
-    val liga_borrar = Texto(636)
-    val liga_borrar_texto = Texto(637)
-    val liga_borrar_titulo = Texto(638)
-    val liga_cancelar_inv_si = Texto(639)
-    val liga_cancelar_inv_texto = Texto(640)
-    val liga_cancelar_inv_titulo = Texto(641)
-    val liga_clasif_sub = Texto(642)
-    val liga_con_fin = Texto(643)
-    val liga_duracion_termina = Texto(644)
-    val liga_err_no_existe = Texto(645)
-    val liga_esperando = Texto(646)
-    val liga_gano = Texto(647)
-    val liga_invitaciones = Texto(648)
-    val liga_invitar_amigo = Texto(649)
-    val liga_para_subir = Texto(650)
-    val liga_posicion = Texto(651)
-    val liga_quitar = Texto(652)
-    val liga_quitar_reto = Texto(653)
-    val liga_quitar_si = Texto(654)
-    val liga_quitar_texto = Texto(655)
-    val liga_quitar_titulo = Texto(656)
-    val liga_reto = Texto(657)
-    val liga_reto_elegir = Texto(658)
-    val liga_reto_elige = Texto(659)
-    val liga_reto_texto = Texto(660)
-    val liga_salir = Texto(661)
-    val liga_salir_si = Texto(662)
-    val liga_salir_texto = Texto(663)
-    val liga_salir_titulo = Texto(664)
-    val liga_sin_fin = Texto(665)
-    val liga_sin_ganador = Texto(666)
-    val liga_sin_reto = Texto(667)
-    val liga_termina_el = Texto(668)
-    val liga_terminada = Texto(669)
-    val liga_terminada_el = Texto(670)
-    val liga_todos_dentro = Texto(671)
-    val login_discord = Texto(672)
-    val login_google = Texto(673)
-    val login_lema = Texto(674)
-    val login_sin_contrasenas = Texto(675)
-    val login_subtitulo = Texto(676)
-    val login_titular = Texto(677)
-    val main_buscar_ph = Texto(678)
-    val main_cerrar_busqueda = Texto(679)
-    val main_racha = Texto(680)
-    val main_sin_racha = Texto(681)
-    val marca_caza = Texto(682)
-    val marca_caza_activa = Texto(683)
-    val marca_caza_ayuda = Texto(684)
-    val marca_dos_semanas = Texto(685)
-    val marca_fecha = Texto(686)
-    val marca_fecha_titulo = Texto(687)
-    val marca_hoy = Texto(688)
-    val marca_instalado = Texto(689)
-    val marca_instalado_ayuda = Texto(690)
-    val marca_oculto = Texto(691)
-    val marca_oculto_ayuda = Texto(692)
-    val marca_queda_1 = Texto(693)
-    val marca_quedan = Texto(694)
-    val marca_quitar_fecha = Texto(695)
-    val marca_tarde = Texto(696)
-    val marca_tres_meses = Texto(697)
-    val marca_un_mes = Texto(698)
-    val marca_una_semana = Texto(699)
-    val nav_ajustes = Texto(700)
-    val nav_atascados = Texto(701)
-    val nav_atascados_menu = Texto(702)
-    val nav_biblioteca = Texto(703)
-    val nav_carpetas = Texto(704)
-    val nav_comparar = Texto(705)
-    val nav_comunidad = Texto(706)
-    val nav_enfoque = Texto(707)
-    val nav_estadisticas = Texto(708)
-    val nav_ficha = Texto(709)
-    val nav_ligas = Texto(710)
-    val nav_mas = Texto(711)
-    val nav_panel = Texto(712)
-    val nav_perfil = Texto(713)
-    val nav_sesiones = Texto(714)
-    val ofertas_ahora_sin_precio = Texto(715)
-    val ofertas_alerta_fila = Texto(716)
-    val ofertas_horas = Texto(717)
-    val ofertas_logros = Texto(718)
-    val ofertas_nota = Texto(719)
-    val ofertas_por_debajo = Texto(720)
-    val ofertas_sin_alertas = Texto(721)
-    val ofertas_texto = Texto(722)
-    val ofertas_titulo = Texto(723)
-    val ofertas_tus_alertas = Texto(724)
-    val ofertas_vacio = Texto(725)
-    val panel_a_por_este = Texto(726)
-    val panel_cerrojo = Texto(727)
-    val panel_cerrojo_texto = Texto(728)
-    val panel_completado = Texto(729)
-    val panel_hola = Texto(730)
-    val panel_juego_progreso = Texto(731)
-    val panel_meta = Texto(732)
-    val panel_meta_eliminar = Texto(733)
-    val panel_meta_fijar = Texto(734)
-    val panel_meta_objetivo = Texto(735)
-    val panel_meta_ph = Texto(736)
-    val panel_meta_titulo = Texto(737)
-    val panel_nivel = Texto(738)
-    val panel_platinado = Texto(739)
-    val panel_platinado_excl = Texto(740)
-    val panel_platinos = Texto(741)
-    val panel_recientes = Texto(742)
-    val panel_restantes = Texto(743)
-    val panel_resumen = Texto(744)
-    val panel_rival = Texto(745)
-    val panel_rival_texto = Texto(746)
-    val panel_siguiente = Texto(747)
-    val panel_siguiente_platino = Texto(748)
-    val panel_siguiente_sub = Texto(749)
-    val panel_ultimos_trofeos = Texto(750)
-    val panel_un_paso = Texto(751)
-    val panel_un_paso_sub = Texto(752)
-    val panel_un_paso_vacio = Texto(753)
-    val paragon_plus = Texto(754)
-    val perfil_actividad = Texto(755)
-    val perfil_acumulado = Texto(756)
-    val perfil_cifras = Texto(757)
-    val perfil_comparar = Texto(758)
-    val perfil_completado_medio = Texto(759)
-    val perfil_con_otros = Texto(760)
-    val perfil_conectado_1 = Texto(761)
-    val perfil_conectado_n = Texto(762)
-    val perfil_dia_vacio = Texto(763)
-    val perfil_dias_activos = Texto(764)
-    val perfil_dias_ganados = Texto(765)
-    val perfil_dias_n = Texto(766)
-    val perfil_ellos = Texto(767)
-    val perfil_err_no_encontrado = Texto(768)
-    val perfil_este_anio = Texto(769)
-    val perfil_fijar_rival = Texto(770)
-    val perfil_horas = Texto(771)
-    val perfil_juegos_mes = Texto(772)
-    val perfil_leyenda_tu = Texto(773)
-    val perfil_mejor_dia = Texto(774)
-    val perfil_mejor_mes = Texto(775)
-    val perfil_mes_empate = Texto(776)
-    val perfil_mes_gana = Texto(777)
-    val perfil_mes_ganas = Texto(778)
-    val perfil_mes_propio = Texto(779)
-    val perfil_mes_titulo = Texto(780)
-    val perfil_mes_vs = Texto(781)
-    val perfil_nivel_arquetipo = Texto(782)
-    val perfil_por_dia = Texto(783)
-    val perfil_racha = Texto(784)
-    val perfil_recientes = Texto(785)
-    val perfil_rival = Texto(786)
-    val perfil_rivalidad = Texto(787)
-    val perfil_titulo = Texto(788)
-    val perfil_toca_dia = Texto(789)
-    val perfil_tu = Texto(790)
-    val perfil_tu_caza = Texto(791)
-    val perfil_ultimos_12 = Texto(792)
-    val perfil_ultimos_trofeos = Texto(793)
-    val perfil_ventaja = Texto(794)
-    val perfil_ventaja_todo = Texto(795)
-    val perfil_ver_completo = Texto(796)
-    val plan_consejo_coleccionables = Texto(797)
-    val plan_consejo_grindeo = Texto(798)
-    val plan_consejo_habilidad = Texto(799)
-    val plan_consejo_historia = Texto(800)
-    val plan_consejo_limpieza = Texto(801)
-    val plan_consejo_online = Texto(802)
-    val plan_consejo_perdibles = Texto(803)
-    val plan_descripcion = Texto(804)
-    val plan_faltan = Texto(805)
-    val plan_fase_coleccionables = Texto(806)
-    val plan_fase_grindeo = Texto(807)
-    val plan_fase_habilidad = Texto(808)
-    val plan_fase_historia = Texto(809)
-    val plan_fase_limpieza = Texto(810)
-    val plan_fase_online = Texto(811)
-    val plan_fase_perdibles = Texto(812)
-    val plan_siguiente = Texto(813)
-    val plan_titulo = Texto(814)
-    val plan_y_mas = Texto(815)
-    val plat_amigos = Texto(816)
-    val plat_ayer = Texto(817)
-    val plat_cerca = Texto(818)
-    val plat_desc_cerca = Texto(819)
-    val plat_desc_dobles = Texto(820)
-    val plat_desc_faciles = Texto(821)
-    val plat_desc_jugando = Texto(822)
-    val plat_dificil = Texto(823)
-    val plat_doble_la_tienes = Texto(824)
-    val plat_doble_otra = Texto(825)
-    val plat_doble_ya = Texto(826)
-    val plat_dobles = Texto(827)
-    val plat_faciles = Texto(828)
-    val plat_faltan = Texto(829)
-    val plat_faltan_cien = Texto(830)
-    val plat_filtro_corto = Texto(831)
-    val plat_filtro_instalados = Texto(832)
-    val plat_filtro_suscripcion = Texto(833)
-    val plat_hace = Texto(834)
-    val plat_horas = Texto(835)
-    val plat_hoy = Texto(836)
-    val plat_instalado = Texto(837)
-    val plat_jugando = Texto(838)
-    val plat_perdibles = Texto(839)
-    val plat_rareza_platino = Texto(840)
-    val plat_retirar_no = Texto(841)
-    val plat_retirar_pregunta = Texto(842)
-    val plat_retirar_si = Texto(843)
-    val plat_sin_empezar = Texto(844)
-    val plat_titulo = Texto(845)
-    val plat_todas = Texto(846)
-    val plat_vacio = Texto(847)
-    val plat_ver_mas = Texto(848)
-    val plat_ver_menos = Texto(849)
-    val precio_alerta_activa = Texto(850)
-    val precio_alerta_campo = Texto(851)
-    val precio_alerta_error = Texto(852)
-    val precio_alerta_guardar = Texto(853)
-    val precio_alerta_quitar = Texto(854)
-    val precio_alerta_texto = Texto(855)
-    val precio_alerta_titulo = Texto(856)
-    val precio_avisarme = Texto(857)
-    val precio_mas_barato = Texto(858)
-    val precio_minimo = Texto(859)
-    val precio_no_a_la_venta = Texto(860)
-    val precio_titulo = Texto(861)
-    val push_canal = Texto(862)
-    val qr_compartir_sesion = Texto(863)
-    val qr_compartir_sesion_sub = Texto(864)
-    val qr_eres_tu = Texto(865)
-    val qr_escanear = Texto(866)
-    val qr_no_valido = Texto(867)
-    val qr_tu_codigo = Texto(868)
-    val qr_tu_codigo_sub = Texto(869)
-    val racha_activa = Texto(870)
-    val racha_activar = Texto(871)
-    val racha_dia_seguido = Texto(872)
-    val racha_dias_seguidos = Texto(873)
-    val racha_es_record = Texto(874)
-    val racha_esta_semana = Texto(875)
-    val racha_falta_hoy = Texto(876)
-    val racha_hacia_record = Texto(877)
-    val racha_hoy = Texto(878)
-    val racha_mas = Texto(879)
-    val racha_menos = Texto(880)
-    val racha_semanas = Texto(881)
-    val racha_trofeos_semana = Texto(882)
-    val rapidos_descripcion = Texto(883)
-    val rapidos_titulo = Texto(884)
-    val recordatorio_racha = Texto(885)
-    val recordatorio_racha_titulo = Texto(886)
-    val retirados_consolas = Texto(887)
-    val retirados_fila_sub = Texto(888)
-    val retirados_juegos = Texto(889)
-    val retirados_n_juegos = Texto(890)
-    val retirados_ninguno = Texto(891)
-    val retirados_sub = Texto(892)
-    val retirados_titulo = Texto(893)
-    val retirados_volver = Texto(894)
-    val retirados_ya_no = Texto(895)
-    val ritmo_comparar_con = Texto(896)
-    val ritmo_dia_a_dia = Texto(897)
-    val ritmo_empate = Texto(898)
-    val ritmo_gana_otro = Texto(899)
-    val ritmo_ganas_tu = Texto(900)
-    val ritmo_mejor_dia = Texto(901)
-    val ritmo_n_trofeos = Texto(902)
-    val ritmo_n_trofeos_corto = Texto(903)
-    val ritmo_por_juego = Texto(904)
-    val ritmo_quitar_dia = Texto(905)
-    val ritmo_sin_comparar = Texto(906)
-    val ritmo_titulo = Texto(907)
-    val ritmo_tu = Texto(908)
-    val ritmo_tu_vs = Texto(909)
-    val ritmo_vacio_texto = Texto(910)
-    val ritmo_vacio_titulo = Texto(911)
-    val ruleta_empezar = Texto(912)
-    val ruleta_titulo = Texto(913)
-    val seguir_error = Texto(914)
-    val seguir_seguidores = Texto(915)
-    val seguir_seguir = Texto(916)
-    val seguir_siguiendo = Texto(917)
-    val selector_buscar = Texto(918)
-    val selector_elige = Texto(919)
-    val selector_sin_resultados = Texto(920)
-    val sesiones_ayuda = Texto(921)
-    val sesiones_cancelada = Texto(922)
-    val sesiones_cancelar = Texto(923)
-    val sesiones_cancelar_texto = Texto(924)
-    val sesiones_cancelar_titulo = Texto(925)
-    val sesiones_completa = Texto(926)
-    val sesiones_dentro = Texto(927)
-    val sesiones_descripcion = Texto(928)
-    val sesiones_descripcion_placeholder = Texto(929)
-    val sesiones_detalles = Texto(930)
-    val sesiones_dia_hoy = Texto(931)
-    val sesiones_dia_manana = Texto(932)
-    val sesiones_en_curso = Texto(933)
-    val sesiones_eres_anfitrion = Texto(934)
-    val sesiones_estas_dentro = Texto(935)
-    val sesiones_falta_fecha = Texto(936)
-    val sesiones_falta_trofeo = Texto(937)
-    val sesiones_fecha = Texto(938)
-    val sesiones_filtro_abiertas = Texto(939)
-    val sesiones_filtro_ayudar = Texto(940)
-    val sesiones_filtro_mias = Texto(941)
-    val sesiones_filtro_vacio = Texto(942)
-    val sesiones_hora = Texto(943)
-    val sesiones_juego = Texto(944)
-    val sesiones_juego_base = Texto(945)
-    val sesiones_libres_1 = Texto(946)
-    val sesiones_libres_n = Texto(947)
-    val sesiones_lo_tienes = Texto(948)
-    val sesiones_no_lo_tienes = Texto(949)
-    val sesiones_nueva_titulo = Texto(950)
-    val sesiones_organiza = Texto(951)
-    val sesiones_organizar = Texto(952)
-    val sesiones_otras = Texto(953)
-    val sesiones_plaza_libre = Texto(954)
-    val sesiones_plazas = Texto(955)
-    val sesiones_plazas_ayuda = Texto(956)
-    val sesiones_publicar = Texto(957)
-    val sesiones_puedes_unirte = Texto(958)
-    val sesiones_quien_esta = Texto(959)
-    val sesiones_salirme = Texto(960)
-    val sesiones_sin_juegos = Texto(961)
-    val sesiones_sin_lista = Texto(962)
-    val sesiones_sin_plazas = Texto(963)
-    val sesiones_subtitulo = Texto(964)
-    val sesiones_terminada = Texto(965)
-    val sesiones_trofeo = Texto(966)
-    val sesiones_trofeo_cargando = Texto(967)
-    val sesiones_trofeo_elige = Texto(968)
-    val sesiones_trofeo_escrito = Texto(969)
-    val sesiones_trofeo_otro = Texto(970)
-    val sesiones_tu = Texto(971)
-    val sesiones_unirme = Texto(972)
-    val sesiones_unirme_ayudar = Texto(973)
-    val sesiones_vacio_texto = Texto(974)
-    val sesiones_vacio_titulo = Texto(975)
-    val sesiones_ya_lo_tienes_ayuda = Texto(976)
-    val sesiones_ya_no_abierta = Texto(977)
-    val social_clan_desc = Texto(978)
-    val social_clan_nombre = Texto(979)
-    val social_clan_tag = Texto(980)
-    val social_crea_clan = Texto(981)
-    val social_crea_clan_sub = Texto(982)
-    val social_crea_liga = Texto(983)
-    val social_crea_liga_sub = Texto(984)
-    val social_crear_clan = Texto(985)
-    val social_crear_liga = Texto(986)
-    val social_duracion = Texto(987)
-    val social_liga_mensual = Texto(988)
-    val social_liga_mensual_sub = Texto(989)
-    val social_liga_ph = Texto(990)
-    val social_mis_ligas_sub = Texto(991)
-    val social_nivel_platinos = Texto(992)
-    val social_nueva_liga = Texto(993)
-    val social_nuevo_clan = Texto(994)
-    val social_nuevo_clan_sub = Texto(995)
-    val social_puesto = Texto(996)
-    val social_puntos_mes = Texto(997)
-    val social_sin_amigos = Texto(998)
-    val social_sin_amigos_sub = Texto(999)
-    val social_sin_clanes = Texto(1000)
-    val social_sin_ranking = Texto(1001)
-    val social_sin_ranking_sub = Texto(1002)
-    val social_tab_amigos = Texto(1003)
-    val social_tab_clan = Texto(1004)
-    val social_tab_ligas = Texto(1005)
-    val social_tab_mis_ligas = Texto(1006)
-    val social_te_ha_invitado = Texto(1007)
-    val social_te_invita = Texto(1008)
-    val social_tu_clan = Texto(1009)
-    val social_unirme = Texto(1010)
-    val social_ventaja = Texto(1011)
-    val stats_adn = Texto(1012)
-    val stats_anejo = Texto(1013)
-    val stats_anejo_anios = Texto(1014)
-    val stats_anejo_meses = Texto(1015)
-    val stats_arquetipo = Texto(1016)
-    val stats_arquetipo_no = Texto(1017)
-    val stats_backlog = Texto(1018)
-    val stats_backlog_sub = Texto(1019)
-    val stats_backlog_vacio = Texto(1020)
-    val stats_badge_platino_n = Texto(1021)
-    val stats_badge_primer = Texto(1022)
-    val stats_badge_raro = Texto(1023)
-    val stats_badges_sub = Texto(1024)
-    val stats_badges_titulo = Texto(1025)
-    val stats_coste = Texto(1026)
-    val stats_coste_sub = Texto(1027)
-    val stats_dias_activos = Texto(1028)
-    val stats_dieta = Texto(1029)
-    val stats_dieta_texto = Texto(1030)
-    val stats_eficiencia = Texto(1031)
-    val stats_eficiencia_sub = Texto(1032)
-    val stats_estilo = Texto(1033)
-    val stats_galeria = Texto(1034)
-    val stats_galeria_sub = Texto(1035)
-    val stats_gastado = Texto(1036)
-    val stats_generar_tarjeta = Texto(1037)
-    val stats_gira = Texto(1038)
-    val stats_hasta_final = Texto(1039)
-    val stats_hasta_platino = Texto(1040)
-    val stats_historico = Texto(1041)
-    val stats_hito_3 = Texto(1042)
-    val stats_hitos = Texto(1043)
-    val stats_hitos_sub = Texto(1044)
-    val stats_hora_favorita = Texto(1045)
-    val stats_hora_manana = Texto(1046)
-    val stats_hora_noche = Texto(1047)
-    val stats_hora_tarde = Texto(1048)
-    val stats_horas = Texto(1049)
-    val stats_horas_dias = Texto(1050)
-    val stats_horas_precio = Texto(1051)
-    val stats_juegos_contados = Texto(1052)
-    val stats_mas_calma = Texto(1053)
-    val stats_mas_rapido = Texto(1054)
-    val stats_mas_raro = Texto(1055)
-    val stats_mas_raro_det = Texto(1056)
-    val stats_mas_raro_det2 = Texto(1057)
-    val stats_mejor_mes = Texto(1058)
-    val stats_mejor_racha = Texto(1059)
-    val stats_palmares = Texto(1060)
-    val stats_palmares_sub = Texto(1061)
-    val stats_periodo_anio = Texto(1062)
-    val stats_periodo_semana = Texto(1063)
-    val stats_periodo_siempre = Texto(1064)
-    val stats_platino_n = Texto(1065)
-    val stats_primer_platino = Texto(1066)
-    val stats_primer_trofeo = Texto(1067)
-    val stats_racha_actual = Texto(1068)
-    val stats_racha_det = Texto(1069)
-    val stats_racha_larga = Texto(1070)
-    val stats_rachas = Texto(1071)
-    val stats_score_fila = Texto(1072)
-    val stats_score_sub = Texto(1073)
-    val stats_sin_datos = Texto(1074)
-    val stats_titulo = Texto(1075)
-    val stats_trofeos_en = Texto(1076)
-    val stats_trofeos_semana = Texto(1077)
-    val stats_trofeos_siempre = Texto(1078)
-    val stats_vs_anio = Texto(1079)
-    val stats_vs_semana = Texto(1080)
-    val telegram_ayuda = Texto(1081)
-    val telegram_conectado = Texto(1082)
-    val telegram_conectar = Texto(1083)
-    val telegram_desconectar = Texto(1084)
-    val telegram_descripcion = Texto(1085)
-    val telegram_titulo = Texto(1086)
-    val tema_claro = Texto(1087)
-    val tema_contraste = Texto(1088)
-    val tema_oled = Texto(1089)
-    val tema_oscuro = Texto(1090)
-    val tema_rapido_combate = Texto(1091)
-    val tema_rapido_contraste = Texto(1092)
-    val tema_rapido_dia = Texto(1093)
-    val tema_rapido_neon = Texto(1094)
-    val tema_sistema = Texto(1095)
-    val texto_enorme = Texto(1096)
-    val texto_grande = Texto(1097)
-    val texto_normal = Texto(1098)
-    val texto_pequeno = Texto(1099)
-    val tiempo_ahora = Texto(1100)
-    val tiempo_anio_pasado = Texto(1101)
-    val tiempo_anios = Texto(1102)
-    val tiempo_d = Texto(1103)
-    val tiempo_h = Texto(1104)
-    val tiempo_mes_pasado = Texto(1105)
-    val tiempo_meses = Texto(1106)
-    val tiempo_min = Texto(1107)
-    val tile_enfoque = Texto(1108)
-    val vista_cronologia = Texto(1109)
-    val vista_cuadricula = Texto(1110)
-    val vista_lista = Texto(1111)
-    val widget_objetivo = Texto(1112)
-    val widget_racha_cero = Texto(1113)
-    val widget_racha_cero_sub = Texto(1114)
-    val widget_racha_dias = Texto(1115)
-    val widget_racha_mejor = Texto(1116)
-    val widget_sin_objetivo = Texto(1117)
-    val widget_sin_objetivo_sub = Texto(1118)
-    val wrap_comparas = Texto(1119)
-    val wrap_dias_activos = Texto(1120)
-    val wrap_dias_seguidos_1 = Texto(1121)
-    val wrap_dias_seguidos_n = Texto(1122)
-    val wrap_eso_fue = Texto(1123)
-    val wrap_genero = Texto(1124)
-    val wrap_genero_titulos = Texto(1125)
-    val wrap_hola = Texto(1126)
-    val wrap_juego = Texto(1127)
-    val wrap_mejor_mes = Texto(1128)
-    val wrap_percentil = Texto(1129)
-    val wrap_racha = Texto(1130)
-    val wrap_repartidos_1 = Texto(1131)
-    val wrap_repartidos_n = Texto(1132)
-    val wrap_top = Texto(1133)
-    val wrap_trofeos_conseguidos = Texto(1134)
-    val wrap_trofeos_mes = Texto(1135)
-    val wrap_trofeos_n = Texto(1136)
-    val wrap_vacio = Texto(1137)
-    val wrap_vacio_sub = Texto(1138)
+    val biblio_orden_recientes = Texto(153)
+    val biblio_orden_za = Texto(154)
+    val biblio_pct_restantes = Texto(155)
+    val biblio_pila = Texto(156)
+    val biblio_platinados = Texto(157)
+    val biblio_resumen = Texto(158)
+    val biblio_ruleta = Texto(159)
+    val biblio_titulo = Texto(160)
+    val biblio_todos = Texto(161)
+    val biblio_vacia = Texto(162)
+    val biblio_vacia_sub = Texto(163)
+    val biblio_vista_cuadricula = Texto(164)
+    val biblio_vista_enfoque = Texto(165)
+    val carpeta_abrir = Texto(166)
+    val carpeta_anadir = Texto(167)
+    val carpeta_anadir_juegos = Texto(168)
+    val carpeta_anadir_sub = Texto(169)
+    val carpeta_borrar_texto = Texto(170)
+    val carpeta_borrar_titulo = Texto(171)
+    val carpeta_buscar = Texto(172)
+    val carpeta_cambiar_foto = Texto(173)
+    val carpeta_err_borrar = Texto(174)
+    val carpeta_err_cambiar = Texto(175)
+    val carpeta_err_crear = Texto(176)
+    val carpeta_err_quitar = Texto(177)
+    val carpeta_err_renombrar = Texto(178)
+    val carpeta_nueva = Texto(179)
+    val carpeta_opciones = Texto(180)
+    val carpeta_poner_foto = Texto(181)
+    val carpeta_quitar = Texto(182)
+    val carpeta_quitar_foto = Texto(183)
+    val carpeta_renombrar = Texto(184)
+    val carpeta_sin_juegos = Texto(185)
+    val carpeta_sin_juegos_sub = Texto(186)
+    val carpeta_vacio = Texto(187)
+    val carpeta_vacio_crear = Texto(188)
+    val carpeta_vacio_sheet = Texto(189)
+    val carpeta_vacio_sub = Texto(190)
+    val carpetas_titulo = Texto(191)
+    val caza_llena = Texto(192)
+    val cazas_anadir = Texto(193)
+    val cazas_elegida = Texto(194)
+    val cazas_elegir = Texto(195)
+    val cazas_hecho = Texto(196)
+    val cazas_sin_resultados = Texto(197)
+    val cazas_titulo = Texto(198)
+    val cazas_vacio = Texto(199)
+    val cel_numero = Texto(200)
+    val cel_platino = Texto(201)
+    val cel_seguir = Texto(202)
+    val cel_ver_vitrina = Texto(203)
+    val clan_abandonar = Texto(204)
+    val clan_abandonar_borra = Texto(205)
+    val clan_abandonar_propio = Texto(206)
+    val clan_abandonar_propio_texto = Texto(207)
+    val clan_act_favorito = Texto(208)
+    val clan_act_nota = Texto(209)
+    val clan_act_nuevo = Texto(210)
+    val clan_act_otro = Texto(211)
+    val clan_act_platino = Texto(212)
+    val clan_act_resena = Texto(213)
+    val clan_act_valoro = Texto(214)
+    val clan_actividad = Texto(215)
+    val clan_actividad_vacia = Texto(216)
+    val clan_ascender_a = Texto(217)
+    val clan_borrar_si = Texto(218)
+    val clan_campo_descripcion = Texto(219)
+    val clan_campo_nombre = Texto(220)
+    val clan_confirmar_expulsar = Texto(221)
+    val clan_confirmar_lider = Texto(222)
+    val clan_contribucion = Texto(223)
+    val clan_contribucion_fila = Texto(224)
+    val clan_contribucion_texto = Texto(225)
+    val clan_degradar_a = Texto(226)
+    val clan_editar_info = Texto(227)
+    val clan_err_crear = Texto(228)
+    val clan_err_invitar = Texto(229)
+    val clan_err_no_existe = Texto(230)
+    val clan_err_unir = Texto(231)
+    val clan_escudo_color = Texto(232)
+    val clan_escudo_editar = Texto(233)
+    val clan_escudo_fondo = Texto(234)
+    val clan_escudo_forma = Texto(235)
+    val clan_escudo_guardar = Texto(236)
+    val clan_escudo_simbolo = Texto(237)
+    val clan_escudo_texto = Texto(238)
+    val clan_escudo_titulo = Texto(239)
+    val clan_expulsar = Texto(240)
+    val clan_gestion_error = Texto(241)
+    val clan_gestionar = Texto(242)
+    val clan_guardar = Texto(243)
+    val clan_hacer_lider = Texto(244)
+    val clan_invitar_error = Texto(245)
+    val clan_lider = Texto(246)
+    val clan_miembro = Texto(247)
+    val clan_miembros = Texto(248)
+    val clan_parte = Texto(249)
+    val clan_posicion = Texto(250)
+    val clan_puntos_clan = Texto(251)
+    val clan_rango_colider = Texto(252)
+    val clan_rango_veterano = Texto(253)
+    val clan_ranking = Texto(254)
+    val clan_rol_trofeos = Texto(255)
+    val clan_salir_lider_sucesor = Texto(256)
+    val clan_salir_texto = Texto(257)
+    val clan_salir_titulo = Texto(258)
+    val clan_sin_amigos = Texto(259)
+    val clan_trofeos_clan = Texto(260)
+    val clan_unirme = Texto(261)
+    val clan_xp_total = Texto(262)
+    val colec_ayuda_pegar = Texto(263)
+    val colec_boton = Texto(264)
+    val colec_cambiar_lista = Texto(265)
+    val colec_cargando = Texto(266)
+    val colec_guardar_lista = Texto(267)
+    val colec_numero = Texto(268)
+    val colec_pegar_lista = Texto(269)
+    val colec_quitar = Texto(270)
+    val colec_solo_pendientes = Texto(271)
+    val colec_todos_hechos = Texto(272)
+    val colec_usar_comunidad = Texto(273)
+    val color_amarillo = Texto(274)
+    val color_auto = Texto(275)
+    val color_azul = Texto(276)
+    val color_celeste = Texto(277)
+    val color_naranja = Texto(278)
+    val color_rojo = Texto(279)
+    val color_rosa = Texto(280)
+    val color_verde = Texto(281)
+    val color_violeta = Texto(282)
+    val comparar_amigos = Texto(283)
+    val comparar_ellos = Texto(284)
+    val comparar_ellos_pct = Texto(285)
+    val comparar_empate = Texto(286)
+    val comparar_en_comun = Texto(287)
+    val comparar_err_no_existe = Texto(288)
+    val comparar_err_sin_cuentas = Texto(289)
+    val comparar_ganando = Texto(290)
+    val comparar_handle_nivel = Texto(291)
+    val comparar_perdiendo = Texto(292)
+    val comparar_ph = Texto(293)
+    val comparar_sin_amigos = Texto(294)
+    val comparar_sin_comun = Texto(295)
+    val comparar_titulo = Texto(296)
+    val comparar_trofeos_juegos = Texto(297)
+    val comparar_tu = Texto(298)
+    val comparar_tu_pct = Texto(299)
+    val comparte_ahora_no = Texto(300)
+    val comparte_badge_platino = Texto(301)
+    val comparte_handle = Texto(302)
+    val comparte_platino_nuevo = Texto(303)
+    val comparte_platino_texto = Texto(304)
+    val comparte_trofeos = Texto(305)
+    val compartir_anadido = Texto(306)
+    val compartir_elige = Texto(307)
+    val compartir_escribe = Texto(308)
+    val compartir_login = Texto(309)
+    val compartir_login_sub = Texto(310)
+    val compartir_ph = Texto(311)
+    val compartir_titulo = Texto(312)
+    val comun_a_b = Texto(313)
+    val comun_aceptar = Texto(314)
+    val comun_alguien = Texto(315)
+    val comun_atras = Texto(316)
+    val comun_borrar = Texto(317)
+    val comun_buscar = Texto(318)
+    val comun_buscar_accion = Texto(319)
+    val comun_cambiar = Texto(320)
+    val comun_cancelar = Texto(321)
+    val comun_cargando = Texto(322)
+    val comun_cerrar = Texto(323)
+    val comun_compartir = Texto(324)
+    val comun_completado = Texto(325)
+    val comun_continuar = Texto(326)
+    val comun_crear = Texto(327)
+    val comun_deseados = Texto(328)
+    val comun_editar = Texto(329)
+    val comun_eliminar = Texto(330)
+    val comun_enviar = Texto(331)
+    val comun_guardar = Texto(332)
+    val comun_guardar_cambios = Texto(333)
+    val comun_invitar = Texto(334)
+    val comun_juegos = Texto(335)
+    val comun_jugador = Texto(336)
+    val comun_miembros_1 = Texto(337)
+    val comun_miembros_n = Texto(338)
+    val comun_n_juegos = Texto(339)
+    val comun_n_platinos = Texto(340)
+    val comun_nivel = Texto(341)
+    val comun_nivel_n = Texto(342)
+    val comun_platinos = Texto(343)
+    val comun_pts = Texto(344)
+    val comun_publicar = Texto(345)
+    val comun_puntos = Texto(346)
+    val comun_rechazar = Texto(347)
+    val comun_reintentar = Texto(348)
+    val comun_renombrar = Texto(349)
+    val comun_si_borrar = Texto(350)
+    val comun_si_continuar = Texto(351)
+    val comun_sin_conexion_copia = Texto(352)
+    val comun_sin_resultados = Texto(353)
+    val comun_termina_en_1 = Texto(354)
+    val comun_termina_en_n = Texto(355)
+    val comun_termina_hoy = Texto(356)
+    val comun_trofeos = Texto(357)
+    val comun_vale = Texto(358)
+    val comun_volver = Texto(359)
+    val comunidad_muro = Texto(360)
+    val correo_descripcion = Texto(361)
+    val correo_titulo = Texto(362)
+    val cuentas_al_dia = Texto(363)
+    val cuentas_cambiar = Texto(364)
+    val cuentas_comprobar = Texto(365)
+    val cuentas_conectar = Texto(366)
+    val cuentas_declarado = Texto(367)
+    val cuentas_desvincular = Texto(368)
+    val cuentas_desvincular_si = Texto(369)
+    val cuentas_desvincular_texto = Texto(370)
+    val cuentas_desvincular_titulo = Texto(371)
+    val cuentas_donde_psn = Texto(372)
+    val cuentas_donde_steam = Texto(373)
+    val cuentas_donde_xbox = Texto(374)
+    val cuentas_epic_extension = Texto(375)
+    val cuentas_eres_tu = Texto(376)
+    val cuentas_fila_detalles_mal = Texto(377)
+    val cuentas_fila_detalles_ok = Texto(378)
+    val cuentas_fila_encontrada = Texto(379)
+    val cuentas_fila_libre = Texto(380)
+    val cuentas_fila_logros_mal = Texto(381)
+    val cuentas_fila_logros_ok = Texto(382)
+    val cuentas_fila_perfil_mal = Texto(383)
+    val cuentas_fila_perfil_ok = Texto(384)
+    val cuentas_fila_trofeos_mal = Texto(385)
+    val cuentas_fila_trofeos_ok = Texto(386)
+    val cuentas_libre_ayuda = Texto(387)
+    val cuentas_listo = Texto(388)
+    val cuentas_nivel = Texto(389)
+    val cuentas_no_listo = Texto(390)
+    val cuentas_ph_otro = Texto(391)
+    val cuentas_ph_psn = Texto(392)
+    val cuentas_ph_steam = Texto(393)
+    val cuentas_ph_xbox = Texto(394)
+    val cuentas_plataformas_sub = Texto(395)
+    val cuentas_priv_otro = Texto(396)
+    val cuentas_priv_psn = Texto(397)
+    val cuentas_priv_steam = Texto(398)
+    val cuentas_priv_xbox = Texto(399)
+    val cuentas_privada = Texto(400)
+    val cuentas_psn_1 = Texto(401)
+    val cuentas_psn_2 = Texto(402)
+    val cuentas_psn_3 = Texto(403)
+    val cuentas_psn_4 = Texto(404)
+    val cuentas_seccion_login = Texto(405)
+    val cuentas_seccion_plataformas = Texto(406)
+    val cuentas_sincronizada_hace = Texto(407)
+    val cuentas_sincronizando = Texto(408)
+    val cuentas_sincronizar = Texto(409)
+    val cuentas_steam_1 = Texto(410)
+    val cuentas_steam_2 = Texto(411)
+    val cuentas_steam_3 = Texto(412)
+    val cuentas_steam_4 = Texto(413)
+    val cuentas_steam_extra_anadida = Texto(414)
+    val cuentas_steam_extra_anadir = Texto(415)
+    val cuentas_steam_extra_privada = Texto(416)
+    val cuentas_steam_extra_quitar = Texto(417)
+    val cuentas_steam_extra_quitar_si = Texto(418)
+    val cuentas_steam_extra_quitar_texto = Texto(419)
+    val cuentas_steam_extra_quitar_titulo = Texto(420)
+    val cuentas_steam_extra_sub = Texto(421)
+    val cuentas_steam_extra_titulo = Texto(422)
+    val cuentas_steam_extra_vacio = Texto(423)
+    val cuentas_steam_sync = Texto(424)
+    val cuentas_steam_sync_sub = Texto(425)
+    val cuentas_titulo = Texto(426)
+    val cuentas_trofeos_nuevos = Texto(427)
+    val cuentas_vinculada = Texto(428)
+    val cuentas_vinculado = Texto(429)
+    val cuentas_vincular = Texto(430)
+    val cuentas_vincular_igual = Texto(431)
+    val cuentas_xbox_1 = Texto(432)
+    val cuentas_xbox_2 = Texto(433)
+    val cuentas_xbox_3 = Texto(434)
+    val desc_deseado = Texto(435)
+    val desc_desear = Texto(436)
+    val desc_esports = Texto(437)
+    val desc_joyas = Texto(438)
+    val desc_jugador_1 = Texto(439)
+    val desc_jugadores_n = Texto(440)
+    val desc_noticias = Texto(441)
+    val desc_novedades = Texto(442)
+    val desc_que_jugar = Texto(443)
+    val desc_sin_fecha = Texto(444)
+    val desc_tendencias = Texto(445)
+    val desc_trimestre = Texto(446)
+    val desc_vacio = Texto(447)
+    val diario_final_1 = Texto(448)
+    val diario_final_n = Texto(449)
+    val diario_hazana = Texto(450)
+    val diario_inicio = Texto(451)
+    val diario_muro = Texto(452)
+    val diario_titulo = Texto(453)
+    val dif_dificil = Texto(454)
+    val dif_facil = Texto(455)
+    val dif_media = Texto(456)
+    val dif_muy_facil = Texto(457)
+    val duracion_anios = Texto(458)
+    val duracion_anios_1 = Texto(459)
+    val duracion_anios_n = Texto(460)
+    val duracion_dias = Texto(461)
+    val duracion_dias_1 = Texto(462)
+    val duracion_dias_n = Texto(463)
+    val duracion_meses = Texto(464)
+    val duracion_meses_1 = Texto(465)
+    val duracion_meses_n = Texto(466)
+    val duracion_semanas = Texto(467)
+    val duracion_semanas_1 = Texto(468)
+    val duracion_semanas_n = Texto(469)
+    val enfoque_ahora = Texto(470)
+    val enfoque_al_platino = Texto(471)
+    val enfoque_aviso_1 = Texto(472)
+    val enfoque_aviso_n = Texto(473)
+    val enfoque_canal = Texto(474)
+    val enfoque_comprobando = Texto(475)
+    val enfoque_despues = Texto(476)
+    val enfoque_detener = Texto(477)
+    val enfoque_detener_esa = Texto(478)
+    val enfoque_diario = Texto(479)
+    val enfoque_diario_conseguidos_1 = Texto(480)
+    val enfoque_diario_conseguidos_n = Texto(481)
+    val enfoque_diario_linea = Texto(482)
+    val enfoque_diario_sub = Texto(483)
+    val enfoque_diario_vacio = Texto(484)
+    val enfoque_hecho = Texto(485)
+    val enfoque_iniciar = Texto(486)
+    val enfoque_nada_nuevo = Texto(487)
+    val enfoque_nota_offline = Texto(488)
+    val enfoque_nota_ph = Texto(489)
+    val enfoque_notificacion = Texto(490)
+    val enfoque_nuevos_1 = Texto(491)
+    val enfoque_nuevos_n = Texto(492)
+    val enfoque_otra_sesion = Texto(493)
+    val enfoque_platino = Texto(494)
+    val enfoque_por_hacer = Texto(495)
+    val enfoque_rareza = Texto(496)
+    val enfoque_salir = Texto(497)
+    val enfoque_saltar = Texto(498)
+    val enfoque_sesion_guardada = Texto(499)
+    val enfoque_titulo = Texto(500)
+    val enfoque_tu_diario = Texto(501)
+    val enfoque_vacio = Texto(502)
+    val enfoque_vacio_sub = Texto(503)
+    val enfoque_ver_diario = Texto(504)
+    val enfoque_ver_guia = Texto(505)
+    val enfoque_ya_lo_tengo = Texto(506)
+    val error_conexion = Texto(507)
+    val error_guardar_guia = Texto(508)
+    val error_red = Texto(509)
+    val error_servidor = Texto(510)
+    val error_servidor_corto = Texto(511)
+    val error_sin_sesion = Texto(512)
+    val esp_directo = Texto(513)
+    val esp_proximos = Texto(514)
+    val esp_resultados = Texto(515)
+    val esp_ver_directo = Texto(516)
+    val estad_fuente = Texto(517)
+    val estad_titulo = Texto(518)
+    val estad_ver_mas = Texto(519)
+    val estad_ver_menos = Texto(520)
+    val estilo_brutalista = Texto(521)
+    val estilo_brutalista_desc = Texto(522)
+    val estilo_clasico = Texto(523)
+    val estilo_clasico_desc = Texto(524)
+    val estilo_ps5 = Texto(525)
+    val estilo_ps5_desc = Texto(526)
+    val estilo_steam = Texto(527)
+    val estilo_steam_desc = Texto(528)
+    val estilo_switch = Texto(529)
+    val estilo_switch_desc = Texto(530)
+    val estilo_terminal = Texto(531)
+    val estilo_terminal_desc = Texto(532)
+    val estilo_vidrio = Texto(533)
+    val estilo_vidrio_desc = Texto(534)
+    val estilo_xbox = Texto(535)
+    val estilo_xbox_desc = Texto(536)
+    val evento_anterior = Texto(537)
+    val evento_descripcion = Texto(538)
+    val evento_detalle = Texto(539)
+    val evento_genero_accion = Texto(540)
+    val evento_genero_aventura = Texto(541)
+    val evento_genero_deportes = Texto(542)
+    val evento_genero_estrategia = Texto(543)
+    val evento_genero_plataformas = Texto(544)
+    val evento_genero_puzles = Texto(545)
+    val evento_genero_rpg = Texto(546)
+    val evento_puntos = Texto(547)
+    val evento_quedan = Texto(548)
+    val evento_reglas = Texto(549)
+    val evento_tarjeta = Texto(550)
+    val evento_termina_hoy = Texto(551)
+    val evento_titulo = Texto(552)
+    val evento_tu = Texto(553)
+    val evento_vacio = Texto(554)
+    val feed_a11y_comentarios = Texto(555)
+    val feed_a11y_reaccionado = Texto(556)
+    val feed_a11y_reaccionar = Texto(557)
+    val feed_a11y_vistas = Texto(558)
+    val feed_comentar_ph = Texto(559)
+    val feed_favorito = Texto(560)
+    val feed_nota = Texto(561)
+    val feed_nuevo = Texto(562)
+    val feed_otro = Texto(563)
+    val feed_otro_sin = Texto(564)
+    val feed_platino = Texto(565)
+    val feed_resena = Texto(566)
+    val feed_titulo = Texto(567)
+    val feed_vacio = Texto(568)
+    val feed_vacio_sub = Texto(569)
+    val feed_valoro = Texto(570)
+    val feed_ver_comentarios = Texto(571)
+    val ficha_anclar = Texto(572)
+    val ficha_atascar = Texto(573)
+    val ficha_buscar_guia = Texto(574)
+    val ficha_cifra_horas = Texto(575)
+    val ficha_cifra_platino = Texto(576)
+    val ficha_cifra_progreso = Texto(577)
+    val ficha_compartir_platino = Texto(578)
+    val ficha_cronologia = Texto(579)
+    val ficha_declarado = Texto(580)
+    val ficha_err_no_existe = Texto(581)
+    val ficha_expansion = Texto(582)
+    val ficha_fecha_rareza = Texto(583)
+    val ficha_fecha_trofeos = Texto(584)
+    val ficha_filtro_conseguidos = Texto(585)
+    val ficha_filtro_faltan = Texto(586)
+    val ficha_filtro_todo_dlc = Texto(587)
+    val ficha_filtro_todos = Texto(588)
+    val ficha_grado_rareza = Texto(589)
+    val ficha_grafica_vacia = Texto(590)
+    val ficha_guias_escritas = Texto(591)
+    val ficha_horas = Texto(592)
+    val ficha_juego_base = Texto(593)
+    val ficha_lista = Texto(594)
+    val ficha_notas = Texto(595)
+    val ficha_notas_anadir = Texto(596)
+    val ficha_notas_ph = Texto(597)
+    val ficha_objetivo_actual = Texto(598)
+    val ficha_prediccion = Texto(599)
+    val ficha_progreso = Texto(600)
+    val ficha_reservado = Texto(601)
+    val ficha_reservado_n = Texto(602)
+    val ficha_reservar = Texto(603)
+    val ficha_reservar_faltan_1 = Texto(604)
+    val ficha_reservar_faltan_n = Texto(605)
+    val ficha_reservar_n = Texto(606)
+    val ficha_sin_trofeos_filtro = Texto(607)
+    val ficha_solo_faltan = Texto(608)
+    val fuente_casual = Texto(609)
+    val fuente_elegante = Texto(610)
+    val fuente_moderna = Texto(611)
+    val fuente_retro = Texto(612)
+    val grado_bronce = Texto(613)
+    val grado_oro = Texto(614)
+    val grado_plata = Texto(615)
+    val grado_platino = Texto(616)
+    val guerra_aceptar = Texto(617)
+    val guerra_contra = Texto(618)
+    val guerra_dias = Texto(619)
+    val guerra_elige_rival = Texto(620)
+    val guerra_empate = Texto(621)
+    val guerra_esperando = Texto(622)
+    val guerra_ganada = Texto(623)
+    val guerra_historial = Texto(624)
+    val guerra_ninguna = Texto(625)
+    val guerra_os_retan = Texto(626)
+    val guerra_perdida = Texto(627)
+    val guerra_rechazar = Texto(628)
+    val guerra_reglas = Texto(629)
+    val guerra_responde_lider = Texto(630)
+    val guerra_retar = Texto(631)
+    val guerra_sin_rivales = Texto(632)
+    val guerra_titulo = Texto(633)
+    val guerra_ultimo_dia = Texto(634)
+    val guia_busqueda_video = Texto(635)
+    val guias_borrar_texto = Texto(636)
+    val guias_borrar_titulo = Texto(637)
+    val guias_ph = Texto(638)
+    val guias_tu_guia = Texto(639)
+    val guias_vacio = Texto(640)
+    val hoy_ahora_toca = Texto(641)
+    val hoy_caza_de = Texto(642)
+    val hoy_cazar = Texto(643)
+    val hoy_elegir_cazas = Texto(644)
+    val hoy_falta_1_platino = Texto(645)
+    val hoy_faltan_cien = Texto(646)
+    val hoy_faltan_platino = Texto(647)
+    val hoy_guia = Texto(648)
+    val hoy_lo_tiene = Texto(649)
+    val hoy_mas_cerca = Texto(650)
+    val hoy_sin_caza = Texto(651)
+    val hoy_sin_caza_sub = Texto(652)
+    val icono_claro = Texto(653)
+    val icono_esmeralda = Texto(654)
+    val icono_neon = Texto(655)
+    val icono_oro = Texto(656)
+    val icono_paragon = Texto(657)
+    val inicio_faltan = Texto(658)
+    val inicio_faltan_n = Texto(659)
+    val inicio_hola = Texto(660)
+    val inicio_ir = Texto(661)
+    val inicio_objetivo_anclado = Texto(662)
+    val inicio_para_hoy = Texto(663)
+    val inicio_platinado_dlc = Texto(664)
+    val inicio_proxima_sesion = Texto(665)
+    val inicio_sigue_jugando = Texto(666)
+    val inicio_siguiente_platino_de = Texto(667)
+    val inicio_ver_todas = Texto(668)
+    val inicio_ver_todo = Texto(669)
+    val juegos_descubrir = Texto(670)
+    val juegos_mios = Texto(671)
+    val liga_borrar = Texto(672)
+    val liga_borrar_texto = Texto(673)
+    val liga_borrar_titulo = Texto(674)
+    val liga_cancelar_inv_si = Texto(675)
+    val liga_cancelar_inv_texto = Texto(676)
+    val liga_cancelar_inv_titulo = Texto(677)
+    val liga_clasif_sub = Texto(678)
+    val liga_con_fin = Texto(679)
+    val liga_duracion_termina = Texto(680)
+    val liga_err_no_existe = Texto(681)
+    val liga_esperando = Texto(682)
+    val liga_gano = Texto(683)
+    val liga_invitaciones = Texto(684)
+    val liga_invitar_amigo = Texto(685)
+    val liga_para_subir = Texto(686)
+    val liga_posicion = Texto(687)
+    val liga_quitar = Texto(688)
+    val liga_quitar_reto = Texto(689)
+    val liga_quitar_si = Texto(690)
+    val liga_quitar_texto = Texto(691)
+    val liga_quitar_titulo = Texto(692)
+    val liga_reto = Texto(693)
+    val liga_reto_elegir = Texto(694)
+    val liga_reto_elige = Texto(695)
+    val liga_reto_texto = Texto(696)
+    val liga_salir = Texto(697)
+    val liga_salir_si = Texto(698)
+    val liga_salir_texto = Texto(699)
+    val liga_salir_titulo = Texto(700)
+    val liga_sin_fin = Texto(701)
+    val liga_sin_ganador = Texto(702)
+    val liga_sin_reto = Texto(703)
+    val liga_termina_el = Texto(704)
+    val liga_terminada = Texto(705)
+    val liga_terminada_el = Texto(706)
+    val liga_todos_dentro = Texto(707)
+    val login_discord = Texto(708)
+    val login_google = Texto(709)
+    val login_lema = Texto(710)
+    val login_sin_contrasenas = Texto(711)
+    val login_subtitulo = Texto(712)
+    val login_titular = Texto(713)
+    val main_buscar_ph = Texto(714)
+    val main_cerrar_busqueda = Texto(715)
+    val main_racha = Texto(716)
+    val main_sin_racha = Texto(717)
+    val marca_caza = Texto(718)
+    val marca_caza_activa = Texto(719)
+    val marca_caza_ayuda = Texto(720)
+    val marca_dos_semanas = Texto(721)
+    val marca_fecha = Texto(722)
+    val marca_fecha_titulo = Texto(723)
+    val marca_hoy = Texto(724)
+    val marca_instalado = Texto(725)
+    val marca_instalado_ayuda = Texto(726)
+    val marca_oculto = Texto(727)
+    val marca_oculto_ayuda = Texto(728)
+    val marca_queda_1 = Texto(729)
+    val marca_quedan = Texto(730)
+    val marca_quitar_fecha = Texto(731)
+    val marca_tarde = Texto(732)
+    val marca_tres_meses = Texto(733)
+    val marca_un_mes = Texto(734)
+    val marca_una_semana = Texto(735)
+    val nav_ajustes = Texto(736)
+    val nav_atascados = Texto(737)
+    val nav_atascados_menu = Texto(738)
+    val nav_biblioteca = Texto(739)
+    val nav_carpetas = Texto(740)
+    val nav_club = Texto(741)
+    val nav_comparar = Texto(742)
+    val nav_comunidad = Texto(743)
+    val nav_enfoque = Texto(744)
+    val nav_estadisticas = Texto(745)
+    val nav_ficha = Texto(746)
+    val nav_hoy = Texto(747)
+    val nav_juegos = Texto(748)
+    val nav_ligas = Texto(749)
+    val nav_mas = Texto(750)
+    val nav_panel = Texto(751)
+    val nav_perfil = Texto(752)
+    val nav_sesiones = Texto(753)
+    val nav_tu = Texto(754)
+    val noti_leer = Texto(755)
+    val noti_tus_juegos = Texto(756)
+    val noti_ultimas = Texto(757)
+    val ofertas_ahora_sin_precio = Texto(758)
+    val ofertas_alerta_fila = Texto(759)
+    val ofertas_horas = Texto(760)
+    val ofertas_logros = Texto(761)
+    val ofertas_nota = Texto(762)
+    val ofertas_por_debajo = Texto(763)
+    val ofertas_sin_alertas = Texto(764)
+    val ofertas_texto = Texto(765)
+    val ofertas_titulo = Texto(766)
+    val ofertas_tus_alertas = Texto(767)
+    val ofertas_vacio = Texto(768)
+    val panel_a_por_este = Texto(769)
+    val panel_cerrojo = Texto(770)
+    val panel_cerrojo_texto = Texto(771)
+    val panel_completado = Texto(772)
+    val panel_hola = Texto(773)
+    val panel_juego_progreso = Texto(774)
+    val panel_meta = Texto(775)
+    val panel_meta_eliminar = Texto(776)
+    val panel_meta_fijar = Texto(777)
+    val panel_meta_objetivo = Texto(778)
+    val panel_meta_ph = Texto(779)
+    val panel_meta_titulo = Texto(780)
+    val panel_nivel = Texto(781)
+    val panel_platinado = Texto(782)
+    val panel_platinado_excl = Texto(783)
+    val panel_platinos = Texto(784)
+    val panel_recientes = Texto(785)
+    val panel_restantes = Texto(786)
+    val panel_resumen = Texto(787)
+    val panel_rival = Texto(788)
+    val panel_rival_texto = Texto(789)
+    val panel_siguiente = Texto(790)
+    val panel_siguiente_platino = Texto(791)
+    val panel_siguiente_sub = Texto(792)
+    val panel_ultimos_trofeos = Texto(793)
+    val panel_un_paso = Texto(794)
+    val panel_un_paso_sub = Texto(795)
+    val panel_un_paso_vacio = Texto(796)
+    val paragon_plus = Texto(797)
+    val perfil_actividad = Texto(798)
+    val perfil_acumulado = Texto(799)
+    val perfil_cifras = Texto(800)
+    val perfil_comparar = Texto(801)
+    val perfil_completado_medio = Texto(802)
+    val perfil_con_otros = Texto(803)
+    val perfil_conectado_1 = Texto(804)
+    val perfil_conectado_n = Texto(805)
+    val perfil_dia_vacio = Texto(806)
+    val perfil_dias_activos = Texto(807)
+    val perfil_dias_ganados = Texto(808)
+    val perfil_dias_n = Texto(809)
+    val perfil_ellos = Texto(810)
+    val perfil_err_no_encontrado = Texto(811)
+    val perfil_este_anio = Texto(812)
+    val perfil_fijar_rival = Texto(813)
+    val perfil_horas = Texto(814)
+    val perfil_juegos_mes = Texto(815)
+    val perfil_leyenda_tu = Texto(816)
+    val perfil_mejor_dia = Texto(817)
+    val perfil_mejor_mes = Texto(818)
+    val perfil_mes_empate = Texto(819)
+    val perfil_mes_gana = Texto(820)
+    val perfil_mes_ganas = Texto(821)
+    val perfil_mes_propio = Texto(822)
+    val perfil_mes_titulo = Texto(823)
+    val perfil_mes_vs = Texto(824)
+    val perfil_nivel_arquetipo = Texto(825)
+    val perfil_por_dia = Texto(826)
+    val perfil_racha = Texto(827)
+    val perfil_recientes = Texto(828)
+    val perfil_rival = Texto(829)
+    val perfil_rivalidad = Texto(830)
+    val perfil_titulo = Texto(831)
+    val perfil_toca_dia = Texto(832)
+    val perfil_tu = Texto(833)
+    val perfil_tu_caza = Texto(834)
+    val perfil_ultimos_12 = Texto(835)
+    val perfil_ultimos_trofeos = Texto(836)
+    val perfil_ventaja = Texto(837)
+    val perfil_ventaja_todo = Texto(838)
+    val perfil_ver_completo = Texto(839)
+    val plan_consejo_coleccionables = Texto(840)
+    val plan_consejo_grindeo = Texto(841)
+    val plan_consejo_habilidad = Texto(842)
+    val plan_consejo_historia = Texto(843)
+    val plan_consejo_limpieza = Texto(844)
+    val plan_consejo_online = Texto(845)
+    val plan_consejo_perdibles = Texto(846)
+    val plan_descripcion = Texto(847)
+    val plan_faltan = Texto(848)
+    val plan_fase_coleccionables = Texto(849)
+    val plan_fase_grindeo = Texto(850)
+    val plan_fase_habilidad = Texto(851)
+    val plan_fase_historia = Texto(852)
+    val plan_fase_limpieza = Texto(853)
+    val plan_fase_online = Texto(854)
+    val plan_fase_perdibles = Texto(855)
+    val plan_siguiente = Texto(856)
+    val plan_titulo = Texto(857)
+    val plan_y_mas = Texto(858)
+    val plat_amigos = Texto(859)
+    val plat_ayer = Texto(860)
+    val plat_cerca = Texto(861)
+    val plat_desc_cerca = Texto(862)
+    val plat_desc_dobles = Texto(863)
+    val plat_desc_faciles = Texto(864)
+    val plat_desc_jugando = Texto(865)
+    val plat_dificil = Texto(866)
+    val plat_doble_la_tienes = Texto(867)
+    val plat_doble_otra = Texto(868)
+    val plat_doble_ya = Texto(869)
+    val plat_dobles = Texto(870)
+    val plat_faciles = Texto(871)
+    val plat_faltan = Texto(872)
+    val plat_faltan_cien = Texto(873)
+    val plat_filtro_corto = Texto(874)
+    val plat_filtro_instalados = Texto(875)
+    val plat_filtro_suscripcion = Texto(876)
+    val plat_hace = Texto(877)
+    val plat_horas = Texto(878)
+    val plat_hoy = Texto(879)
+    val plat_instalado = Texto(880)
+    val plat_jugando = Texto(881)
+    val plat_perdibles = Texto(882)
+    val plat_rareza_platino = Texto(883)
+    val plat_retirar_no = Texto(884)
+    val plat_retirar_pregunta = Texto(885)
+    val plat_retirar_si = Texto(886)
+    val plat_sin_empezar = Texto(887)
+    val plat_titulo = Texto(888)
+    val plat_todas = Texto(889)
+    val plat_vacio = Texto(890)
+    val plat_ver_mas = Texto(891)
+    val plat_ver_menos = Texto(892)
+    val precio_alerta_activa = Texto(893)
+    val precio_alerta_campo = Texto(894)
+    val precio_alerta_error = Texto(895)
+    val precio_alerta_guardar = Texto(896)
+    val precio_alerta_quitar = Texto(897)
+    val precio_alerta_texto = Texto(898)
+    val precio_alerta_titulo = Texto(899)
+    val precio_avisarme = Texto(900)
+    val precio_mas_barato = Texto(901)
+    val precio_minimo = Texto(902)
+    val precio_no_a_la_venta = Texto(903)
+    val precio_titulo = Texto(904)
+    val push_canal = Texto(905)
+    val qr_compartir_sesion = Texto(906)
+    val qr_compartir_sesion_sub = Texto(907)
+    val qr_eres_tu = Texto(908)
+    val qr_escanear = Texto(909)
+    val qr_no_valido = Texto(910)
+    val qr_tu_codigo = Texto(911)
+    val qr_tu_codigo_sub = Texto(912)
+    val racha_activa = Texto(913)
+    val racha_activar = Texto(914)
+    val racha_dia_seguido = Texto(915)
+    val racha_dias_seguidos = Texto(916)
+    val racha_es_record = Texto(917)
+    val racha_esta_semana = Texto(918)
+    val racha_falta_hoy = Texto(919)
+    val racha_hacia_record = Texto(920)
+    val racha_hoy = Texto(921)
+    val racha_mas = Texto(922)
+    val racha_menos = Texto(923)
+    val racha_semanas = Texto(924)
+    val racha_trofeos_semana = Texto(925)
+    val rapidos_descripcion = Texto(926)
+    val rapidos_titulo = Texto(927)
+    val recordatorio_racha = Texto(928)
+    val recordatorio_racha_titulo = Texto(929)
+    val retirados_consolas = Texto(930)
+    val retirados_fila_sub = Texto(931)
+    val retirados_juegos = Texto(932)
+    val retirados_n_juegos = Texto(933)
+    val retirados_ninguno = Texto(934)
+    val retirados_sub = Texto(935)
+    val retirados_titulo = Texto(936)
+    val retirados_volver = Texto(937)
+    val retirados_ya_no = Texto(938)
+    val ritmo_comparar_con = Texto(939)
+    val ritmo_dia_a_dia = Texto(940)
+    val ritmo_empate = Texto(941)
+    val ritmo_gana_otro = Texto(942)
+    val ritmo_ganas_tu = Texto(943)
+    val ritmo_mejor_dia = Texto(944)
+    val ritmo_n_trofeos = Texto(945)
+    val ritmo_n_trofeos_corto = Texto(946)
+    val ritmo_por_juego = Texto(947)
+    val ritmo_quitar_dia = Texto(948)
+    val ritmo_sin_comparar = Texto(949)
+    val ritmo_titulo = Texto(950)
+    val ritmo_tu = Texto(951)
+    val ritmo_tu_vs = Texto(952)
+    val ritmo_vacio_texto = Texto(953)
+    val ritmo_vacio_titulo = Texto(954)
+    val ruleta_empezar = Texto(955)
+    val ruleta_titulo = Texto(956)
+    val seguir_error = Texto(957)
+    val seguir_seguidores = Texto(958)
+    val seguir_seguir = Texto(959)
+    val seguir_siguiendo = Texto(960)
+    val selector_buscar = Texto(961)
+    val selector_elige = Texto(962)
+    val selector_sin_resultados = Texto(963)
+    val sesiones_ayuda = Texto(964)
+    val sesiones_cancelada = Texto(965)
+    val sesiones_cancelar = Texto(966)
+    val sesiones_cancelar_texto = Texto(967)
+    val sesiones_cancelar_titulo = Texto(968)
+    val sesiones_completa = Texto(969)
+    val sesiones_dentro = Texto(970)
+    val sesiones_descripcion = Texto(971)
+    val sesiones_descripcion_placeholder = Texto(972)
+    val sesiones_detalles = Texto(973)
+    val sesiones_dia_hoy = Texto(974)
+    val sesiones_dia_manana = Texto(975)
+    val sesiones_en_curso = Texto(976)
+    val sesiones_eres_anfitrion = Texto(977)
+    val sesiones_estas_dentro = Texto(978)
+    val sesiones_falta_fecha = Texto(979)
+    val sesiones_falta_trofeo = Texto(980)
+    val sesiones_fecha = Texto(981)
+    val sesiones_filtro_abiertas = Texto(982)
+    val sesiones_filtro_ayudar = Texto(983)
+    val sesiones_filtro_mias = Texto(984)
+    val sesiones_filtro_vacio = Texto(985)
+    val sesiones_hora = Texto(986)
+    val sesiones_juego = Texto(987)
+    val sesiones_juego_base = Texto(988)
+    val sesiones_libres_1 = Texto(989)
+    val sesiones_libres_n = Texto(990)
+    val sesiones_lo_tienes = Texto(991)
+    val sesiones_no_lo_tienes = Texto(992)
+    val sesiones_nueva_titulo = Texto(993)
+    val sesiones_organiza = Texto(994)
+    val sesiones_organizar = Texto(995)
+    val sesiones_otras = Texto(996)
+    val sesiones_plaza_libre = Texto(997)
+    val sesiones_plazas = Texto(998)
+    val sesiones_plazas_ayuda = Texto(999)
+    val sesiones_publicar = Texto(1000)
+    val sesiones_puedes_unirte = Texto(1001)
+    val sesiones_quien_esta = Texto(1002)
+    val sesiones_salirme = Texto(1003)
+    val sesiones_sin_juegos = Texto(1004)
+    val sesiones_sin_lista = Texto(1005)
+    val sesiones_sin_plazas = Texto(1006)
+    val sesiones_subtitulo = Texto(1007)
+    val sesiones_terminada = Texto(1008)
+    val sesiones_trofeo = Texto(1009)
+    val sesiones_trofeo_cargando = Texto(1010)
+    val sesiones_trofeo_elige = Texto(1011)
+    val sesiones_trofeo_escrito = Texto(1012)
+    val sesiones_trofeo_otro = Texto(1013)
+    val sesiones_tu = Texto(1014)
+    val sesiones_unirme = Texto(1015)
+    val sesiones_unirme_ayudar = Texto(1016)
+    val sesiones_vacio_texto = Texto(1017)
+    val sesiones_vacio_titulo = Texto(1018)
+    val sesiones_ya_lo_tienes_ayuda = Texto(1019)
+    val sesiones_ya_no_abierta = Texto(1020)
+    val social_clan_desc = Texto(1021)
+    val social_clan_nombre = Texto(1022)
+    val social_clan_tag = Texto(1023)
+    val social_crea_clan = Texto(1024)
+    val social_crea_clan_sub = Texto(1025)
+    val social_crea_liga = Texto(1026)
+    val social_crea_liga_sub = Texto(1027)
+    val social_crear_clan = Texto(1028)
+    val social_crear_liga = Texto(1029)
+    val social_duracion = Texto(1030)
+    val social_liga_mensual = Texto(1031)
+    val social_liga_mensual_sub = Texto(1032)
+    val social_liga_ph = Texto(1033)
+    val social_mis_ligas_sub = Texto(1034)
+    val social_nivel_platinos = Texto(1035)
+    val social_nueva_liga = Texto(1036)
+    val social_nuevo_clan = Texto(1037)
+    val social_nuevo_clan_sub = Texto(1038)
+    val social_puesto = Texto(1039)
+    val social_puntos_mes = Texto(1040)
+    val social_sin_amigos = Texto(1041)
+    val social_sin_amigos_sub = Texto(1042)
+    val social_sin_clanes = Texto(1043)
+    val social_sin_ranking = Texto(1044)
+    val social_sin_ranking_sub = Texto(1045)
+    val social_tab_amigos = Texto(1046)
+    val social_tab_clan = Texto(1047)
+    val social_tab_ligas = Texto(1048)
+    val social_tab_mis_ligas = Texto(1049)
+    val social_te_ha_invitado = Texto(1050)
+    val social_te_invita = Texto(1051)
+    val social_tu_clan = Texto(1052)
+    val social_unirme = Texto(1053)
+    val social_ventaja = Texto(1054)
+    val stats_adn = Texto(1055)
+    val stats_anejo = Texto(1056)
+    val stats_anejo_anios = Texto(1057)
+    val stats_anejo_meses = Texto(1058)
+    val stats_arquetipo = Texto(1059)
+    val stats_arquetipo_no = Texto(1060)
+    val stats_backlog = Texto(1061)
+    val stats_backlog_sub = Texto(1062)
+    val stats_backlog_vacio = Texto(1063)
+    val stats_badge_platino_n = Texto(1064)
+    val stats_badge_primer = Texto(1065)
+    val stats_badge_raro = Texto(1066)
+    val stats_badges_sub = Texto(1067)
+    val stats_badges_titulo = Texto(1068)
+    val stats_coste = Texto(1069)
+    val stats_coste_sub = Texto(1070)
+    val stats_dias_activos = Texto(1071)
+    val stats_dieta = Texto(1072)
+    val stats_dieta_texto = Texto(1073)
+    val stats_eficiencia = Texto(1074)
+    val stats_eficiencia_sub = Texto(1075)
+    val stats_estilo = Texto(1076)
+    val stats_galeria = Texto(1077)
+    val stats_galeria_sub = Texto(1078)
+    val stats_gastado = Texto(1079)
+    val stats_generar_tarjeta = Texto(1080)
+    val stats_gira = Texto(1081)
+    val stats_hasta_final = Texto(1082)
+    val stats_hasta_platino = Texto(1083)
+    val stats_historico = Texto(1084)
+    val stats_hito_3 = Texto(1085)
+    val stats_hitos = Texto(1086)
+    val stats_hitos_sub = Texto(1087)
+    val stats_hora_favorita = Texto(1088)
+    val stats_hora_manana = Texto(1089)
+    val stats_hora_noche = Texto(1090)
+    val stats_hora_tarde = Texto(1091)
+    val stats_horas = Texto(1092)
+    val stats_horas_dias = Texto(1093)
+    val stats_horas_precio = Texto(1094)
+    val stats_juegos_contados = Texto(1095)
+    val stats_mas_calma = Texto(1096)
+    val stats_mas_rapido = Texto(1097)
+    val stats_mas_raro = Texto(1098)
+    val stats_mas_raro_det = Texto(1099)
+    val stats_mas_raro_det2 = Texto(1100)
+    val stats_mejor_mes = Texto(1101)
+    val stats_mejor_racha = Texto(1102)
+    val stats_palmares = Texto(1103)
+    val stats_palmares_sub = Texto(1104)
+    val stats_periodo_anio = Texto(1105)
+    val stats_periodo_semana = Texto(1106)
+    val stats_periodo_siempre = Texto(1107)
+    val stats_platino_n = Texto(1108)
+    val stats_primer_platino = Texto(1109)
+    val stats_primer_trofeo = Texto(1110)
+    val stats_racha_actual = Texto(1111)
+    val stats_racha_det = Texto(1112)
+    val stats_racha_larga = Texto(1113)
+    val stats_rachas = Texto(1114)
+    val stats_score_fila = Texto(1115)
+    val stats_score_sub = Texto(1116)
+    val stats_sin_datos = Texto(1117)
+    val stats_titulo = Texto(1118)
+    val stats_trofeos_en = Texto(1119)
+    val stats_trofeos_semana = Texto(1120)
+    val stats_trofeos_siempre = Texto(1121)
+    val stats_vs_anio = Texto(1122)
+    val stats_vs_semana = Texto(1123)
+    val telegram_ayuda = Texto(1124)
+    val telegram_conectado = Texto(1125)
+    val telegram_conectar = Texto(1126)
+    val telegram_desconectar = Texto(1127)
+    val telegram_descripcion = Texto(1128)
+    val telegram_titulo = Texto(1129)
+    val tema_claro = Texto(1130)
+    val tema_contraste = Texto(1131)
+    val tema_oled = Texto(1132)
+    val tema_oscuro = Texto(1133)
+    val tema_rapido_combate = Texto(1134)
+    val tema_rapido_contraste = Texto(1135)
+    val tema_rapido_dia = Texto(1136)
+    val tema_rapido_neon = Texto(1137)
+    val tema_sistema = Texto(1138)
+    val texto_enorme = Texto(1139)
+    val texto_grande = Texto(1140)
+    val texto_normal = Texto(1141)
+    val texto_pequeno = Texto(1142)
+    val tiempo_ahora = Texto(1143)
+    val tiempo_anio_pasado = Texto(1144)
+    val tiempo_anios = Texto(1145)
+    val tiempo_d = Texto(1146)
+    val tiempo_h = Texto(1147)
+    val tiempo_mes_pasado = Texto(1148)
+    val tiempo_meses = Texto(1149)
+    val tiempo_min = Texto(1150)
+    val tile_enfoque = Texto(1151)
+    val tu_herramientas = Texto(1152)
+    val tu_progreso = Texto(1153)
+    val vista_cronologia = Texto(1154)
+    val vista_cuadricula = Texto(1155)
+    val vista_lista = Texto(1156)
+    val vit_girar = Texto(1157)
+    val vit_n_de = Texto(1158)
+    val vit_titulo = Texto(1159)
+    val vit_trofeo_de = Texto(1160)
+    val vit_vacia = Texto(1161)
+    val vit_vacia_sub = Texto(1162)
+    val vit_ver_juego = Texto(1163)
+    val widget_objetivo = Texto(1164)
+    val widget_racha_cero = Texto(1165)
+    val widget_racha_cero_sub = Texto(1166)
+    val widget_racha_dias = Texto(1167)
+    val widget_racha_mejor = Texto(1168)
+    val widget_sin_objetivo = Texto(1169)
+    val widget_sin_objetivo_sub = Texto(1170)
+    val wrap_comparas = Texto(1171)
+    val wrap_dias_activos = Texto(1172)
+    val wrap_dias_seguidos_1 = Texto(1173)
+    val wrap_dias_seguidos_n = Texto(1174)
+    val wrap_eso_fue = Texto(1175)
+    val wrap_genero = Texto(1176)
+    val wrap_genero_titulos = Texto(1177)
+    val wrap_hola = Texto(1178)
+    val wrap_juego = Texto(1179)
+    val wrap_mejor_mes = Texto(1180)
+    val wrap_percentil = Texto(1181)
+    val wrap_racha = Texto(1182)
+    val wrap_repartidos_1 = Texto(1183)
+    val wrap_repartidos_n = Texto(1184)
+    val wrap_top = Texto(1185)
+    val wrap_trofeos_conseguidos = Texto(1186)
+    val wrap_trofeos_mes = Texto(1187)
+    val wrap_trofeos_n = Texto(1188)
+    val wrap_vacio = Texto(1189)
+    val wrap_vacio_sub = Texto(1190)
 }
 
 internal fun textosES(): Array<String> = arrayOf(
@@ -1302,6 +1354,7 @@ internal fun textosES(): Array<String> = arrayOf(
     "Prueba a cambiar la búsqueda o el filtro de arriba.",
     "Título A-Z",
     "Progreso",
+    "Jugados hace poco",
     "Título Z-A",
     "{0}% · faltan {1}",
     "Pila Vergüenza",
@@ -1348,6 +1401,10 @@ internal fun textosES(): Array<String> = arrayOf(
     "No hay ningún juego sin platinar con ese nombre.",
     "Reanuda tus cazas",
     "Aún no has elegido ninguna caza. Pulsa 🎯 en la ficha de un juego o en «A un paso del platino» y saldrá aquí.",
+    "Tu platino número {0}",
+    "Platino",
+    "Seguir cazando",
+    "Ver mi vitrina",
     "Abandonar clan",
     "Abandonar clan (lo borra)",
     "¿Abandonar tu propio clan?",
@@ -1579,6 +1636,19 @@ internal fun textosES(): Array<String> = arrayOf(
     "En la consola o la app Xbox: tu perfil → \"Privacidad y seguridad en línea\" → \"Ver detalles y personalizar\".",
     "Busca \"Historial de juego y estadísticas\" y ponlo en \"Todos\".",
     "Xbox usa un servicio de terceros no oficial — si ya es público y sigue sin funcionar, prueba de nuevo más tarde.",
+    "En tus deseados",
+    "Añadir a deseados",
+    "eSports",
+    "Joyas con nota",
+    "1 cazador",
+    "{0} cazadores",
+    "Noticias",
+    "Lanzamientos",
+    "Qué jugar",
+    "Sin fecha",
+    "Lo que más se juega",
+    "T{0} {1}",
+    "Todavía no hay nada que enseñar aquí.",
     "Finalmente, te coronaste el {0}, tras 1 día de caza.",
     "Finalmente, te coronaste el {0}, tras {1} días de caza.",
     "Tu mayor hazaña fue «{0}», un trofeo que solo tiene el {1} % de quienes juegan a esto.",
@@ -1644,6 +1714,10 @@ internal fun textosES(): Array<String> = arrayOf(
     "El servidor respondió con un error ({0}).",
     "Error del servidor ({0}).",
     "Sin sesión.",
+    "En directo",
+    "Próximos",
+    "Resultados",
+    "Ver el directo",
     "Lo que guarda Steam de tu partida",
     "Estadísticas del juego",
     "Ver {0} más",
@@ -1768,6 +1842,18 @@ internal fun textosES(): Array<String> = arrayOf(
     "Apunta cómo se consigue, rutas, códigos…",
     "TU GUÍA",
     "Todavía no hay ninguna guía escrita para este trofeo.",
+    "Ahora toca",
+    "Caza {0} de {1}",
+    "Cazar",
+    "Elegir cazas",
+    "Falta 1 para el platino",
+    "Faltan {0} para el 100 %",
+    "Faltan {0} para el platino",
+    "Guía",
+    "Lo tiene el {0} %",
+    "Lo más cerca",
+    "Elige tu próxima caza",
+    "Los juegos que elijas llenarán esta pantalla, con el trofeo que toca en cada uno.",
     "Claro",
     "Esmeralda",
     "Neón",
@@ -1785,6 +1871,8 @@ internal fun textosES(): Array<String> = arrayOf(
     "Siguiente platino: {0}",
     "Ver todas",
     "Ver todo",
+    "Descubrir",
+    "Mis juegos",
     "Borrar esta liga",
     "\"{0}\" desaparece para todos sus miembros, con su clasificación y su reto. No se puede deshacer.",
     "¿Borrar esta liga?",
@@ -1854,16 +1942,23 @@ internal fun textosES(): Array<String> = arrayOf(
     "Trofeos atascados",
     "Biblioteca",
     "Carpetas",
+    "Club",
     "Comparar",
     "Comunidad",
     "Modo Enfoque",
     "Estadísticas",
     "Ficha de juego",
+    "Hoy",
+    "Juegos",
     "Ligas",
     "Más",
     "Panel",
     "Perfil",
     "Sesiones",
+    "Tú",
+    "Leer en {0}",
+    "De tus juegos",
+    "Últimas noticias",
     "—",
     "Objetivo {0} · ahora {1}",
     "~{0} h al 100 %",
@@ -2258,9 +2353,18 @@ internal fun textosES(): Array<String> = arrayOf(
     "hace {0} meses",
     "hace {0} min",
     "Paragon · Enfoque",
+    "Para cazar",
+    "Tu progreso",
     "Cronología",
     "Cuadrícula",
     "Lista",
+    "Arrastra para girarlo",
+    "{0} de {1}",
+    "Tu vitrina",
+    "Trofeo de platino de {0}",
+    "Tu vitrina está esperando",
+    "Cada platino que consigas aparecerá aquí en 3D, para girarlo y compartirlo.",
+    "Ver juego",
     "Objetivo: {0}",
     "Sin racha",
     "Saca un trofeo hoy para empezar una",
@@ -2444,6 +2548,7 @@ internal fun textosEN(): Array<String> = arrayOf(
     "Try changing the search or the filter above.",
     "Title A-Z",
     "Progress",
+    "Recently played",
     "Title Z-A",
     "{0}% · {1} to go",
     "Pile of shame",
@@ -2490,6 +2595,10 @@ internal fun textosEN(): Array<String> = arrayOf(
     "No unfinished game with that name.",
     "Resume your hunts",
     "You haven't picked any hunts yet. Tap 🎯 on a game page or in “One step from platinum” and it'll show up here.",
+    "Your platinum number {0}",
+    "Platinum",
+    "Keep hunting",
+    "See my showcase",
     "Leave clan",
     "Leave clan (deletes it)",
     "Leave your own clan?",
@@ -2721,6 +2830,19 @@ internal fun textosEN(): Array<String> = arrayOf(
     "On the console or the Xbox app: your profile → \"Online safety & privacy\" → \"View details & customise\".",
     "Find \"Game history & stats\" and set it to \"Everyone\".",
     "Xbox goes through an unofficial third-party service — if it's already public and still fails, try again later.",
+    "On your wishlist",
+    "Add to wishlist",
+    "Esports",
+    "Top-rated gems",
+    "1 hunter",
+    "{0} hunters",
+    "News",
+    "Releases",
+    "What to play",
+    "No date yet",
+    "Most played now",
+    "Q{0} {1}",
+    "Nothing to show here yet.",
     "Finally, you were crowned on {0}, after 1 day of hunting.",
     "Finally, you were crowned on {0}, after {1} days of hunting.",
     "Your greatest feat was “{0}”, earned by only {1}% of players.",
@@ -2786,6 +2908,10 @@ internal fun textosEN(): Array<String> = arrayOf(
     "The server returned an error ({0}).",
     "Server error ({0}).",
     "Not signed in.",
+    "Live",
+    "Upcoming",
+    "Results",
+    "Watch live",
     "What Steam keeps from your playthrough",
     "In-game stats",
     "Show {0} more",
@@ -2910,6 +3036,18 @@ internal fun textosEN(): Array<String> = arrayOf(
     "Write how to get it, routes, codes…",
     "YOUR GUIDE",
     "There's no written guide for this trophy yet.",
+    "Up next",
+    "Hunt {0} of {1}",
+    "Hunt",
+    "Pick hunts",
+    "1 left for the platinum",
+    "{0} left for 100%",
+    "{0} left for the platinum",
+    "Guide",
+    "{0}% have it",
+    "Closest to you",
+    "Pick your next hunt",
+    "The games you pick will fill this screen, with the next trophy for each one.",
     "Light",
     "Emerald",
     "Neon",
@@ -2927,6 +3065,8 @@ internal fun textosEN(): Array<String> = arrayOf(
     "Next platinum: {0}",
     "See all",
     "See all",
+    "Discover",
+    "My games",
     "Delete this league",
     "\"{0}\" disappears for all its members, with its standings and challenge. This can't be undone.",
     "Delete this league?",
@@ -2996,16 +3136,23 @@ internal fun textosEN(): Array<String> = arrayOf(
     "Stuck trophies",
     "Library",
     "Folders",
+    "Club",
     "Compare",
     "Community",
     "Focus mode",
     "Stats",
     "Game page",
+    "Today",
+    "Games",
     "Leagues",
     "More",
     "Home",
     "Profile",
     "Sessions",
+    "You",
+    "Read on {0}",
+    "About your games",
+    "Latest news",
     "—",
     "Target {0} · now {1}",
     "~{0} h to 100%",
@@ -3400,9 +3547,18 @@ internal fun textosEN(): Array<String> = arrayOf(
     "{0} months ago",
     "{0}m ago",
     "Paragon · Focus",
+    "Hunting tools",
+    "Your progress",
     "Timeline",
     "Grid",
     "List",
+    "Drag to spin it",
+    "{0} of {1}",
+    "Your showcase",
+    "Platinum trophy for {0}",
+    "Your showcase is waiting",
+    "Every platinum you earn shows up here in 3D, ready to spin and share.",
+    "View game",
     "Goal: {0}",
     "No streak",
     "Earn a trophy today to start one",
@@ -3586,6 +3742,7 @@ internal fun textosDE(): Array<String> = arrayOf(
     "Ändere die Suche oder den Filter oben.",
     "Titel A–Z",
     "Fortschritt",
+    "Zuletzt gespielt",
     "Titel Z–A",
     "{0}% · noch {1}",
     "Stapel der Schande",
@@ -3632,6 +3789,10 @@ internal fun textosDE(): Array<String> = arrayOf(
     "Kein unfertiges Spiel mit diesem Namen.",
     "Setze deine Jagden fort",
     "Du hast noch keine Jagd gewählt. Tippe auf 🎯 auf einer Spielseite oder bei „Kurz vor Platin“.",
+    "Deine Platin Nummer {0}",
+    "Platin",
+    "Weiterjagen",
+    "Meine Vitrine ansehen",
     "Clan verlassen",
     "Clan verlassen (löscht ihn)",
     "Deinen eigenen Clan verlassen?",
@@ -3863,6 +4024,19 @@ internal fun textosDE(): Array<String> = arrayOf(
     "Auf der Konsole oder in der Xbox-App: dein Profil → „Onlinesicherheit und Datenschutz“ → „Details anzeigen und anpassen“.",
     "Suche „Spielverlauf und Statistiken“ und stelle es auf „Jeder“.",
     "Xbox läuft über einen inoffiziellen Drittanbieterdienst — wenn es schon öffentlich ist und trotzdem nicht klappt, versuch es später noch mal.",
+    "Auf deiner Wunschliste",
+    "Auf die Wunschliste",
+    "E-Sport",
+    "Bestbewertete Perlen",
+    "1 Jäger",
+    "{0} Jäger",
+    "News",
+    "Neuerscheinungen",
+    "Was spielen",
+    "Noch kein Datum",
+    "Gerade viel gespielt",
+    "Q{0} {1}",
+    "Hier gibt es noch nichts zu sehen.",
     "Schließlich wurdest du am {0} gekrönt, nach 1 Tag der Jagd.",
     "Schließlich wurdest du am {0} gekrönt, nach {1} Tagen der Jagd.",
     "Deine größte Leistung war „{0}“, die nur {1} % der Spieler erreichen.",
@@ -3928,6 +4102,10 @@ internal fun textosDE(): Array<String> = arrayOf(
     "Der Server hat einen Fehler gemeldet ({0}).",
     "Serverfehler ({0}).",
     "Nicht angemeldet.",
+    "Live",
+    "Demnächst",
+    "Ergebnisse",
+    "Live ansehen",
     "Was Steam von deinem Spielstand speichert",
     "Spielstatistiken",
     "{0} weitere anzeigen",
@@ -4052,6 +4230,18 @@ internal fun textosDE(): Array<String> = arrayOf(
     "Schreib auf, wie man sie bekommt, Routen, Codes…",
     "DEIN GUIDE",
     "Für diese Trophäe gibt es noch keinen schriftlichen Guide.",
+    "Jetzt dran",
+    "Jagd {0} von {1}",
+    "Jagen",
+    "Jagden wählen",
+    "Noch 1 bis zur Platin",
+    "Noch {0} bis 100 %",
+    "Noch {0} bis zur Platin",
+    "Guide",
+    "{0} % haben sie",
+    "Am nächsten dran",
+    "Wähle deine nächste Jagd",
+    "Deine Spiele füllen diesen Bildschirm, jeweils mit der nächsten Trophäe.",
     "Hell",
     "Smaragd",
     "Neon",
@@ -4069,6 +4259,8 @@ internal fun textosDE(): Array<String> = arrayOf(
     "Nächstes Platin: {0}",
     "Alle ansehen",
     "Alle ansehen",
+    "Entdecken",
+    "Meine Spiele",
     "Diese Liga löschen",
     "„{0}“ verschwindet für alle Mitglieder, samt Tabelle und Herausforderung. Das lässt sich nicht rückgängig machen.",
     "Diese Liga löschen?",
@@ -4138,16 +4330,23 @@ internal fun textosDE(): Array<String> = arrayOf(
     "Festgefahrene Trophäen",
     "Bibliothek",
     "Ordner",
+    "Club",
     "Vergleichen",
     "Community",
     "Fokusmodus",
     "Statistiken",
     "Spielseite",
+    "Heute",
+    "Spiele",
     "Ligen",
     "Mehr",
     "Übersicht",
     "Profil",
     "Sessions",
+    "Du",
+    "Auf {0} lesen",
+    "Zu deinen Spielen",
+    "Neueste Meldungen",
     "—",
     "Ziel {0} · jetzt {1}",
     "~{0} Std. bis 100 %",
@@ -4542,9 +4741,18 @@ internal fun textosDE(): Array<String> = arrayOf(
     "vor {0} Monaten",
     "vor {0} Min.",
     "Paragon · Fokus",
+    "Für die Jagd",
+    "Dein Fortschritt",
     "Zeitachse",
     "Raster",
     "Liste",
+    "Zum Drehen ziehen",
+    "{0} von {1}",
+    "Deine Vitrine",
+    "Platin-Trophäe von {0}",
+    "Deine Vitrine wartet",
+    "Jede Platin erscheint hier in 3D, zum Drehen und Teilen.",
+    "Spiel ansehen",
     "Ziel: {0}",
     "Keine Serie",
     "Hol dir heute eine Trophäe, um eine zu starten",
@@ -4728,6 +4936,7 @@ internal fun textosFR(): Array<String> = arrayOf(
     "Essaie de changer la recherche ou le filtre ci-dessus.",
     "Titre A-Z",
     "Progression",
+    "Joués récemment",
     "Titre Z-A",
     "{0}% · encore {1}",
     "Pile de la honte",
@@ -4774,6 +4983,10 @@ internal fun textosFR(): Array<String> = arrayOf(
     "Aucun jeu non platiné avec ce nom.",
     "Reprends tes chasses",
     "Tu n'as encore choisi aucune chasse. Appuie sur 🎯 sur la fiche d'un jeu ou dans « À un pas du platine ».",
+    "Ton platine numéro {0}",
+    "Platine",
+    "Continuer la chasse",
+    "Voir ma vitrine",
     "Quitter le clan",
     "Quitter le clan (le supprime)",
     "Quitter ton propre clan ?",
@@ -5005,6 +5218,19 @@ internal fun textosFR(): Array<String> = arrayOf(
     "Sur la console ou l'app Xbox : ton profil → « Confidentialité et sécurité en ligne » → « Afficher les détails et personnaliser ».",
     "Cherche « Historique de jeu et statistiques » et règle-le sur « Tout le monde ».",
     "Xbox passe par un service tiers non officiel — si c'est déjà public et que ça échoue encore, réessaie plus tard.",
+    "Dans tes envies",
+    "Ajouter aux envies",
+    "Esport",
+    "Pépites bien notées",
+    "1 chasseur",
+    "{0} chasseurs",
+    "Actus",
+    "Sorties",
+    "À quoi jouer",
+    "Sans date",
+    "Les plus joués",
+    "T{0} {1}",
+    "Rien à montrer ici pour l'instant.",
     "Enfin, tu as été couronné le {0}, après 1 jour de chasse.",
     "Enfin, tu as été couronné le {0}, après {1} jours de chasse.",
     "Ton plus bel exploit a été « {0} », obtenu par seulement {1} % des joueurs.",
@@ -5070,6 +5296,10 @@ internal fun textosFR(): Array<String> = arrayOf(
     "Le serveur a renvoyé une erreur ({0}).",
     "Erreur du serveur ({0}).",
     "Non connecté.",
+    "En direct",
+    "À venir",
+    "Résultats",
+    "Voir le direct",
     "Ce que Steam garde de ta partie",
     "Statistiques en jeu",
     "Voir {0} de plus",
@@ -5194,6 +5424,18 @@ internal fun textosFR(): Array<String> = arrayOf(
     "Note comment l'obtenir, itinéraires, codes…",
     "TON GUIDE",
     "Il n'y a pas encore de guide écrit pour ce trophée.",
+    "À faire maintenant",
+    "Chasse {0} sur {1}",
+    "Chasser",
+    "Choisir mes chasses",
+    "Plus que 1 pour le platine",
+    "Plus que {0} pour les 100 %",
+    "Plus que {0} pour le platine",
+    "Guide",
+    "{0} % l'ont",
+    "Le plus proche",
+    "Choisis ta prochaine chasse",
+    "Les jeux choisis rempliront cet écran, avec le prochain trophée de chacun.",
     "Clair",
     "Émeraude",
     "Néon",
@@ -5211,6 +5453,8 @@ internal fun textosFR(): Array<String> = arrayOf(
     "Prochain platine : {0}",
     "Tout voir",
     "Tout voir",
+    "Découvrir",
+    "Mes jeux",
     "Supprimer cette ligue",
     "« {0} » disparaît pour tous ses membres, avec son classement et son défi. C'est irréversible.",
     "Supprimer cette ligue ?",
@@ -5280,16 +5524,23 @@ internal fun textosFR(): Array<String> = arrayOf(
     "Trophées bloqués",
     "Bibliothèque",
     "Dossiers",
+    "Club",
     "Comparer",
     "Communauté",
     "Mode focus",
     "Statistiques",
     "Fiche du jeu",
+    "Aujourd'hui",
+    "Jeux",
     "Ligues",
     "Plus",
     "Accueil",
     "Profil",
     "Sessions",
+    "Toi",
+    "Lire sur {0}",
+    "Sur tes jeux",
+    "Dernières actus",
     "—",
     "Objectif {0} · maintenant {1}",
     "~{0} h pour le 100 %",
@@ -5684,9 +5935,18 @@ internal fun textosFR(): Array<String> = arrayOf(
     "il y a {0} mois",
     "il y a {0} min",
     "Paragon · Focus",
+    "Pour la chasse",
+    "Ta progression",
     "Chronologie",
     "Grille",
     "Liste",
+    "Glisse pour le faire tourner",
+    "{0} sur {1}",
+    "Ta vitrine",
+    "Trophée de platine de {0}",
+    "Ta vitrine t'attend",
+    "Chaque platine apparaîtra ici en 3D, à faire tourner et à partager.",
+    "Voir le jeu",
     "Objectif : {0}",
     "Pas de série",
     "Obtiens un trophée aujourd’hui pour en lancer une",
@@ -5870,6 +6130,7 @@ internal fun textosIT(): Array<String> = arrayOf(
     "Prova a cambiare la ricerca o il filtro qui sopra.",
     "Titolo A-Z",
     "Progresso",
+    "Giocati di recente",
     "Titolo Z-A",
     "{0}% · ne mancano {1}",
     "Pila della vergogna",
@@ -5916,6 +6177,10 @@ internal fun textosIT(): Array<String> = arrayOf(
     "Nessun gioco non platinato con questo nome.",
     "Riprendi le tue cacce",
     "Non hai ancora scelto nessuna caccia. Tocca 🎯 nella scheda di un gioco o in «A un passo dal platino».",
+    "Il tuo platino numero {0}",
+    "Platino",
+    "Continua la caccia",
+    "Vedi la mia vetrina",
     "Lascia il clan",
     "Lascia il clan (lo elimina)",
     "Lasciare il tuo clan?",
@@ -6147,6 +6412,19 @@ internal fun textosIT(): Array<String> = arrayOf(
     "Sulla console o nell'app Xbox: il tuo profilo → \"Sicurezza e privacy online\" → \"Visualizza dettagli e personalizza\".",
     "Cerca \"Cronologia di gioco e statistiche\" e impostalo su \"Tutti\".",
     "Xbox passa da un servizio di terze parti non ufficiale — se è già pubblico e continua a non funzionare, riprova più tardi.",
+    "Nei tuoi desideri",
+    "Aggiungi ai desideri",
+    "Esport",
+    "Perle con voto alto",
+    "1 cacciatore",
+    "{0} cacciatori",
+    "Notizie",
+    "Uscite",
+    "A cosa giocare",
+    "Senza data",
+    "I più giocati",
+    "T{0} {1}",
+    "Ancora niente da mostrare qui.",
     "Alla fine, sei stato incoronato il {0}, dopo 1 giorno di caccia.",
     "Alla fine, sei stato incoronato il {0}, dopo {1} giorni di caccia.",
     "La tua impresa più grande è stata «{0}», un trofeo che ha solo il {1}% di chi ci gioca.",
@@ -6212,6 +6490,10 @@ internal fun textosIT(): Array<String> = arrayOf(
     "Il server ha risposto con un errore ({0}).",
     "Errore del server ({0}).",
     "Non hai effettuato l'accesso.",
+    "In diretta",
+    "In arrivo",
+    "Risultati",
+    "Guarda la diretta",
     "Quello che Steam salva della tua partita",
     "Statistiche di gioco",
     "Mostra altre {0}",
@@ -6336,6 +6618,18 @@ internal fun textosIT(): Array<String> = arrayOf(
     "Scrivi come si ottiene, percorsi, codici…",
     "LA TUA GUIDA",
     "Non c'è ancora nessuna guida scritta per questo trofeo.",
+    "Adesso tocca a",
+    "Caccia {0} di {1}",
+    "Caccia",
+    "Scegli le cacce",
+    "Ne manca 1 al platino",
+    "Ne mancano {0} al 100%",
+    "Ne mancano {0} al platino",
+    "Guida",
+    "Ce l'ha il {0}%",
+    "Il più vicino",
+    "Scegli la prossima caccia",
+    "I giochi scelti riempiranno questa schermata, con il prossimo trofeo di ciascuno.",
     "Chiaro",
     "Smeraldo",
     "Neon",
@@ -6353,6 +6647,8 @@ internal fun textosIT(): Array<String> = arrayOf(
     "Prossimo platino: {0}",
     "Vedi tutte",
     "Vedi tutto",
+    "Scopri",
+    "I miei giochi",
     "Elimina questa lega",
     "\"{0}\" sparisce per tutti i membri, con classifica e sfida. Non si può annullare.",
     "Eliminare questa lega?",
@@ -6422,16 +6718,23 @@ internal fun textosIT(): Array<String> = arrayOf(
     "Trofei bloccati",
     "Libreria",
     "Cartelle",
+    "Club",
     "Confronta",
     "Community",
     "Modalità Focus",
     "Statistiche",
     "Scheda del gioco",
+    "Oggi",
+    "Giochi",
     "Leghe",
     "Altro",
     "Home",
     "Profilo",
     "Sessioni",
+    "Tu",
+    "Leggi su {0}",
+    "Dei tuoi giochi",
+    "Ultime notizie",
     "—",
     "Obiettivo {0} · ora {1}",
     "~{0} h al 100%",
@@ -6826,9 +7129,18 @@ internal fun textosIT(): Array<String> = arrayOf(
     "{0} mesi fa",
     "{0}min fa",
     "Paragon · Focus",
+    "Per la caccia",
+    "I tuoi progressi",
     "Cronologia",
     "Griglia",
     "Elenco",
+    "Trascina per girarlo",
+    "{0} di {1}",
+    "La tua vetrina",
+    "Trofeo di platino di {0}",
+    "La tua vetrina ti aspetta",
+    "Ogni platino apparirà qui in 3D, da girare e condividere.",
+    "Vedi gioco",
     "Obiettivo: {0}",
     "Nessuna serie",
     "Ottieni un trofeo oggi per iniziarne una",
@@ -7012,6 +7324,7 @@ internal fun textosPT(): Array<String> = arrayOf(
     "Experimenta mudar a pesquisa ou o filtro acima.",
     "Título A-Z",
     "Progresso",
+    "Jogados há pouco",
     "Título Z-A",
     "{0}% · faltam {1}",
     "Pilha da vergonha",
@@ -7058,6 +7371,10 @@ internal fun textosPT(): Array<String> = arrayOf(
     "Nenhum jogo por platinar com esse nome.",
     "Retoma as tuas caçadas",
     "Ainda não escolheste nenhuma caçada. Toca em 🎯 na ficha de um jogo ou em «A um passo da platina».",
+    "A tua platina número {0}",
+    "Platina",
+    "Continuar a caçar",
+    "Ver a minha vitrina",
     "Sair do clã",
     "Sair do clã (apaga-o)",
     "Sair do teu próprio clã?",
@@ -7289,6 +7606,19 @@ internal fun textosPT(): Array<String> = arrayOf(
     "Na consola ou na app Xbox: o teu perfil → \"Segurança e privacidade online\" → \"Ver detalhes e personalizar\".",
     "Procura \"Histórico de jogo e estatísticas\" e põe em \"Todos\".",
     "A Xbox passa por um serviço de terceiros não oficial — se já estiver público e continuar a falhar, tenta mais tarde.",
+    "Nos teus desejos",
+    "Adicionar aos desejos",
+    "eSports",
+    "Joias com nota",
+    "1 caçador",
+    "{0} caçadores",
+    "Notícias",
+    "Lançamentos",
+    "O que jogar",
+    "Sem data",
+    "Os mais jogados",
+    "T{0} {1}",
+    "Ainda não há nada para mostrar aqui.",
     "Por fim, coroaste-te a {0}, após 1 dia de caça.",
     "Por fim, coroaste-te a {0}, após {1} dias de caça.",
     "A tua maior proeza foi «{0}», um troféu que só {1}% de quem joga tem.",
@@ -7354,6 +7684,10 @@ internal fun textosPT(): Array<String> = arrayOf(
     "O servidor respondeu com um erro ({0}).",
     "Erro do servidor ({0}).",
     "Sem sessão iniciada.",
+    "Em direto",
+    "Próximos",
+    "Resultados",
+    "Ver em direto",
     "O que a Steam guarda da tua partida",
     "Estatísticas do jogo",
     "Ver mais {0}",
@@ -7478,6 +7812,18 @@ internal fun textosPT(): Array<String> = arrayOf(
     "Escreve como se consegue, rotas, códigos…",
     "O TEU GUIA",
     "Ainda não há nenhum guia escrito para este troféu.",
+    "Agora é a vez de",
+    "Caçada {0} de {1}",
+    "Caçar",
+    "Escolher caçadas",
+    "Falta 1 para a platina",
+    "Faltam {0} para os 100%",
+    "Faltam {0} para a platina",
+    "Guia",
+    "{0}% têm-no",
+    "O mais perto",
+    "Escolhe a tua próxima caçada",
+    "Os jogos que escolheres vão encher este ecrã, com o próximo troféu de cada um.",
     "Claro",
     "Esmeralda",
     "Néon",
@@ -7495,6 +7841,8 @@ internal fun textosPT(): Array<String> = arrayOf(
     "Próxima platina: {0}",
     "Ver todas",
     "Ver tudo",
+    "Descobrir",
+    "Os meus jogos",
     "Apagar esta liga",
     "\"{0}\" desaparece para todos os membros, com a classificação e o desafio. Não pode ser desfeito.",
     "Apagar esta liga?",
@@ -7564,16 +7912,23 @@ internal fun textosPT(): Array<String> = arrayOf(
     "Troféus encravados",
     "Biblioteca",
     "Pastas",
+    "Clube",
     "Comparar",
     "Comunidade",
     "Modo Foco",
     "Estatísticas",
     "Ficha do jogo",
+    "Hoje",
+    "Jogos",
     "Ligas",
     "Mais",
     "Início",
     "Perfil",
     "Sessões",
+    "Tu",
+    "Ler em {0}",
+    "Dos teus jogos",
+    "Últimas notícias",
     "—",
     "Objetivo {0} · agora {1}",
     "~{0} h para 100%",
@@ -7968,9 +8323,18 @@ internal fun textosPT(): Array<String> = arrayOf(
     "há {0} meses",
     "há {0}min",
     "Paragon · Foco",
+    "Para caçar",
+    "O teu progresso",
     "Cronologia",
     "Grelha",
     "Lista",
+    "Arrasta para o rodar",
+    "{0} de {1}",
+    "A tua vitrina",
+    "Troféu de platina de {0}",
+    "A tua vitrina está à espera",
+    "Cada platina vai aparecer aqui em 3D, para rodar e partilhar.",
+    "Ver jogo",
     "Objetivo: {0}",
     "Sem sequência",
     "Ganha um troféu hoje para começar uma",

@@ -285,7 +285,6 @@ fun PlatinosOfertaScreen(tokenStore: TokenStore, onBack: () -> Unit, onAbrirJueg
             // esto el título salía más metido que en el resto de pantallas.
             CabeceraNativa(
                 titulo = Textos.t(T.ofertas_titulo),
-                atras = Textos.t(T.nav_perfil),
                 onBack = onBack,
                 modifier = Modifier.layout { medible, limites ->
                     val extra = 40.dp.roundToPx()

@@ -1,5 +1,10 @@
 package com.paragon.app.ui.library
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.LocalOffer
+import com.paragon.app.ui.common.premiumClickable
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
@@ -18,14 +23,12 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.navigation.NavController
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import com.paragon.app.data.LibraryFilter
@@ -34,7 +37,6 @@ import com.paragon.app.data.LibraryResult
 import com.paragon.app.data.auth.TokenStore
 import com.paragon.app.data.filterByStatus
 import com.paragon.app.ui.navigation.Screen
-import com.paragon.app.ui.panel.StandardGameCard
 import com.paragon.app.ui.panel.HeroGameCard
 import com.paragon.app.ui.theme.*
 import com.paragon.app.data.theme.ThemeStore
@@ -64,7 +66,6 @@ fun LibraryScreen(
     navController: NavController,
     tokenStore: TokenStore,
     themeStore: ThemeStore,
-    searchQuery: String = "",
     sharedTransitionScope: SharedTransitionScope? = null,
     animatedVisibilityScope: AnimatedVisibilityScope? = null,
 ) {
@@ -83,7 +84,7 @@ fun LibraryScreen(
     var showRoulette by remember { mutableStateOf(false) }
     // Búsqueda dentro de la pantalla (rediseño del 5 oct 2026): antes era la
     // lupa de la barra de arriba, que ya no sale en Biblioteca.
-    var busqueda by rememberSaveable { mutableStateOf(searchQuery) }
+    var busqueda by rememberSaveable { mutableStateOf("") }
 
     LaunchedEffect(retryCounter.value) {
         if (result == null) isInitialLoading = true
@@ -120,26 +121,19 @@ fun LibraryScreen(
         val todos = (result as? LibraryResult.Ok)?.games.orEmpty()
         Column(modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(text = Textos.t(T.biblio_titulo), color = Foreground, fontSize = 32.sp, fontWeight = FontWeight.Bold)
-                    if (todos.isNotEmpty()) {
-                        Text(
-                            Textos.t(T.biblio_resumen, todos.size, todos.count { it.isPlatinado }),
-                            color = Muted,
-                            fontSize = 13.sp,
-                            modifier = Modifier.padding(top = 2.dp),
-                        )
-                    }
-                }
+                // El título lo pone la pestaña Juegos (ui/juegos); aquí, tus cifras.
+                Text(
+                    if (todos.isEmpty()) "" else Textos.t(T.biblio_resumen, todos.size, todos.count { it.isPlatinado }),
+                    color = Muted,
+                    fontSize = 14.sp,
+                    modifier = Modifier.weight(1f),
+                )
+                BotonBiblioteca(Icons.Default.Folder, Textos.t(T.nav_carpetas)) { navController.navigate(Screen.Collections.route) }
+                Spacer(Modifier.width(4.dp))
+                BotonBiblioteca(Icons.Default.LocalOffer, Textos.t(T.ofertas_titulo)) { navController.navigate(Screen.PlatinosOferta.route) }
                 if (backlogGames.isNotEmpty()) {
-                    Box(
-                        Modifier.size(44.dp).clip(RoundedCornerShape(radio(22))).background(com.paragon.app.ui.theme.Surface)
-                            .border(1.dp, Border, RoundedCornerShape(radio(22)))
-                            .clickable { showRoulette = true },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(Icons.Default.Casino, contentDescription = Textos.t(T.biblio_ruleta), tint = Foreground, modifier = Modifier.size(20.dp))
-                    }
+                    Spacer(Modifier.width(4.dp))
+                    BotonBiblioteca(Icons.Default.Casino, Textos.t(T.biblio_ruleta)) { showRoulette = true }
                 }
             }
 
@@ -152,7 +146,7 @@ fun LibraryScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             BuscadorBiblioteca(busqueda, { busqueda = it })
         }
 
@@ -312,5 +306,16 @@ fun LibraryScreen(
                 },
             )
         }
+    }
+}
+
+@Composable
+private fun BotonBiblioteca(icono: androidx.compose.ui.graphics.vector.ImageVector, descripcion: String, onClick: () -> Unit) {
+    Box(
+        Modifier.size(48.dp).premiumClickable(onClick = onClick).padding(3.dp).clip(CircleShape)
+            .background(com.paragon.app.ui.theme.Surface).border(1.dp, Border, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icono, contentDescription = descripcion, tint = Foreground, modifier = Modifier.size(20.dp))
     }
 }
